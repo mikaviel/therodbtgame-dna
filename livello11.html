@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Livello 11 · Legami Stretti, Comunicazione e Feedback — Percorso RO-DBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b616c;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --error-container: #fbeceb;
+      --positive: #2e7d4f;
+      --positive-container: #e8f4ec;
+      --warning: #b86e00;
+      --warning-container: #fcf3e3;
+      --warning-text: #7a4800;
+
+      /* Focus ring */
+      --focus: #0f7c8a;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Editorial comic tokens (harmonized with Vitals) */
+      --comic-panel-bg: #f6fafb;
+      --comic-panel-alt: #edf4f6;
+      --comic-skin-a: #f2cbb8;
+      --comic-skin-b: #d9a78c;
+      --comic-skin-c: #fae0d2;
+      --comic-hair-a: #2c353d;
+      --comic-hair-b: #6d4736;
+      --comic-hair-c: #4a3c35;
+      --comic-shirt-a: #0f7c8a;
+      --comic-shirt-b: #4f6b75;
+      --comic-shirt-c: #2e7d4f;
+      --comic-shirt-d: #6c6a9c;
+      --comic-bubble: #ffffff;
+      --comic-thought: #e3f1f3;
+      --comic-threat: #f9e6e4;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.15rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 880px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top bar navigation & player bar */
+    .top-utility {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+
+    .btn-ghost {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .btn-danger-outline {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--error-container);
+    }
+
+    .btn svg, .chip svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-container);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--warning-text);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Player Identity Card */
+    .player-bar {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .text-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .player-status-row {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Hero header */
+    .hero-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    /* Progress & Target Strip */
+    .progress-strip {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Section Headers */
+    .section-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Status Callout */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left-color: var(--primary);
+    }
+    .status-card[data-status="ok"] {
+      background: var(--positive-container);
+      color: var(--on-surface);
+      border-left-color: var(--tertiary);
+    }
+    .status-card[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--on-surface);
+      border-left-color: var(--error);
+    }
+    .status-card[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--on-surface);
+      border-left-color: var(--warning);
+    }
+
+    /* Pillar Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .pillar-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pillar-tile h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .pillar-tile p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Match+1 Calibrator */
+    .calibrator-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pill-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .pill-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .friend-prompt-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--data-4);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .level-btn-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .level-btn {
+      min-height: 48px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .level-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    /* Range meter (Vitals Target / Reference-range band treatment) */
+    .range-meter {
+      display: grid;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .range-track-wrap {
+      position: relative;
+      height: 24px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    .range-optimal-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 52%;
+      width: 26%;
+      background: var(--positive-container);
+      border-left: 1px dashed var(--tertiary);
+      border-right: 1px dashed var(--tertiary);
+    }
+    .range-marker {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      width: 18px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transform: translateX(-50%);
+      transition: left var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .range-legend {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Scene / Comic Quiz Cards */
+    .scenes-container {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .scene-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .scene-card.completed {
+      border-left: var(--status-bar-width) solid var(--tertiary);
+    }
+
+    .scene-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .comic-frame {
+      background: var(--comic-panel-bg);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+    .comic-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .comic-transcript {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.95rem;
+    }
+    .comic-transcript p {
+      margin: 0;
+    }
+
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .option-btn.selected-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .option-btn.selected-right {
+      background: var(--positive-container);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .option-btn.selected-right .option-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .feedback-panel {
+      display: none;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .feedback-panel.visible {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-panel.is-error {
+      background: var(--error-container);
+      border-left-color: var(--error);
+    }
+    .feedback-panel.is-success {
+      background: var(--positive-container);
+      border-left-color: var(--tertiary);
+    }
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .feedback-panel.is-error .feedback-title { color: var(--error); }
+    .feedback-panel.is-success .feedback-title { color: var(--secondary); }
+    .feedback-body {
+      margin: 0;
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+    }
+    .trap-tag {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Self-Enquiry Practice Card */
+    .enquiry-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .reaction-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .reaction-chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .reaction-chip-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Level Completion Footer Card */
+    .completion-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .completion-card.is-complete {
+      border-left-color: var(--tertiary);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .kpi-cap {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .nav-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    /* Area Clinico */
+    .clinician-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--data-4);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .clinician-body {
+      display: none;
+      gap: var(--space-md);
+    }
+    .clinician-body.open {
+      display: grid;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--background);
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .inline-msg {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+
+    .source-footer {
+      text-align: left;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .player-bar {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .hero-card, .section-card, .scene-card, .completion-card, .clinician-card {
+        padding: var(--space-md);
+      }
+      .nav-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-footer-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Top Navigation Bar -->
+      <nav class="top-utility" aria-label="Navigazione livello">
+        <div class="nav-group">
+          <a id="top-index-link" href="index.html" class="btn btn-ghost">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>Torna all'indice</span>
+          </a>
+          <span class="chip" data-status="info">Livello 11 di 12 · Capitolo 11</span>
+        </div>
+        <div class="nav-group">
+          <button type="button" id="toggle-clinician-top-btn" class="btn btn-secondary" onclick="toggleClinicianArea()">
+            <i data-lucide="clipboard-list" aria-hidden="true"></i>
+            <span>Area Clinico</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Player Identity Bar -->
+      <section class="player-bar" aria-labelledby="player-section-label">
+        <div class="field-group">
+          <label id="player-section-label" for="player-name-input" class="field-label">
+            Nome partecipante (condiviso tra i livelli)
+          </label>
+          <input
+            type="text"
+            id="player-name-input"
+            class="text-input"
+            maxlength="48"
+            placeholder="Inserisci il tuo nome o le iniziali"
+            oninput="handlePlayerInputChange()"
+          >
+        </div>
+        <button type="button" id="save-player-btn" class="btn btn-primary" onclick="savePlayerName()">
+          <i data-lucide="check" aria-hidden="true"></i>
+          <span>Salva nome</span>
+        </button>
+        <div class="player-status-row">
+          <span id="player-greeting-text">Nessun nome ancora salvato per questo percorso.</span>
+          <span id="save-state-badge" class="chip" data-status="info">Pronto</span>
+        </div>
+      </section>
+
+      <!-- Hero Header -->
+      <header class="hero-card">
+        <p class="kicker">Percorso Interattivo RO-DBT · Disturbi Alimentari</p>
+        <h1 class="title">Legami Stretti, Comunicazione e Feedback</h1>
+        <p class="lede">
+          Nell'ipercontrollo, la paura di sbagliare o di risultare vulnerabili spinge spesso a ritirarsi dietro un'apparenza impeccabile. Questo livello allena le competenze del Capitolo 11 per costruire intimità sicura con <strong>Match + 1</strong>, restare aperti ai feedback e ascoltare con il corpo aperto.
+        </p>
+
+        <div class="progress-strip" aria-label="Avanzamento del livello">
+          <div class="progress-meta">
+            <span id="progress-label">Avanzamento scene a fumetto: 0 su 6 completate</span>
+            <span id="score-pill" class="chip" data-status="info">Prima risposta corretta: 0/6</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar-role">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Psychoeducational Overview -->
+      <section class="section-card" aria-labelledby="pillars-title">
+        <h2 id="pillars-title" class="section-title">I tre pilastri relazionali del Capitolo 11</h2>
+        <p style="margin:0; color: var(--on-surface-variant);">
+          La solitudine emotiva non dipende da quante persone abbiamo intorno, ma da quanto ci sentiamo davvero conosciuti. Per avvicinarsi agli altri senza attivare allarme, la RO-DBT propone tre strumenti pratici.
+        </p>
+        <div class="card-grid">
+          <article class="pillar-tile">
+            <h3>1. Match + 1 (Apertura calibrata)</h3>
+            <p>Allinea il tuo livello di condivisione a quello dell'altra persona e aggiungi un solo piccolo passo (+1) di vulnerabilità o calore autentico.</p>
+          </article>
+          <article class="pillar-tile">
+            <h3>2. Stay Open to Feedback</h3>
+            <p>Disattiva il sistema di minaccia con il respiro lento e chiediti con curiosità: «C'è una piccola parte di verità che posso imparare qui?».</p>
+          </article>
+          <article class="pillar-tile">
+            <h3>3. Ascolto aperto e Big Three + 1</h3>
+            <p>Ascolta senza preparare difese né risolvere subito i problemi dell'altro, segnalando sicurezza con sguardo morbido, sopracciglia mobili e postura aperta.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Interactive Tool: Match + 1 Calibrator -->
+      <section class="section-card" aria-labelledby="calibrator-title">
+        <div>
+          <p class="kicker" style="margin-bottom: var(--space-xs);">Laboratorio Pratico</p>
+          <h2 id="calibrator-title" class="section-title">Calibratore interattivo «Match + 1»</h2>
+          <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);">
+            Scegli una situazione e prova i quattro gradi di apertura per osservare come cambiano il senso di sicurezza e la vicinanza emotiva.
+          </p>
+        </div>
+
+        <div class="calibrator-box">
+          <div class="scenario-tabs" role="tablist" aria-label="Scenari del calibratore">
+            <button type="button" class="pill-tab active" id="cal-tab-0" onclick="selectCalibratorScenario(0)">
+              Scenario A: Amica stanca
+            </button>
+            <button type="button" class="pill-tab" id="cal-tab-1" onclick="selectCalibratorScenario(1)">
+              Scenario B: Partner distante
+            </button>
+          </div>
+
+          <div class="friend-prompt-box">
+            <span class="field-label" id="cal-speaker-label">L'altra persona dice:</span>
+            <p id="cal-prompt-text" style="margin: var(--space-xs) 0 0 0; font-weight: 700;"></p>
+          </div>
+
+          <div>
+            <span class="field-label" style="display:block; margin-bottom: var(--space-xs);">Seleziona il livello della tua risposta:</span>
+            <div class="level-btn-row">
+              <button type="button" class="level-btn" id="cal-lvl-0" onclick="selectCalibratorLevel(0)">Match − 1 (Chiusura)</button>
+              <button type="button" class="level-btn" id="cal-lvl-1" onclick="selectCalibratorLevel(1)">Match (Parità)</button>
+              <button type="button" class="level-btn active" id="cal-lvl-2" onclick="selectCalibratorLevel(2)">Match + 1 (Ottimale)</button>
+              <button type="button" class="level-btn" id="cal-lvl-3" onclick="selectCalibratorLevel(3)">Oversharing (+5)</button>
+            </div>
+          </div>
+
+          <div class="range-meter">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span class="field-label">Zona di connessione sicura</span>
+              <span id="cal-zone-chip" class="chip">Zona ideale Match + 1</span>
+            </div>
+            <div class="range-track-wrap" aria-hidden="true">
+              <div class="range-optimal-band"></div>
+              <div class="range-marker" id="cal-marker" style="left: 65%;"></div>
+            </div>
+            <div class="range-legend">
+              <span>Chiusura OC</span>
+              <span>Zona Sicura (+1)</span>
+              <span>Allarme / Eccesso</span>
+            </div>
+          </div>
+
+          <div id="cal-result-card" class="status-card" data-status="ok">
+            <p id="cal-response-quote" style="margin: 0; font-weight: 700;"></p>
+            <p id="cal-response-effect" style="margin: var(--space-xs) 0 0 0; font-size: 0.95rem;"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comic Strip Interactive Scenes -->
+      <section aria-labelledby="scenes-heading">
+        <div class="section-card" style="margin-bottom: var(--space-lg);">
+          <p class="kicker" style="margin-bottom: 0;">Storie a Fumetto · 6 Sfide Guidate</p>
+          <h2 id="scenes-heading" class="section-title">Osserva la scena e scegli la risposta RO-DBT</h2>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Ogni scelta errata attiva un approfondimento psicoeducativo per riconoscere gli automatismi dell'ipercontrollo senza giudizio. Puoi riprovare fino a individuare l'abilità più efficace.
+          </p>
+        </div>
+
+        <div id="scenes-container" class="scenes-container"></div>
+      </section>
+
+      <!-- Self-Enquiry Reflection Log -->
+      <section class="section-card" aria-labelledby="enquiry-title">
+        <div>
+          <p class="kicker" style="margin-bottom: var(--space-xs);">Diario di Auto-Indagine (Self-Enquiry)</p>
+          <h2 id="enquiry-title" class="section-title">Applica il Capitolo 11 alla tua settimana</h2>
+          <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);">
+            Nota qual è il tuo automatismo più frequente quando ricevi un feedback o senti vicinanza, e scegli un piccolo passo concreto. Le note restano salvate e compaiono nel riepilogo clinico.
+          </p>
+        </div>
+
+        <div class="enquiry-grid">
+          <div class="field-group">
+            <span class="field-label">Reazione automatica che riconosci più spesso</span>
+            <div class="reaction-chips">
+              <button type="button" class="reaction-chip-btn" id="react-btn-0" onclick="selectReactionHabit('Difesa rapida e giustificazioni')">Difesa rapida</button>
+              <button type="button" class="reaction-chip-btn" id="react-btn-1" onclick="selectReactionHabit('Iper-scuse per chiudere il disagio')">Iper-scuse</button>
+              <button type="button" class="reaction-chip-btn" id="react-btn-2" onclick="selectReactionHabit('Chiusura educata / Match -1')">Chiusura (Match -1)</button>
+              <button type="button" class="reaction-chip-btn" id="react-btn-3" onclick="selectReactionHabit('Risolvere il problema invece di ascoltare')">Modalità Fixer</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="enquiry-note-input" class="field-label">Il mio esperimento Match + 1 o di ascolto aperto</label>
+            <textarea
+              id="enquiry-note-input"
+              class="textarea-input"
+              placeholder="Es. Quando il mio amico mi racconta la sua giornata, proverò a condividere un piccolo pensiero personale invece di cambiare argomento..."
+              oninput="handleEnquiryInput()"
+            ></textarea>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-md);">
+            <button type="button" class="btn btn-secondary" onclick="saveEnquiryNote()">
+              <i data-lucide="save" aria-hidden="true"></i>
+              <span>Salva riflessione</span>
+            </button>
+            <span id="enquiry-save-msg" class="inline-msg"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Completion Summary & Navigation -->
+      <section id="completion-section" class="completion-card" aria-labelledby="completion-title">
+        <div class="scene-header">
+          <div>
+            <p class="kicker" style="margin-bottom: var(--space-xs);">Riepilogo Livello 11</p>
+            <h2 id="completion-title" class="section-title">Il tuo percorso nei legami stretti</h2>
+          </div>
+          <span id="completion-badge" class="chip" data-status="info">In corso</span>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card" id="kpi-scenes-card">
+            <div class="kpi-label">Scene risolte</div>
+            <div class="kpi-val" id="kpi-scenes-val">0 / 6</div>
+            <div class="kpi-cap" id="kpi-scenes-cap">Completa tutte le vignette</div>
+          </div>
+          <div class="kpi-card" id="kpi-first-card">
+            <div class="kpi-label">Precisione al 1° colpo</div>
+            <div class="kpi-val" id="kpi-first-val">0 / 6</div>
+            <div class="kpi-cap">Risposte corrette al primo tentativo</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Esplorazione OC</div>
+            <div class="kpi-val" id="kpi-traps-val">0</div>
+            <div class="kpi-cap">Approfondimenti psicoeducativi letti</div>
+          </div>
+        </div>
+
+        <div id="completion-status-callout" class="status-card" data-status="info">
+          Completa tutte le 6 scene a fumetto sopra per consolidare le competenze del Capitolo 11 e prepararti al Livello 12.
+        </div>
+
+        <div class="nav-footer-actions">
+          <a id="bottom-index-link" href="index.html" class="btn btn-ghost">
+            <i data-lucide="home" aria-hidden="true"></i>
+            <span>Torna a index.html</span>
+          </a>
+          <a id="next-level-btn" href="livello12.html" class="btn btn-primary">
+            <span>Passa al Livello successivo →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Area Clinico (with CSV Export for Excel / Google Sheets) -->
+      <section id="clinician-section" class="clinician-card" aria-labelledby="clinician-title">
+        <div class="scene-header">
+          <div>
+            <p class="kicker" style="margin-bottom: var(--space-xs);">Monitoraggio Terapeutico</p>
+            <h2 id="clinician-title" class="section-title">Area Clinico</h2>
+          </div>
+          <button type="button" id="clinician-collapse-btn" class="btn btn-ghost" onclick="toggleClinicianArea()">
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+            <span id="clinician-toggle-label">Apri pannello</span>
+          </button>
+        </div>
+
+        <div id="clinician-body" class="clinician-body">
+          <p style="margin:0; color: var(--on-surface-variant);">
+            Riepilogo dettagliato delle scelte per singolo scenario, automatismi ipercontrollati incontrati e nota di auto-indagine. Il file CSV include marcatura UTF-8 BOM per l'apertura diretta in Microsoft Excel e Google Sheets.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scena</th>
+                  <th>Stato</th>
+                  <th>Tentativi</th>
+                  <th>1ª Scelta</th>
+                  <th>Trappole OC emerse</th>
+                </tr>
+              </thead>
+              <tbody id="clinician-table-body">
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-md);">
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="exportClinicianCSV()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span>Esporta CSV (Excel / Google Sheets)</span>
+              </button>
+              <button type="button" id="reset-level-btn" class="btn btn-danger-outline" onclick="resetLevelProgress(this)">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>Azzera progressi Livello 11</span>
+              </button>
+            </div>
+            <span id="clinician-action-msg" class="inline-msg"></span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="source-footer">
+        Contenuti basati sui principi clinici della Radically Open Dialectical Behavior Therapy (RO-DBT) — Capitolo 11: Legami Stretti, Comunicazione e Feedback (Match + 1, Stay Open to Feedback, Gift of Truth, Flexible Mind PROVEs e Big Three + 1), tratti da <em>The Radically Open DBT Workbook for Eating Disorders</em> (Hall, Astrachan-Fletcher, &amp; Simic).
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CALIBRATOR_DATA = [
+      {
+        speaker: `Giulia (amica) ti confida:`,
+        prompt: `«Questa settimana al lavoro mi sento davvero sotto pressione, faccio fatica a staccare la sera.»`,
+        levels: [
+          {
+            label: `Match − 1 (Chiusura ipercontrollata)`,
+            pos: 18,
+            status: `alert`,
+            chip: `Chiusura · Distanza`,
+            quote: `«Ah, mi dispiace. Bisogna solo organizzarsi meglio. Comunque da me tutto bene!»`,
+            effect: `Spegne il contatto emotivo, segnala invulnerabilità e lascia l'amica sola con il proprio vissuto.`
+          },
+          {
+            label: `Match (Rispecchiamento pari)`,
+            pos: 44,
+            status: `info`,
+            chip: `Validazione base`,
+            quote: `«Ti capisco, il carico di lavoro a volte è davvero pesante e stancante.»`,
+            effect: `È una risposta gentile e validante, ma non apre ancora uno spiraglio su di te per creare reciprocità.`
+          },
+          {
+            label: `Match + 1 (Apertura calibrata)`,
+            pos: 66,
+            status: `ok`,
+            chip: `Zona ideale Match + 1`,
+            quote: `«Ti capisco molto. A dire il vero anche io negli ultimi giorni mi sono sentita piuttosto stanca e ho faticato a concedermi una pausa senza sensi di colpa.»`,
+            effect: `Rimane in sintonia con il tono dell'amica e aggiunge un piccolo passo personale e autentico: costruisce fiducia sicura.`
+          },
+          {
+            label: `Oversharing (+5 · Eccesso improvviso)`,
+            pos: 90,
+            status: `warn`,
+            chip: `Sovraccarico · Rischio ritiro`,
+            quote: `«Non immagini cosa sto passando io, sono crollata tutta la settimana e penso di non farcela più con nulla!»`,
+            effect: `Salta di colpo a un'intensità molto superiore rispetto all'altra persona: nell'ipercontrollo spesso genera vergogna successiva e ritiro.`
+          }
+        ]
+      },
+      {
+        speaker: `Il tuo partner ti dice con calma:`,
+        prompt: `«Negli ultimi giorni ti ho sentita un po' distante quando siamo a tavola, è successo qualcosa?»`,
+        levels: [
+          {
+            label: `Match − 1 (Mascheramento)`,
+            pos: 15,
+            status: `alert`,
+            chip: `Maschera sociale`,
+            quote: `«Assolutamente no, è tutto perfettissimo! Ero solo concentrata.»`,
+            effect: `Nega un segnale evidente, confonde l'interlocutore e impedisce qualsiasi vicinanza.`
+          },
+          {
+            label: `Match (Conferma neutra)`,
+            pos: 45,
+            status: `info`,
+            chip: `Riconoscimento iniziale`,
+            quote: `«Hai ragione, forse sono un po' stanca questa settimana.»`,
+            effect: `Riconosce l'osservazione senza chiudersi, ma resta ancora generico sul piano emotivo.`
+          },
+          {
+            label: `Match + 1 (Apertura calibrata)`,
+            pos: 65,
+            status: `ok`,
+            chip: `Zona ideale Match + 1`,
+            quote: `«Grazie per avermelo chiesto con delicatezza. In effetti ero tesa all'idea della cena e quando succede tendo a chiudermi in silenzio invece di parlarne.»`,
+            effect: `Nomina lo stato emotivo senza colpevolizzare, spiega il proprio automatismo e apre un ponte relazionale.`
+          },
+          {
+            label: `Oversharing (+5 · Rovesciamento)`,
+            pos: 88,
+            status: `warn`,
+            chip: `Allarme relazionale`,
+            quote: `«Sono stufa di sentirmi osservata mentre mangio, non capisci mai quanto sia difficile per me ogni singolo pasto!»`,
+            effect: `Scarica tensione senza regolazione, attiva il sistema di minaccia dell'altro e blocca il dialogo.`
+          }
+        ]
+      }
+    ];
+
+    const SCENES = [
+      {
+        id: 1,
+        code: `Scena 1`,
+        skill: `Match + 1`,
+        title: `Calibrare la condivisione al bar`,
+        transcript: [
+          `Giulia: «Questa settimana al lavoro sono proprio esausta, sento troppa pressione.»`,
+          `Pensiero automatico di Marta: «Non far vedere che anche tu stai faticando... sorridi e minimizza.»`
+        ],
+        question: `Quale risposta di Marta applica in modo efficace l'abilità RO-DBT «Match + 1»?`,
+        svgType: `match1`,
+        options: [
+          {
+            letter: `A`,
+            text: `«Capita a tutti, basta organizzarsi meglio con un'agenda rigida. Da me tutto bene!»`,
+            isCorrect: false,
+            trap: `Match − 1 e Mascheramento ipercontrollato`,
+            feedback: `Questa risposta usa la maschera della perfetta efficienza («tutto bene!») e sposta il focus sulla rigidità organizzativa. Nell'ipercontrollo, nascondere ogni fatica fa sentire gli altri distanti o giudicati, impedendo la reciprocità.`
+          },
+          {
+            letter: `B`,
+            text: `«Ti capisco davvero. Anche per me è stata una settimana intensa e, a essere sincera, in questi giorni faccio fatica a chiedere una mano quando mi sento sopraffatta.»`,
+            isCorrect: true,
+            trap: ``,
+            feedback: `Ottimo! Marta rispecchia la fatica dell'amica (Match) e aggiunge un solo piccolo passo autentico sulla propria difficoltà a chiedere aiuto (+1). Non invade la conversazione, ma apre una porta sicura all'intimità.`
+          },
+          {
+            letter: `C`,
+            text: `«Non puoi capire cosa sto passando io, ieri sera ho avuto un crollo totale e non riesco a gestire niente della mia vita!»`,
+            isCorrect: false,
+            trap: `Oversharing (+5) non calibrato`,
+            feedback: `Passare dal silenzio a un'apertura improvvisa e molto intensa (+5) supera il livello dell'altro. Chi tende all'ipercontrollo, dopo un eccesso di esposizione, prova spesso vergogna e si ritira ancora di più.`
+          },
+          {
+            letter: `D`,
+            text: `«Mi dispiace! Dimmi i tre problemi principali così li risolviamo subito insieme.»`,
+            isCorrect: false,
+            trap: `Modalità «Fixer» (risoluzione compulsiva)`,
+            feedback: `Buttarsi subito sul problem-solving permette di sentirsi utili e in controllo, evitando però qualsiasi vulnerabilità personale. A volte un amico cerca ascolto condiviso, non una consulenza tecnica.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: `Scena 2`,
+        skill: `Stay Open to Feedback`,
+        title: `Quando il feedback attiva l'allarme`,
+        transcript: [
+          `Luca: «Ho notato che quando cambiamo programma all'ultimo minuto sembri irrigidirti e diventi distante.»`,
+          `Reazione interna di Sara: «Mi sta criticando! Devo difendermi o scusarmi subito per farlo smettere!»`
+        ],
+        question: `Qual è il primo movimento di «Stay Open to Feedback» davanti all'osservazione di Luca?`,
+        svgType: `feedback`,
+        options: [
+          {
+            letter: `A`,
+            text: `Difendersi subito: «Non è affatto vero che divento distante, cerco solo di far funzionare le cose perché tu sei disordinato!»`,
+            isCorrect: false,
+            trap: `Difensività da Sistema di Minaccia`,
+            feedback: `Quando il sistema di minaccia si accende, qualsiasi feedback suona come un attacco personale. Contrattaccare protegge temporaneamente l'orgoglio, ma conferma all'altro che con te non è sicuro parlare con sincerità.`
+          },
+          {
+            letter: `B`,
+            text: `Iper-scusarsi: «Scusami tantissimo, sono sbagliata e pesante, prometto che non succederà mai più!»`,
+            isCorrect: false,
+            trap: `Sottomissione / Appeasement OC`,
+            feedback: `Le scuse eccessive e l'auto-svalutazione sembrano educazione, ma in RO-DBT servono spesso a spegnere in fretta il disagio relazionale evitando di ascoltare davvero il contenuto del feedback.`
+          },
+          {
+            letter: `C`,
+            text: `Fare un respiro lento per calmare il corpo, sospendere il giudizio e chiedere con curiosità: «Grazie per avermelo detto. Cosa noti esattamente in quei momenti?»`,
+            isCorrect: true,
+            trap: ``,
+            feedback: `Esatto! Rallentare il respiro attiva il sistema di sicurezza sociale. Solo così possiamo praticare l'auto-indagine: chiederci se c'è un granello di verità utile e fare domande chiarificatrici invece di fuggire o combattere.`
+          },
+          {
+            letter: `D`,
+            text: `Annuire in silenzio con il viso bloccato, rispondere «Va bene, ho capito» e cambiare stanza.`,
+            isCorrect: false,
+            trap: `Ritiro silenzioso (Silent Withdrawal)`,
+            feedback: `Un «va bene» freddo seguito dal ritiro lascia il messaggio incompiuto e alimenta risentimento interno. L'apparenza composta nasconde chiusura.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: `Scena 3`,
+        skill: `Gift of Truth`,
+        title: `Offrire il «Dono della Verità» a un'amica`,
+        transcript: [
+          `Elena: «Una collega mi ha detto che sembro troppo critica quando lavoro in gruppo... secondo te sta esagerando?»`,
+          `Riflessione: «Anche io a volte ho notato quel tono duro quando Elena è stressata. Glielo dico o la rassicuro?»`
+        ],
+        question: `Come si pratica il «Gift of Truth» (Dono della Verità) secondo il percorso RO-DBT?`,
+        svgType: `truth`,
+        options: [
+          {
+            letter: `A`,
+            text: `«Ma figurati, sta sicuramente esagerando lei! Sei sempre impeccabile con tutti.»`,
+            isCorrect: false,
+            trap: `Armonia artificiale / Evitamento del conflitto`,
+            feedback: `Dire ciò che l'altro vuole sentirsi dire evita il disagio immediato, ma priva un legame stretto di autenticità e impedisce all'amica di comprendere un aspetto importante del proprio impatto sugli altri.`
+          },
+          {
+            letter: `B`,
+            text: `«Beh sì, ha ragione: sei spesso spietata e giudicante, era ora che qualcuno te lo facesse notare.»`,
+            isCorrect: false,
+            trap: `Franchezza rigida senza sicurezza sociale`,
+            feedback: `La verità priva di calore e cura relazionale suona come una condanna. Il «Gift of Truth» non è uno sfogo punitivo, ma un dono offerto con delicatezza e rispetto.`
+          },
+          {
+            letter: `C`,
+            text: `«Ti voglio bene e proprio per questo voglio essere sincera: a volte, quando sei molto tesa, anche io ho percepito un tono un po' tagliente, pur sapendo che ci tieni a fare bene.»`,
+            isCorrect: true,
+            trap: ``,
+            feedback: `Perfetto! Il Gift of Truth unisce cura del legame, osservazione specifica e assenza di etichette globali. Offre uno specchio onesto e affettuoso che rafforza la fiducia reciproca.`
+          },
+          {
+            letter: `D`,
+            text: `«Preferisco non esprimermi su cose di lavoro, non voglio mettermi in mezzo.»`,
+            isCorrect: false,
+            trap: `Distacco protettivo`,
+            feedback: `Restare neutrali e distaccati quando un'amica chiede un parere sincero protegge dal rischio di reazioni scomode, ma mantiene la relazione su un piano superficiale.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: `Scena 4`,
+        skill: `Ascolto Aperto e Big Three + 1`,
+        title: `Segnali di sicurezza durante un dialogo delicato`,
+        transcript: [
+          `Sorella: «Vorrei starti vicina durante i pasti in famiglia, ma a volte ho paura di dire la cosa sbagliata.»`,
+          `Nota corporea: «Sento le spalle contratte e la mascella stretta... come segnalo ascolto aperto?»`
+        ],
+        question: `Quale atteggiamento corporeo e comunicativo incarna l'ascolto aperto RO-DBT?`,
+        svgType: `listening`,
+        options: [
+          {
+            letter: `A`,
+            text: `Restare completamente inespressivi («poker face») e a braccia conserte per mostrare controllo e serietà.`,
+            isCorrect: false,
+            trap: `Inespressività / Poker Face OC`,
+            feedback: `Nell'ipercontrollo, tenere il volto fermo sembra neutro a chi lo fa, ma il sistema nervoso di chi ascolta lo interpreta spesso come freddezza, disaccordo o giudizio.`
+          },
+          {
+            letter: `B`,
+            text: `Interromperla subito con un elenco scritto di cinque regole rigide su cosa è vietato dire a tavola.`,
+            isCorrect: false,
+            trap: `Controllo preventivo rigido`,
+            feedback: `Trasformare una confidenza vulnerabile in un protocollo di regole blocca la spontaneità e spegne il tentativo dell'altra persona di avvicinarsi.`
+          },
+          {
+            letter: `C`,
+            text: `Attivare i Big Three + 1 (respiro profondo, lieve sorriso a bocca chiusa, sopracciglia mobili, spalle rilassate all'indietro) e ascoltare fino in fondo prima di rispondere.`,
+            isCorrect: true,
+            trap: ``,
+            feedback: `Ottima scelta! I Big Three + 1 inviano al cervello di entrambi un segnale biologico di sicurezza sociale. Rilassare il volto e ascoltare senza preparare difese trasforma una conversazione tesa in un momento di reale vicinanza.`
+          },
+          {
+            letter: `D`,
+            text: `Abbassare lo sguardo sul telefono per alleggerire la tensione mentre si dice «Sì sì, continua pure».`,
+            isCorrect: false,
+            trap: `Evitamento mascherato`,
+            feedback: `Sottrarre lo sguardo e l'attenzione spezza la sintonizzazione e comunica disinteresse proprio quando l'altra persona sta rischiando di aprirsi.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: `Scena 5`,
+        skill: `Flexible Mind PROVEs`,
+        title: `Esprimere un bisogno senza colpevolizzare`,
+        transcript: [
+          `Amico: «E allora ieri ho contato ogni macro e fatto due ore di cardio... tu come ti stai allenando?»`,
+          `Stato interno: «Questo argomento mi mette molta pressione. Come glielo dico senza chiudermi o aggredirlo?»`
+        ],
+        question: `Quale frase applica l'abilità «Flexible Mind PROVEs» per esprimere il tuo bisogno?`,
+        svgType: `proves`,
+        options: [
+          {
+            letter: `A`,
+            text: `«Sei davvero indelicato a parlarmi sempre di calorie e palestra, dovresti saperlo che mi dà fastidio!»`,
+            isCorrect: false,
+            trap: `Accusa e colpevolizzazione`,
+            feedback: `Attribuire intenzioni negative all'altro attiva immediatamente la sua difesa, spostando l'attenzione dal tuo bisogno alla discussione su chi ha torto.`
+          },
+          {
+            letter: `B`,
+            text: `«Quando parliamo di calorie e allenamenti sento salire molta ansia e pressione. So che per te è solo un argomento leggero, ma per proteggere il piacere di stare insieme oggi preferirei cambiare tema.»`,
+            isCorrect: true,
+            trap: ``,
+            feedback: `Bravissima! Segue ogni passo di PROVEs: descrive la circostanza, rivela la propria emozione senza colpa, riconosce il punto di vista dell'altro e segnala un confine guidato dal valore dell'amicizia.`
+          },
+          {
+            letter: `C`,
+            text: `Sorridere in silenzio cambiando discorso di colpo e poi ignorare i suoi messaggi nei giorni successivi.`,
+            isCorrect: false,
+            trap: `Ritiro passivo-aggressivo`,
+            feedback: `Non esprimere un confine chiaro e poi punire l'altro con la distanza logora il legame senza dare all'amico alcuna possibilità di capire e adattarsi.`
+          },
+          {
+            letter: `D`,
+            text: `Fare una battuta sarcastica: «Certo, perché nella vita contano solo i numeri sullo schermo...»`,
+            isCorrect: false,
+            trap: `Segnale sociale ambiguo / Sarcasmo`,
+            feedback: `Il sarcasmo lascia intuire irritazione ma nasconde la vulnerabilità reale, creando confusione anziché chiarezza.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        code: `Scena 6`,
+        skill: `Riparazione dei legami`,
+        title: `Riparare dopo una chiusura fredda`,
+        transcript: [
+          `Ieri sera, dopo un commento di tua madre, ti sei chiusa con freddezza e hai lasciato la stanza.`,
+          `Oggi il clima è teso. L'impulso ipercontrollato suggerisce: «Fai finta di niente o tieni il punto finché cede lei».`
+        ],
+        question: `Quale scelta permette di riparare la frattura e lasciare andare il risentimento?`,
+        svgType: `repair`,
+        options: [
+          {
+            letter: `A`,
+            text: `Aspettare che faccia lei il primo passo, tenendo il conto di tutte le volte in cui ti ha ferita.`,
+            isCorrect: false,
+            trap: `Contabilità relazionale (Scorekeeping)`,
+            feedback: `Tenere il punteggio di chi ha iniziato o chi ha più ragione alimenta amarezza silenziosa (bitter resentment) e congela l'affetto.`
+          },
+          {
+            letter: `B`,
+            text: `Comportarsi come se non fosse successo nulla e parlare solo della lista della spesa.`,
+            isCorrect: false,
+            trap: `Pace di facciata / Evitamento`,
+            feedback: `Coprire la crepa con argomenti neutri evita il disagio sul momento, ma lascia irrisolta la distanza emotiva sotto la superficie.`
+          },
+          {
+            letter: `C`,
+            text: `Avvicinarsi con tono calmo: «Ieri mi sono chiusa perché mi sono sentita giudicata e quel tema è delicato per me. Non volevo trattarti con freddezza; ci tengo a riparlarne con calma.»`,
+            isCorrect: true,
+            trap: ``,
+            feedback: `Scelta radicalmente aperta! Riconosci il tuo movimento di chiusura senza auto-punirti, condividi il vissuto emotivo sottostante e riapri la strada al dialogo.`
+          },
+          {
+            letter: `D`,
+            text: `Inviare un messaggio lunghissimo in cui elenchi punto per punto tutte le prove logiche per dimostrare che avevi ragione.`,
+            isCorrect: false,
+            trap: `Iper-spiegazione compulsiva`,
+            feedback: `Cercare di vincere un dibattito razionale attraverso messaggi lunghissimi serve a placare l'ansia di controllo, ma raramente ripara una ferita emotiva.`
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      playerName: ``,
+      calibratorScenario: 0,
+      calibratorLevel: 2,
+      scenes: {},
+      reactionHabit: ``,
+      enquiryNote: ``,
+      lastUpdated: ``
+    };
+
+    let appState = cloneDefaultState();
+    let isClinicianOpen = false;
+
+    function cloneDefaultState() {
+      return {
+        playerName: ``,
+        calibratorScenario: 0,
+        calibratorLevel: 2,
+        scenes: {},
+        reactionHabit: ``,
+        enquiryNote: ``,
+        lastUpdated: ``
+      };
+    }
+
+    function getQueryPlayerName() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const val = params.get(`player`) || params.get(`giocatore`) || ``;
+        return val.trim().slice(0, 48);
+      } catch (err) {
+        return ``;
+      }
+    }
+
+    function updateNavigationLinks() {
+      const name = (appState.playerName || ``).trim();
+      const suffix = name ? `?player=${encodeURIComponent(name)}` : ``;
+      const topIdx = document.getElementById(`top-index-link`);
+      const botIdx = document.getElementById(`bottom-index-link`);
+      const nextBtn = document.getElementById(`next-level-btn`);
+      if (topIdx) topIdx.setAttribute(`href`, `index.html${suffix}`);
+      if (botIdx) botIdx.setAttribute(`href`, `index.html${suffix}`);
+      if (nextBtn) nextBtn.setAttribute(`href`, `livello12.html${suffix}`);
+    }
+
+    async function persistState() {
+      appState.lastUpdated = new Date().toISOString();
+      updateNavigationLinks();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          const badge = document.getElementById(`save-state-badge`);
+          if (badge) {
+            badge.textContent = `Salvato`;
+            badge.setAttribute(`data-status`, `ok`);
+          }
+        } catch (err) {
+          const badge = document.getElementById(`save-state-badge`);
+          if (badge) {
+            badge.textContent = `Locale`;
+            badge.setAttribute(`data-status`, `info`);
+          }
+        }
+      }
+    }
+
+    function handlePlayerInputChange() {
+      const badge = document.getElementById(`save-state-badge`);
+      if (badge) {
+        badge.textContent = `Modificato`;
+        badge.setAttribute(`data-status`, `warn`);
+      }
+    }
+
+    function savePlayerName() {
+      const input = document.getElementById(`player-name-input`);
+      const greeting = document.getElementById(`player-greeting-text`);
+      if (!input) return;
+      const cleanName = input.value.trim().slice(0, 48);
+      appState.playerName = cleanName;
+      if (greeting) {
+        greeting.textContent = cleanName
+          ? `Partecipante attivo: ${cleanName} — pronto per essere esportato o condiviso al livello successivo.`
+          : `Nessun nome ancora salvato per questo percorso.`;
+      }
+      persistState();
+      renderClinicianTable();
+    }
+
+    function selectCalibratorScenario(idx) {
+      appState.calibratorScenario = idx;
+      renderCalibrator();
+      persistState();
+    }
+
+    function selectCalibratorLevel(lvl) {
+      appState.calibratorLevel = lvl;
+      renderCalibrator();
+      persistState();
+    }
+
+    function renderCalibrator() {
+      const scIdx = appState.calibratorScenario === 1 ? 1 : 0;
+      const lvlIdx = (appState.calibratorLevel >= 0 && appState.calibratorLevel <= 3) ? appState.calibratorLevel : 2;
+      const scenario = CALIBRATOR_DATA[scIdx];
+      const level = scenario.levels[lvlIdx];
+
+      for (let i = 0; i < 2; i++) {
+        const tab = document.getElementById(`cal-tab-${i}`);
+        if (tab) {
+          if (i === scIdx) tab.classList.add(`active`);
+          else tab.classList.remove(`active`);
+        }
+      }
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`cal-lvl-${i}`);
+        if (btn) {
+          if (i === lvlIdx) btn.classList.add(`active`);
+          else btn.classList.remove(`active`);
+        }
+      }
+
+      const speakerEl = document.getElementById(`cal-speaker-label`);
+      const promptEl = document.getElementById(`cal-prompt-text`);
+      const markerEl = document.getElementById(`cal-marker`);
+      const chipEl = document.getElementById(`cal-zone-chip`);
+      const cardEl = document.getElementById(`cal-result-card`);
+      const quoteEl = document.getElementById(`cal-response-quote`);
+      const effectEl = document.getElementById(`cal-response-effect`);
+
+      if (speakerEl) speakerEl.textContent = scenario.speaker;
+      if (promptEl) promptEl.textContent = scenario.prompt;
+      if (markerEl) {
+        markerEl.style.left = `${level.pos}%`;
+        markerEl.style.backgroundColor = level.status === `ok`
+          ? `var(--tertiary)`
+          : level.status === `alert`
+            ? `var(--error)`
+            : level.status === `warn`
+              ? `var(--warning)`
+              : `var(--primary)`;
+      }
+      if (chipEl) {
+        chipEl.textContent = level.chip;
+        if (level.status === `ok`) chipEl.removeAttribute(`data-status`);
+        else chipEl.setAttribute(`data-status`, level.status);
+      }
+      if (cardEl) cardEl.setAttribute(`data-status`, level.status);
+      if (quoteEl) quoteEl.textContent = level.quote;
+      if (effectEl) effectEl.textContent = level.effect;
+    }
+
+    function buildComicSvg(scene) {
+      const t = scene.svgType;
+      if (t === `match1`) {
+        return `
+          <svg viewBox="0 0 640 230" role="img" aria-label="Vignetta a fumetto: dialogo tra due amiche al tavolo di un bar" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-bg)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="326" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-alt)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <!-- Table in panel 1 -->
+            <rect x="60" y="182" width="200" height="10" rx="4" fill="var(--outline-variant)"/>
+            <rect x="108" y="164" width="22" height="18" rx="4" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="190" y="164" width="22" height="18" rx="4" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <!-- Giulia (left, tired) -->
+            <path d="M52 222 C52 178, 128 178, 128 222 Z" fill="var(--comic-shirt-b)"/>
+            <circle cx="90" cy="134" r="24" fill="var(--comic-skin-a)"/>
+            <path d="M64 130 C64 102, 116 102, 116 130 C112 114, 70 114, 64 130 Z" fill="var(--comic-hair-b)"/>
+            <path d="M80 132 Q84 135 87 132" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M94 132 Q98 135 101 132" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M84 146 Q90 142 96 146" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Marta (right, listening) -->
+            <path d="M192 222 C192 178, 268 178, 268 222 Z" fill="var(--comic-shirt-a)"/>
+            <circle cx="230" cy="134" r="24" fill="var(--comic-skin-c)"/>
+            <path d="M204 132 C204 100, 256 100, 256 132 C248 114, 212 114, 204 132 Z" fill="var(--comic-hair-a)"/>
+            <circle cx="222" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="237" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <path d="M223 144 Q230 146 237 144" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Speech bubble Panel 1 -->
+            <rect x="20" y="18" width="196" height="62" rx="10" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="82,80 94,80 86,96" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="83" y1="80" x2="93" y2="80" stroke="var(--comic-bubble)" stroke-width="3"/>
+            <text x="32" y="42" font-family="Figtree, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">Giulia:</text>
+            <text x="32" y="60" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">«Sono esausta per la</text>
+            <text x="32" y="74" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">pressione al lavoro...»</text>
+            <!-- Panel 2: Marta's inner conflict -->
+            <path d="M430 222 C430 170, 530 170, 530 222 Z" fill="var(--comic-shirt-a)"/>
+            <circle cx="480" cy="126" r="28" fill="var(--comic-skin-c)"/>
+            <path d="M450 124 C450 90, 510 90, 510 124 C500 104, 460 104, 450 124 Z" fill="var(--comic-hair-a)"/>
+            <circle cx="471" cy="124" r="2.5" fill="var(--on-surface)"/>
+            <circle cx="489" cy="124" r="2.5" fill="var(--on-surface)"/>
+            <line x1="472" y1="139" x2="488" y2="139" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+            <!-- Thought cloud -->
+            <rect x="346" y="20" width="268" height="58" rx="14" fill="var(--comic-thought)" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="456" cy="88" r="4.5" fill="var(--comic-thought)" stroke="var(--primary)" stroke-width="1.2"/>
+            <circle cx="465" cy="97" r="3" fill="var(--comic-thought)" stroke="var(--primary)" stroke-width="1.2"/>
+            <text x="362" y="44" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">Impulso ipercontrollato:</text>
+            <text x="362" y="62" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface)">«Sorridi e di' che va tutto bene!»</text>
+            <rect x="346" y="188" width="268" height="24" rx="6" fill="var(--background)" stroke="var(--outline-variant)"/>
+            <text x="480" y="204" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11.5" font-weight="700" fill="var(--primary)">Come rispondi con Match + 1?</text>
+          </svg>`;
+      }
+      if (t === `feedback`) {
+        return `
+          <svg viewBox="0 0 640 230" role="img" aria-label="Vignetta a fumetto: Luca condivide un feedback e Sara sente attivarsi l'allarme" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-bg)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="326" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-alt)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <!-- Luca (left, calm) -->
+            <path d="M50 222 C50 176, 130 176, 130 222 Z" fill="var(--comic-shirt-c)"/>
+            <circle cx="90" cy="132" r="24" fill="var(--comic-skin-b)"/>
+            <path d="M66 124 C68 100, 112 100, 114 124 C106 112, 74 112, 66 124 Z" fill="var(--comic-hair-c)"/>
+            <circle cx="83" cy="131" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="98" cy="131" r="2.2" fill="var(--on-surface)"/>
+            <path d="M84 143 Q90 146 96 143" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Sara (right, tense shoulders) -->
+            <path d="M192 222 C192 172, 268 172, 268 222 Z" fill="var(--comic-shirt-d)"/>
+            <circle cx="230" cy="132" r="24" fill="var(--comic-skin-a)"/>
+            <path d="M204 130 C204 98, 256 98, 256 130 C248 112, 212 112, 204 130 Z" fill="var(--comic-hair-b)"/>
+            <line x1="217" y1="125" x2="225" y2="128" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="243" y1="125" x2="235" y2="128" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="222" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="238" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <line x1="223" y1="145" x2="237" y2="145" stroke="var(--on-surface)" stroke-width="2"/>
+            <!-- Speech bubble Panel 1 -->
+            <rect x="18" y="16" width="218" height="64" rx="10" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="84,80 96,80 88,96" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="85" y1="80" x2="95" y2="80" stroke="var(--comic-bubble)" stroke-width="3"/>
+            <text x="30" y="38" font-family="Figtree, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">Luca (tono calmo):</text>
+            <text x="30" y="56" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">«Quando cambiamo piano,</text>
+            <text x="30" y="71" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">sembri irrigidirti molto...»</text>
+            <!-- Panel 2: Threat system alert -->
+            <path d="M430 222 C430 170, 530 170, 530 222 Z" fill="var(--comic-shirt-d)"/>
+            <circle cx="480" cy="128" r="26" fill="var(--comic-skin-a)"/>
+            <path d="M452 126 C452 92, 508 92, 508 126 C498 106, 462 106, 452 126 Z" fill="var(--comic-hair-b)"/>
+            <circle cx="471" cy="127" r="2.4" fill="var(--on-surface)"/>
+            <circle cx="489" cy="127" r="2.4" fill="var(--on-surface)"/>
+            <path d="M472 141 Q480 137 488 141" stroke="var(--on-surface)" stroke-width="2" fill="none"/>
+            <!-- Threat indicator -->
+            <rect x="344" y="18" width="272" height="60" rx="12" fill="var(--comic-threat)" stroke="var(--error)" stroke-width="1.5"/>
+            <text x="360" y="42" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--error)">Sistema di Minaccia attivo:</text>
+            <text x="360" y="60" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface)">«Attacco! Difenditi o chiedi scusa!»</text>
+            <rect x="346" y="188" width="268" height="24" rx="6" fill="var(--background)" stroke="var(--outline-variant)"/>
+            <text x="480" y="204" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11.5" font-weight="700" fill="var(--primary)">Primo passo: Stay Open to Feedback</text>
+          </svg>`;
+      }
+      if (t === `truth`) {
+        return `
+          <svg viewBox="0 0 640 230" role="img" aria-label="Vignetta a fumetto: Elena chiede un parere sincero su un feedback ricevuto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-bg)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="326" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-alt)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <!-- Elena (left) -->
+            <path d="M52 222 C52 178, 128 178, 128 222 Z" fill="var(--comic-shirt-d)"/>
+            <circle cx="90" cy="134" r="24" fill="var(--comic-skin-c)"/>
+            <path d="M64 132 C64 98, 116 98, 116 132 C108 114, 72 114, 64 132 Z" fill="var(--comic-hair-c)"/>
+            <circle cx="82" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="98" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <path d="M84 146 Q90 141 96 146" stroke="var(--on-surface)" stroke-width="2" fill="none"/>
+            <!-- You (right) -->
+            <path d="M192 222 C192 178, 268 178, 268 222 Z" fill="var(--comic-shirt-a)"/>
+            <circle cx="230" cy="134" r="24" fill="var(--comic-skin-a)"/>
+            <path d="M206 128 C206 100, 254 100, 254 128 C246 112, 214 112, 206 128 Z" fill="var(--comic-hair-a)"/>
+            <circle cx="222" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="238" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <line x1="223" y1="144" x2="237" y2="144" stroke="var(--on-surface)" stroke-width="2"/>
+            <!-- Speech bubble -->
+            <rect x="20" y="16" width="224" height="64" rx="10" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="84,80 96,80 88,96" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="85" y1="80" x2="95" y2="80" stroke="var(--comic-bubble)" stroke-width="3"/>
+            <text x="32" y="38" font-family="Figtree, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">Elena:</text>
+            <text x="32" y="56" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">«Dicono che a volte sembro</text>
+            <text x="32" y="71" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">troppo critica... esagerano?»</text>
+            <!-- Panel 2: Scales / Gift of Truth -->
+            <rect x="348" y="20" width="264" height="62" rx="12" fill="var(--comic-thought)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="362" y="44" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">Bivio relazionale:</text>
+            <text x="362" y="62" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface)">Compiacenza vs. Dono della Verità</text>
+            <circle cx="430" cy="134" r="26" fill="var(--positive-container)" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="430" y="138" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--secondary)">Calore</text>
+            <line x1="458" y1="134" x2="502" y2="134" stroke="var(--outline)" stroke-width="2"/>
+            <circle cx="530" cy="134" r="26" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="530" y="138" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">Onestà</text>
+            <rect x="346" y="188" width="268" height="24" rx="6" fill="var(--background)" stroke="var(--outline-variant)"/>
+            <text x="480" y="204" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11.5" font-weight="700" fill="var(--primary)">Come offri il Gift of Truth?</text>
+          </svg>`;
+      }
+      if (t === `listening`) {
+        return `
+          <svg viewBox="0 0 640 230" role="img" aria-label="Vignetta a fumetto: confronto tra postura chiusa e ascolto aperto con Big Three + 1" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-bg)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="326" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-alt)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <!-- Sister (left) -->
+            <path d="M52 222 C52 178, 128 178, 128 222 Z" fill="var(--comic-shirt-c)"/>
+            <circle cx="90" cy="134" r="24" fill="var(--comic-skin-a)"/>
+            <path d="M64 130 C64 98, 116 98, 116 130 C108 114, 72 114, 64 130 Z" fill="var(--comic-hair-b)"/>
+            <circle cx="82" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="98" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <path d="M84 145 Q90 142 96 145" stroke="var(--on-surface)" stroke-width="2" fill="none"/>
+            <!-- Speech bubble -->
+            <rect x="18" y="16" width="234" height="64" rx="10" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="84,80 96,80 88,96" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="85" y1="80" x2="95" y2="80" stroke="var(--comic-bubble)" stroke-width="3"/>
+            <text x="30" y="38" font-family="Figtree, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">Tua sorella:</text>
+            <text x="30" y="56" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">«Vorrei aiutarti a tavola ma ho</text>
+            <text x="30" y="71" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">paura di sbagliare parole...»</text>
+            <!-- You (right, subtle body check) -->
+            <path d="M192 222 C192 178, 268 178, 268 222 Z" fill="var(--comic-shirt-a)"/>
+            <circle cx="230" cy="134" r="24" fill="var(--comic-skin-c)"/>
+            <path d="M204 130 C204 98, 256 98, 256 130 C248 114, 212 114, 204 130 Z" fill="var(--comic-hair-a)"/>
+            <circle cx="222" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="238" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <line x1="224" y1="144" x2="236" y2="144" stroke="var(--on-surface)" stroke-width="2"/>
+            <!-- Panel 2: Big Three + 1 visual diagram -->
+            <rect x="346" y="18" width="268" height="44" rx="10" fill="var(--positive-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="480" y="38" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12.5" font-weight="700" fill="var(--secondary)">Segnali di Sicurezza Sociale</text>
+            <text x="480" y="53" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="11.5" fill="var(--on-surface)">Big Three + 1 durante l'ascolto</text>
+            <!-- Open smiling face -->
+            <path d="M430 222 C430 174, 530 174, 530 222 Z" fill="var(--comic-shirt-a)"/>
+            <circle cx="480" cy="128" r="28" fill="var(--comic-skin-c)"/>
+            <path d="M450 124 C450 90, 510 90, 510 124 C500 104, 460 104, 450 124 Z" fill="var(--comic-hair-a)"/>
+            <!-- Raised friendly eyebrows + closed smile -->
+            <path d="M466 116 Q472 112 477 116" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M483 116 Q488 112 494 116" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="471" cy="125" r="2.5" fill="var(--on-surface)"/>
+            <circle cx="489" cy="125" r="2.5" fill="var(--on-surface)"/>
+            <path d="M471 138 Q480 145 489 138" stroke="var(--on-surface)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <text x="364" y="108" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Respiro</text>
+            <text x="556" y="108" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Sorriso</text>
+            <text x="358" y="160" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Sopracciglia</text>
+            <text x="550" y="160" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Spalle giù</text>
+          </svg>`;
+      }
+      if (t === `proves`) {
+        return `
+          <svg viewBox="0 0 640 230" role="img" aria-label="Vignetta a fumetto: un amico parla di calorie e allenamento, bisogna comunicare un bisogno con PROVEs" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-bg)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <rect x="326" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-alt)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <!-- Friend (left, animated) -->
+            <path d="M52 222 C52 178, 128 178, 128 222 Z" fill="var(--comic-shirt-b)"/>
+            <circle cx="90" cy="134" r="24" fill="var(--comic-skin-b)"/>
+            <path d="M66 124 C68 100, 112 100, 114 124 C106 112, 74 112, 66 124 Z" fill="var(--comic-hair-a)"/>
+            <circle cx="82" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="98" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <path d="M84 143 Q90 148 96 143" stroke="var(--on-surface)" stroke-width="2" fill="none"/>
+            <!-- You (right, uneasy) -->
+            <path d="M192 222 C192 178, 268 178, 268 222 Z" fill="var(--comic-shirt-a)"/>
+            <circle cx="230" cy="134" r="24" fill="var(--comic-skin-a)"/>
+            <path d="M204 130 C204 98, 256 98, 256 130 C248 114, 212 114, 204 130 Z" fill="var(--comic-hair-b)"/>
+            <circle cx="222" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <circle cx="238" cy="132" r="2.2" fill="var(--on-surface)"/>
+            <path d="M223 146 Q230 142 237 146" stroke="var(--on-surface)" stroke-width="2" fill="none"/>
+            <!-- Bubble -->
+            <rect x="18" y="16" width="234" height="64" rx="10" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <polygon points="84,80 96,80 88,96" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="1.5"/>
+            <line x1="85" y1="80" x2="95" y2="80" stroke="var(--comic-bubble)" stroke-width="3"/>
+            <text x="30" y="38" font-family="Figtree, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">Amico:</text>
+            <text x="30" y="56" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">«Ho contato ogni caloria oggi!</text>
+            <text x="30" y="71" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="var(--on-surface-variant)">Tu come ti stai regolando?»</text>
+            <!-- Panel 2: PROVEs acronym cards -->
+            <rect x="346" y="18" width="268" height="36" rx="8" fill="var(--primary-container)" stroke="var(--primary)"/>
+            <text x="480" y="41" text-anchor="middle" font-family="Figtree, sans-serif" font-size="13" font-weight="800" fill="var(--on-primary-container)">Flexible Mind PROVEs</text>
+            <rect x="346" y="64" width="268" height="114" rx="10" fill="var(--background)" stroke="var(--outline-variant)"/>
+            <text x="362" y="86" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">P · Descrivi i fatti con brevità</text>
+            <text x="362" y="106" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">R · Rivela l'emozione senza colpe</text>
+            <text x="362" y="126" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">O · Riconosci i bisogni dell'altro</text>
+            <text x="362" y="146" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">V · Guidati dai tuoi valori</text>
+            <text x="362" y="166" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">E · Auto-indagine sull'esito</text>
+            <rect x="346" y="188" width="268" height="24" rx="6" fill="var(--background)" stroke="var(--outline-variant)"/>
+            <text x="480" y="204" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11.5" font-weight="700" fill="var(--on-surface)">Quale frase applica PROVEs?</text>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 640 230" role="img" aria-label="Vignetta a fumetto: riparazione relazionale il giorno dopo un momento di chiusura" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-bg)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <rect x="326" y="6" width="308" height="218" rx="10" fill="var(--comic-panel-alt)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <!-- Panel 1: Yesterday distance -->
+          <rect x="20" y="16" width="280" height="36" rx="8" fill="var(--comic-threat)" stroke="var(--error)" stroke-width="1.2"/>
+          <text x="160" y="39" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--error)">Ieri sera: chiusura fredda e distanza</text>
+          <path d="M52 222 C52 178, 128 178, 128 222 Z" fill="var(--comic-shirt-c)"/>
+          <circle cx="90" cy="134" r="24" fill="var(--comic-skin-a)"/>
+          <path d="M64 130 C64 100, 116 100, 116 130 C108 114, 72 114, 64 130 Z" fill="var(--comic-hair-c)"/>
+          <circle cx="84" cy="132" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="98" cy="132" r="2.2" fill="var(--on-surface)"/>
+          <path d="M84 146 Q90 142 96 146" stroke="var(--on-surface)" stroke-width="2" fill="none"/>
+          <line x1="158" y1="86" x2="158" y2="210" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M192 222 C192 178, 268 178, 268 222 Z" fill="var(--comic-shirt-a)"/>
+          <circle cx="230" cy="134" r="24" fill="var(--comic-skin-c)"/>
+          <path d="M204 130 C204 98, 256 98, 256 130 C248 114, 212 114, 204 130 Z" fill="var(--comic-hair-a)"/>
+          <circle cx="222" cy="132" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="238" cy="132" r="2.2" fill="var(--on-surface)"/>
+          <line x1="224" y1="145" x2="236" y2="145" stroke="var(--on-surface)" stroke-width="2"/>
+          <!-- Panel 2: Today bridge -->
+          <rect x="346" y="18" width="268" height="44" rx="10" fill="var(--positive-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="480" y="38" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--secondary)">Oggi: costruire un ponte invece di</text>
+          <text x="480" y="53" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--secondary)">tenere il punteggio o far finta di nulla</text>
+          <path d="M366 222 C366 178, 442 178, 442 222 Z" fill="var(--comic-shirt-c)"/>
+          <circle cx="404" cy="134" r="24" fill="var(--comic-skin-a)"/>
+          <path d="M378 130 C378 100, 430 100, 430 130 C422 114, 386 114, 378 130 Z" fill="var(--comic-hair-c)"/>
+          <circle cx="398" cy="132" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="412" cy="132" r="2.2" fill="var(--on-surface)"/>
+          <path d="M398 144 Q404 148 410 144" stroke="var(--on-surface)" stroke-width="2" fill="none"/>
+          <path d="M446 142 Q480 122 514 142" stroke="var(--tertiary)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M518 222 C518 178, 594 178, 594 222 Z" fill="var(--comic-shirt-a)"/>
+          <circle cx="556" cy="134" r="24" fill="var(--comic-skin-c)"/>
+          <path d="M530 130 C530 98, 582 98, 582 130 C574 114, 538 114, 530 130 Z" fill="var(--comic-hair-a)"/>
+          <circle cx="548" cy="132" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="564" cy="132" r="2.2" fill="var(--on-surface)"/>
+          <path d="M548 144 Q556 149 564 144" stroke="var(--on-surface)" stroke-width="2" fill="none"/>
+          <rect x="346" y="188" width="268" height="24" rx="6" fill="var(--background)" stroke="var(--outline-variant)"/>
+          <text x="480" y="204" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11.5" font-weight="700" fill="var(--primary)">Come riapri il dialogo?</text>
+        </svg>`;
+    }
+
+    function getSceneRecord(sceneId) {
+      if (!appState.scenes[sceneId]) {
+        appState.scenes[sceneId] = {
+          attempts: 0,
+          firstChoice: ``,
+          firstCorrect: false,
+          solved: false,
+          trapsEncountered: [],
+          lastSelectedIdx: -1
+        };
+      }
+      return appState.scenes[sceneId];
+    }
+
+    function renderScenes() {
+      const container = document.getElementById(`scenes-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      SCENES.forEach(function(scene) {
+        const rec = getSceneRecord(scene.id);
+        const card = document.createElement(`article`);
+        card.className = `scene-card${rec.solved ? ` completed` : ``}`;
+        card.id = `scene-card-${scene.id}`;
+
+        const badgeStatus = rec.solved ? `ok` : `info`;
+        const badgeText = rec.solved ? `Completata` : `Da completare`;
+        const chipStatusAttr = rec.solved ? `` : ` data-status="info"`;
+
+        const transcriptHtml = scene.transcript
+          .map(function(line) { return `<p>${line}</p>`; })
+          .join(``);
+
+        const optionsHtml = scene.options
+          .map(function(opt, idx) {
+            let cls = `option-btn`;
+            if (rec.solved && opt.isCorrect) {
+              cls += ` selected-right`;
+            } else if (rec.lastSelectedIdx === idx && !opt.isCorrect) {
+              cls += ` selected-wrong`;
+            }
+            const disabledAttr = rec.solved ? ` disabled` : ``;
+            return `
+              <button type="button" class="${cls}" onclick="answerScene(${scene.id}, ${idx})"${disabledAttr}>
+                <span class="option-letter">${opt.letter}</span>
+                <span>${opt.text}</span>
+              </button>`;
+          })
+          .join(``);
+
+        let feedbackHtml = ``;
+        if (rec.lastSelectedIdx >= 0 && rec.lastSelectedIdx < scene.options.length) {
+          const chosen = scene.options[rec.lastSelectedIdx];
+          if (chosen.isCorrect) {
+            feedbackHtml = `
+              <div class="feedback-panel is-success visible" role="status">
+                <p class="feedback-title">Risposta efficace · ${scene.skill}</p>
+                <p class="feedback-body">${chosen.feedback}</p>
+              </div>`;
+          } else {
+            feedbackHtml = `
+              <div class="feedback-panel is-error visible" role="status">
+                <p class="feedback-title">Approfondimento psicoeducativo · Riprova</p>
+                <p class="feedback-body">${chosen.feedback}</p>
+                <span class="trap-tag">Meccanismo rilevato: ${chosen.trap}</span>
+              </div>`;
+          }
+        }
+
+        card.innerHTML = `
+          <div class="scene-header">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+              <span class="chip" data-status="info">${scene.code} · ${scene.skill}</span>
+              <span class="chip"${chipStatusAttr}>${badgeText}</span>
+            </div>
+            <span style="font-family:var(--font-label); font-size:var(--label-size); color:var(--on-surface-variant);">
+              Tentativi: ${rec.attempts}
+            </span>
+          </div>
+          <h3 class="subhead">${scene.title}</h3>
+          <div class="comic-frame">${buildComicSvg(scene)}</div>
+          <div class="comic-transcript">${transcriptHtml}</div>
+          <p class="question-prompt">${scene.question}</p>
+          <div class="options-grid">${optionsHtml}</div>
+          ${feedbackHtml}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function answerScene(sceneId, optionIdx) {
+      const scene = SCENES.find(function(s) { return s.id === sceneId; });
+      if (!scene) return;
+      const rec = getSceneRecord(sceneId);
+      if (rec.solved) return;
+
+      const chosen = scene.options[optionIdx];
+      if (!chosen) return;
+
+      rec.attempts += 1;
+      rec.lastSelectedIdx = optionIdx;
+
+      if (rec.attempts === 1) {
+        rec.firstChoice = chosen.letter;
+        rec.firstCorrect = chosen.isCorrect;
+      }
+
+      if (chosen.isCorrect) {
+        rec.solved = true;
+      } else if (chosen.trap && rec.trapsEncountered.indexOf(chosen.trap) === -1) {
+        rec.trapsEncountered.push(chosen.trap);
+      }
+
+      renderScenes();
+      updateSummaryAndCompletion();
+      renderClinicianTable();
+      persistState();
+    }
+
+    function selectReactionHabit(habit) {
+      appState.reactionHabit = habit;
+      renderEnquirySection();
+      persistState();
+    }
+
+    function handleEnquiryInput() {
+      const msg = document.getElementById(`enquiry-save-msg`);
+      if (msg) msg.textContent = `Bozza modificata (ricorda di salvare)`;
+    }
+
+    function saveEnquiryNote() {
+      const ta = document.getElementById(`enquiry-note-input`);
+      const msg = document.getElementById(`enquiry-save-msg`);
+      if (ta) appState.enquiryNote = ta.value.trim();
+      if (msg) msg.textContent = `Riflessione salvata nel percorso.`;
+      persistState();
+      renderClinicianTable();
+    }
+
+    function renderEnquirySection() {
+      const habits = [
+        `Difesa rapida e giustificazioni`,
+        `Iper-scuse per chiudere il disagio`,
+        `Chiusura educata / Match -1`,
+        `Risolvere il problema invece di ascoltare`
+      ];
+      habits.forEach(function(h, idx) {
+        const btn = document.getElementById(`react-btn-${idx}`);
+        if (btn) {
+          if (appState.reactionHabit === h) btn.classList.add(`active`);
+          else btn.classList.remove(`active`);
+        }
+      });
+      const ta = document.getElementById(`enquiry-note-input`);
+      if (ta && ta.value !== (appState.enquiryNote || ``)) {
+        ta.value = appState.enquiryNote || ``;
+      }
+    }
+
+    function computeStats() {
+      let solvedCount = 0;
+      let firstCorrectCount = 0;
+      let trapCount = 0;
+      SCENES.forEach(function(s) {
+        const rec = getSceneRecord(s.id);
+        if (rec.solved) solvedCount += 1;
+        if (rec.firstCorrect) firstCorrectCount += 1;
+        trapCount += rec.trapsEncountered.length;
+      });
+      return {
+        solvedCount: solvedCount,
+        firstCorrectCount: firstCorrectCount,
+        trapCount: trapCount
+      };
+    }
+
+    function updateSummaryAndCompletion() {
+      const stats = computeStats();
+      const total = SCENES.length;
+      const pct = Math.round((stats.solvedCount / total) * 100);
+
+      const progressLabel = document.getElementById(`progress-label`);
+      const scorePill = document.getElementById(`score-pill`);
+      const progressFill = document.getElementById(`progress-fill`);
+      const progressRole = document.getElementById(`progress-bar-role`);
+      if (progressLabel) progressLabel.textContent = `Avanzamento scene a fumetto: ${stats.solvedCount} su ${total} completate`;
+      if (scorePill) scorePill.textContent = `Prima risposta corretta: ${stats.firstCorrectCount}/${total}`;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (progressRole) progressRole.setAttribute(`aria-valuenow`, String(stats.solvedCount));
+
+      const kpiScenesVal = document.getElementById(`kpi-scenes-val`);
+      const kpiScenesCap = document.getElementById(`kpi-scenes-cap`);
+      const kpiScenesCard = document.getElementById(`kpi-scenes-card`);
+      const kpiFirstVal = document.getElementById(`kpi-first-val`);
+      const kpiFirstCard = document.getElementById(`kpi-first-card`);
+      const kpiTrapsVal = document.getElementById(`kpi-traps-val`);
+      const badge = document.getElementById(`completion-badge`);
+      const section = document.getElementById(`completion-section`);
+      const callout = document.getElementById(`completion-status-callout`);
+
+      if (kpiScenesVal) kpiScenesVal.textContent = `${stats.solvedCount} / ${total}`;
+      if (kpiFirstVal) kpiFirstVal.textContent = `${stats.firstCorrectCount} / ${total}`;
+      if (kpiTrapsVal) kpiTrapsVal.textContent = String(stats.trapCount);
+
+      const allDone = stats.solvedCount === total;
+      if (allDone) {
+        if (kpiScenesCard) kpiScenesCard.setAttribute(`data-status`, `ok`);
+        if (kpiFirstCard) kpiFirstCard.setAttribute(`data-status`, `ok`);
+        if (kpiScenesCap) kpiScenesCap.textContent = `Tutte le scene completate`;
+        if (badge) {
+          badge.textContent = `Livello completato`;
+          badge.removeAttribute(`data-status`);
+        }
+        if (section) section.classList.add(`is-complete`);
+        if (callout) {
+          callout.setAttribute(`data-status`, `ok`);
+          const who = appState.playerName ? `Ottimo lavoro, ${appState.playerName}! ` : `Ottimo lavoro! `;
+          callout.textContent = `${who}Hai completato tutte le 6 scene del Livello 11. Puoi esportare i dati nell'Area Clinico o passare subito al Livello 12.`;
+        }
+      } else {
+        if (kpiScenesCard) kpiScenesCard.removeAttribute(`data-status`);
+        if (kpiFirstCard) kpiFirstCard.removeAttribute(`data-status`);
+        if (kpiScenesCap) kpiScenesCap.textContent = `Mancano ${total - stats.solvedCount} scene`;
+        if (badge) {
+          badge.textContent = `In corso`;
+          badge.setAttribute(`data-status`, `info`);
+        }
+        if (section) section.classList.remove(`is-complete`);
+        if (callout) {
+          callout.setAttribute(`data-status`, `info`);
+          callout.textContent = `Completa tutte le 6 scene a fumetto sopra per consolidare le competenze del Capitolo 11 e prepararti al Livello 12.`;
+        }
+      }
+    }
+
+    function toggleClinicianArea() {
+      isClinicianOpen = !isClinicianOpen;
+      const body = document.getElementById(`clinician-body`);
+      const label = document.getElementById(`clinician-toggle-label`);
+      const section = document.getElementById(`clinician-section`);
+      if (body) {
+        if (isClinicianOpen) body.classList.add(`open`);
+        else body.classList.remove(`open`);
+      }
+      if (label) label.textContent = isClinicianOpen ? `Chiudi pannello` : `Apri pannello`;
+      if (isClinicianOpen && section) {
+        renderClinicianTable();
+        section.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function renderClinicianTable() {
+      const tbody = document.getElementById(`clinician-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = ``;
+
+      SCENES.forEach(function(scene) {
+        const rec = getSceneRecord(scene.id);
+        const tr = document.createElement(`tr`);
+        const statusText = rec.solved ? `Completata` : `In attesa`;
+        const firstText = rec.firstChoice
+          ? `${rec.firstChoice} (${rec.firstCorrect ? `Corretta` : `Errata`})`
+          : `—`;
+        const trapsText = rec.trapsEncountered.length > 0
+          ? rec.trapsEncountered.join(`; `)
+          : `Nessuna`;
+
+        tr.innerHTML = `
+          <td><strong>${scene.code}</strong> · ${scene.skill}</td>
+          <td>${statusText}</td>
+          <td>${rec.attempts}</td>
+          <td>${firstText}</td>
+          <td>${trapsText}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function csvEscape(val) {
+      const str = String(val === undefined || val === null ? `` : val).replace(/\r?\n/g, ` `);
+      return `"${str.replace(/"/g, `""`)}"`;
+    }
+
+    function exportClinicianCSV() {
+      const stats = computeStats();
+      const player = appState.playerName ? appState.playerName : `Anonimo`;
+      const dateStr = new Date().toLocaleString(`it-IT`);
+
+      const rows = [
+        [`Giocatore`, `Livello`, `Data Esportazione`, `Scena`, `Abilità RO-DBT`, `Completata`, `Tentativi`, `Prima Scelta`, `Prima Risposta Corretta`, `Trappole OC Rilevate`, `Reazione Abituale`, `Nota Auto-Indagine`, `Totale Prima Risposta`]
+      ];
+
+      SCENES.forEach(function(scene) {
+        const rec = getSceneRecord(scene.id);
+        rows.push([
+          player,
+          `Livello 11 - Legami Stretti, Comunicazione e Feedback`,
+          dateStr,
+          `${scene.code}: ${scene.title}`,
+          scene.skill,
+          rec.solved ? `Sì` : `No`,
+          rec.attempts,
+          rec.firstChoice || `-`,
+          rec.firstChoice ? (rec.firstCorrect ? `Sì` : `No`) : `-`,
+          rec.trapsEncountered.length ? rec.trapsEncountered.join(` | `) : `Nessuna`,
+          appState.reactionHabit || `-`,
+          appState.enquiryNote || `-`,
+          `${stats.firstCorrectCount}/${SCENES.length}`
+        ]);
+      });
+
+      const csvContent = `\uFEFF` + rows.map(function(row) {
+        return row.map(csvEscape).join(`;`);
+      }).join(`\n`);
+
+      const safeSlug = player.toLowerCase().replace(/[^a-z0-9]+/g, `-`).replace(/^-|-$/g, ``) || `partecipante`;
+      const filename = `rodbt-livello11-${safeSlug}.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      const msg = document.getElementById(`clinician-action-msg`);
+      if (msg) msg.textContent = `Esportato file ${filename}`;
+    }
+
+    function resetLevelProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clicca di nuovo per confermare`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Azzera progressi Livello 11</span>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      const keptName = appState.playerName;
+      appState = cloneDefaultState();
+      appState.playerName = keptName;
+
+      const enquiryMsg = document.getElementById(`enquiry-save-msg`);
+      const clinMsg = document.getElementById(`clinician-action-msg`);
+      if (enquiryMsg) enquiryMsg.textContent = ``;
+      if (clinMsg) clinMsg.textContent = `Progressi del Livello 11 azzerati (nome mantenuto).`;
+
+      renderCalibrator();
+      renderScenes();
+      renderEnquirySection();
+      updateSummaryAndCompletion();
+      renderClinicianTable();
+      persistState();
+    }
+
+    async function initApp() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          saved = null;
+        }
+      }
+
+      if (saved && typeof saved === `object`) {
+        appState = {
+          playerName: typeof saved.playerName === `string` ? saved.playerName : ``,
+          calibratorScenario: typeof saved.calibratorScenario === `number` ? saved.calibratorScenario : 0,
+          calibratorLevel: typeof saved.calibratorLevel === `number` ? saved.calibratorLevel : 2,
+          scenes: saved.scenes && typeof saved.scenes === `object` ? saved.scenes : {},
+          reactionHabit: typeof saved.reactionHabit === `string` ? saved.reactionHabit : ``,
+          enquiryNote: typeof saved.enquiryNote === `string` ? saved.enquiryNote : ``,
+          lastUpdated: typeof saved.lastUpdated === `string` ? saved.lastUpdated : ``
+        };
+      }
+
+      const urlPlayer = getQueryPlayerName();
+      if (urlPlayer && !appState.playerName) {
+        appState.playerName = urlPlayer;
+      }
+
+      const nameInput = document.getElementById(`player-name-input`);
+      const greeting = document.getElementById(`player-greeting-text`);
+      if (nameInput) nameInput.value = appState.playerName || ``;
+      if (greeting) {
+        greeting.textContent = appState.playerName
+          ? `Partecipante attivo: ${appState.playerName} — pronto per essere esportato o condiviso al livello successivo.`
+          : `Nessun nome ancora salvato per questo percorso.`;
+      }
+
+      updateNavigationLinks();
+      renderCalibrator();
+      renderScenes();
+      renderEnquirySection();
+      updateSummaryAndCompletion();
+      renderClinicianTable();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>RO-DBT Livello 1 — Questo libro fa per te?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette richiesta: crema, verde salvia e blu petrolio (su base Haven) */
+      --background: #f6f3eb;
+      --surface-container-low: #fdfcf8;
+      --surface-container: #e3ece4;
+      --surface-container-high: #d3e1d6;
+
+      /* Ink */
+      --on-surface: #1e2629;
+      --on-surface-variant: #4c595c;
+
+      /* Rules */
+      --outline: #b6c2bd;
+      --outline-variant: #d6ded9;
+
+      /* Accents: blu petrolio & verde salvia */
+      --primary: #275867;
+      --on-primary: #ffffff;
+      --primary-container: #dfecef;
+      --on-primary-container: #193c47;
+      --secondary: #446850;
+      --tertiary: #5d8066;
+      --error: #a63d32;
+      --on-error: #ffffff;
+      --error-container: #fae9e7;
+      --on-error-container: #73231b;
+
+      /* Semantic */
+      --positive: #366a48;
+      --positive-container: #e2efe6;
+      --on-positive-container: #20492e;
+      --warning: #8f5c1e;
+      --warning-container: #f6ebd9;
+
+      /* Data series */
+      --data-1: #275867;
+      --data-2: #5d8066;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c2cbc6;
+
+      /* Focus */
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+
+      /* Type scale (Narrative, calibrato per colonna mobile-first 680px) */
+      --display-size: clamp(2rem, 1.45rem + 2.4vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Haven) */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+      --focus-ring: 0 0 0 2px var(--surface-container-low), 0 0 0 4px var(--focus);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out);
+    }
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Mobile-first 680px shell */
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Haven Typography */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong, .headline b { font-weight: 600; }
+
+    .display-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-xs);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-top: var(--space-xs);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Hairline panels */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    .panel-sage {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Header & Progress Bar */
+    .level-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .series-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .player-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .btn-inline-link {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-inline-link:hover { background-color: var(--primary-container); }
+
+    /* Progress Block */
+    .progress-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .progress-value {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .step-dots {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      margin-top: var(--space-xs);
+    }
+
+    .step-pill {
+      flex: 1 1 auto;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .step-pill:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .step-pill.is-done {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .step-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      text-decoration: none;
+    }
+
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-row .field-group { flex: 1 1 220px; }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.875rem;
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: 2.25rem;
+    }
+    .textarea-input {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .form-feedback {
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      margin-top: var(--space-xs);
+      min-height: 1.2em;
+    }
+    .form-feedback.is-error { color: var(--error); }
+    .form-feedback.is-ok { color: var(--positive); }
+
+    /* Characters Grid (Pre-training) */
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .cast-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .cast-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .cast-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+    }
+    .cast-avatar.is-sage {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .cast-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .cast-role {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Comic Vignette */
+    .comic-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-long) var(--ease-out);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .comic-frame {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .comic-caption-bar {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .comic-svg-wrap {
+      width: 100%;
+      background: var(--surface-container-low);
+      display: block;
+    }
+
+    .comic-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .comic-dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+    }
+
+    .speech-bubble {
+      position: relative;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .speech-bubble.is-thought {
+      background: var(--surface-container);
+      border-style: dashed;
+      border-color: var(--secondary);
+    }
+    .speech-bubble.is-narrator {
+      background: var(--primary-container);
+      border-color: transparent;
+      color: var(--on-primary-container);
+    }
+
+    .speaker-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .speech-bubble.is-thought .speaker-name { color: var(--secondary); }
+    .speech-bubble.is-narrator .speaker-name { color: var(--on-primary-container); }
+
+    .speech-text {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.55;
+    }
+
+    /* MCQ Question & Options */
+    .question-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-card:hover {
+      background: var(--surface-container);
+    }
+    .option-card.is-selected-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .option-card.is-selected-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .option-card.is-inspected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .option-card.is-selected-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-card.is-selected-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .option-card.is-inspected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1;
+    }
+
+    .option-text {
+      font-size: 0.96875rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .option-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    /* Psychoeducational Feedback Box */
+    .feedback-panel {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .feedback-panel.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .feedback-panel.is-wrong {
+      background: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--on-surface);
+    }
+    .feedback-panel.is-review {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin: 0;
+    }
+
+    .feedback-copy {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.6;
+    }
+
+    .other-explanations {
+      margin-top: var(--space-xs);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    .other-explanations summary {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .all-options-notes {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .mini-note {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Scene Navigation Footer */
+    .scene-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Reflection & Completion */
+    .reflection-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .char-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .completion-banner {
+      background: var(--surface-container);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .completion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .completion-actions .btn {
+      flex: 1 1 200px;
+    }
+
+    /* Clinician Area (collapsible secondary tool) */
+    .clinician-details {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .clinician-summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 500;
+      color: var(--primary);
+    }
+    .clinician-summary:hover {
+      background: var(--surface-container);
+    }
+
+    .clinician-body {
+      margin-top: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .metric-tile {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .metric-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin: 2px 0 0;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .clinician-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .clinician-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm);
+      border-bottom: var(--hairline-control);
+    }
+
+    .clinician-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .clinician-table tr:hover td {
+      background: var(--surface-container);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .status-pill.is-ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-pill.is-warn {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .status-pill.is-pending {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .reflection-preview {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      white-space: pre-wrap;
+    }
+
+    .is-hidden { display: none !important; }
+
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .panel, .clinician-body {
+        padding: var(--space-md);
+      }
+      .completion-actions .btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="level-header">
+      <div class="header-top-row">
+        <span class="series-tag">Percorso RO-DBT · Livello 1</span>
+        <div id="player-badge" class="player-badge is-hidden">
+          <span id="player-greeting-text">Partecipante</span>
+          <button type="button" class="btn-inline-link" onclick="toggleNameEditor(true)">Cambia nome</button>
+        </div>
+      </div>
+      <div>
+        <p class="label">Capitolo 1 · Introduzione al percorso</p>
+        <h1 class="headline display-title">Questo libro fa per te? <strong>Scoprire l’ipercontrollo</strong></h1>
+        <p class="caption-sage">
+          Una storia interattiva tra vignette, psicoeducazione e riflessione clinica su ipercontrollo maladattivo, solitudine emotiva, segnalazione sociale e lavoro di squadra.
+        </p>
+      </div>
+    </header>
+
+    <!-- Progress Tracker -->
+    <section class="progress-panel" aria-label="Avanzamento del livello">
+      <div class="progress-meta">
+        <span class="label" id="progress-stage-label">Fase iniziale</span>
+        <span class="progress-value" id="progress-percent-text">0% · 0/7 completati</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="step-dots" id="step-dots">
+        <button type="button" class="step-pill is-active" onclick="goToStep(0)">Intro</button>
+        <button type="button" class="step-pill" onclick="goToStep(1)">1</button>
+        <button type="button" class="step-pill" onclick="goToStep(2)">2</button>
+        <button type="button" class="step-pill" onclick="goToStep(3)">3</button>
+        <button type="button" class="step-pill" onclick="goToStep(4)">4</button>
+        <button type="button" class="step-pill" onclick="goToStep(5)">5</button>
+        <button type="button" class="step-pill" onclick="goToStep(6)">6</button>
+        <button type="button" class="step-pill" onclick="goToStep(7)">Riflessione</button>
+      </div>
+    </section>
+
+    <!-- Player Name Setup / Editor -->
+    <section id="name-card" class="panel">
+      <p class="label">Personalizzazione del diario</p>
+      <h2 class="headline section-title" id="name-card-title">Come possiamo <strong>chiamarti?</strong></h2>
+      <p class="caption-sage" id="name-card-subtitle">
+        Il tuo nome accompagnerà le scene e verrà salvato automaticamente per i livelli successivi e per il riepilogo clinico.
+      </p>
+      <div class="field-row" style="margin-top: var(--space-md);">
+        <div class="field-group">
+          <label for="player-name-input" class="field-label">Nome o pseudonimo</label>
+          <input type="text" id="player-name-input" class="text-input" maxlength="40" autocomplete="given-name" oninput="clearNameFeedback()">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="savePlayerName()">Salva e continua</button>
+      </div>
+      <div id="name-feedback" class="form-feedback" aria-live="polite"></div>
+    </section>
+
+    <!-- Step 0: Intro & 5 Characters -->
+    <section id="intro-section" class="panel">
+      <p class="label">Orientamento al Capitolo 1</p>
+      <h2 class="headline section-title">Oltre l’apparenza: <strong>i cinque compagni di viaggio</strong></h2>
+      <p>
+        La <strong>RO-DBT (Radically Open Dialectical Behavior Therapy)</strong> nasce per chi affronta disturbi alimentari e sofferenze legate a un <strong>ipercontrollo maladattivo</strong>: persone spesso percepite come responsabili, precise e autonome, che però pagano un prezzo altissimo in rigidità, solitudine emotiva e fatica nel ricevere vicinanza.
+      </p>
+      <p>
+        Nel Capitolo 1 incontriamo cinque personaggi che ci accompagneranno lungo tutto il percorso. Ognuno mostra un volto diverso dello stesso nucleo:
+      </p>
+
+      <div class="cast-grid">
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-avatar">St</span>
+            <h3 class="cast-name">Stephanie</h3>
+          </div>
+          <p class="cast-role">Perfezionismo, regole rigide e bisogno di prevedere ogni esito prima di agire.</p>
+        </article>
+
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-avatar is-sage">Am</span>
+            <h3 class="cast-name">Amy</h3>
+          </div>
+          <p class="cast-role">Silenzio sui propri bisogni, sorriso composto e paura di pesare sugli altri.</p>
+        </article>
+
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-avatar">Su</span>
+            <h3 class="cast-name">Suzi</h3>
+          </div>
+          <p class="cast-role">Standard severissimi, autocritica costante e chiusura protettiva nelle relazioni.</p>
+        </article>
+
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-avatar is-sage">Jo</span>
+            <h3 class="cast-name">John</h3>
+          </div>
+          <p class="cast-role">Disciplina estrema su corpo e alimentazione mascherata da forza e autocontrollo.</p>
+        </article>
+
+        <article class="cast-card">
+          <div class="cast-header">
+            <span class="cast-avatar">An</span>
+            <h3 class="cast-name">Antonio</h3>
+          </div>
+          <p class="cast-role">Distanza emotiva, ricerca di prestazione e fatica nell’affidarsi a un aiuto esterno.</p>
+        </article>
+      </div>
+
+      <div class="scene-nav" style="margin-top: var(--space-lg);">
+        <span class="label" id="intro-status-note">6 scene a fumetto interattive</span>
+        <button type="button" class="btn btn-primary" onclick="startScenes()">Inizia dalla Scena 1 →</button>
+      </div>
+    </section>
+
+    <!-- Active Comic Scene Container -->
+    <section id="scene-section" class="panel is-hidden" aria-live="polite">
+      <div id="scene-render-target"></div>
+    </section>
+
+    <!-- Step 7: Final Reflection & Level Completion -->
+    <section id="reflection-section" class="panel is-hidden">
+      <p class="label">Sintesi personale · Livello 1</p>
+      <h2 class="headline section-title">La tua <strong>riflessione finale</strong></h2>
+      <p>
+        Hai attraversato tutte le scene del Capitolo 1. Prima di passare al livello successivo, prenditi un momento per annotare che cosa risuona di più nella tua storia personale: questo spazio è solo per te e per il confronto con il tuo eventuale team di cura.
+      </p>
+
+      <div class="panel-sage">
+        <p class="label" style="color: var(--secondary);">Domanda guida</p>
+        <p style="margin: var(--space-xs) 0 0;">
+          Tra i segnali esplorati con Stephanie, Amy, Suzi, John e Antonio — rigidità nelle regole, mascheramento delle emozioni, solitudine emotiva o resistenza a chiedere aiuto — quale riconosci più vicino al tuo modo abituale di proteggerti? Che aspetto avrebbe un piccolo passo di apertura questa settimana?
+        </p>
+      </div>
+
+      <div class="field-group" style="margin-top: var(--space-md);">
+        <label for="reflection-textarea" class="field-label">La tua riflessione (salvata nello storico personale)</label>
+        <textarea id="reflection-textarea" class="textarea-input" maxlength="2000" oninput="onReflectionInput()"></textarea>
+        <div class="char-counter" id="reflection-counter">0 / 2000 caratteri</div>
+      </div>
+
+      <div id="reflection-feedback" class="form-feedback" aria-live="polite"></div>
+
+      <div class="scene-nav">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(6)">← Torna alla Scena 6</button>
+        <button type="button" class="btn btn-primary" id="save-reflection-btn" onclick="saveReflectionAndComplete()">Salva riflessione e completa il Livello 1</button>
+      </div>
+
+      <div id="completion-banner" class="completion-banner is-hidden">
+        <div>
+          <p class="label" style="color: var(--secondary);">Traguardo raggiunto</p>
+          <h3 class="headline" style="font-size: var(--headline-size); margin-top: var(--space-xs);">Livello 1 completato, <strong id="completion-player-name">partecipante</strong></h3>
+          <p class="caption-sage">
+            Il completamento del Livello 1 e la tua riflessione sono stati registrati. Puoi esportare il riepilogo dall’Area Clinico qui sotto oppure proseguire.
+          </p>
+        </div>
+        <div class="completion-actions">
+          <a href="livello2.html" class="btn btn-primary">Passa al Livello 2 →</a>
+          <a href="index.html" class="btn btn-secondary">Torna al Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinician Area -->
+    <details id="clinician-area" class="clinician-details">
+      <summary class="clinician-summary">
+        <span>Area Clinico · Riepilogo ed Esportazione CSV</span>
+        <span class="label" id="clinician-badge-status">In corso</span>
+      </summary>
+      <div class="clinician-body">
+        <div>
+          <p class="label">Monitoraggio sessione</p>
+          <h2 class="headline" style="font-size: var(--subhead-size); margin-top: var(--space-xs);">Quadro sintetico del <strong>Livello 1</strong></h2>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <p class="label">Partecipante</p>
+            <p class="metric-num" id="clinician-name-val" style="font-size: 1.0625rem;">Non inserito</p>
+          </div>
+          <div class="metric-tile">
+            <p class="label">Scene completate</p>
+            <p class="metric-num" id="clinician-scenes-val">0 / 6</p>
+          </div>
+          <div class="metric-tile">
+            <p class="label">1° tentativo corretto</p>
+            <p class="metric-num" id="clinician-accuracy-val">0 / 6</p>
+          </div>
+          <div class="metric-tile">
+            <p class="label">Stato Livello 1</p>
+            <p class="metric-num" id="clinician-status-val" style="font-size: 1.0625rem;">In corso</p>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="clinician-table">
+            <thead>
+              <tr>
+                <th>Scena</th>
+                <th>Costrutto RO-DBT</th>
+                <th>1° Tentativo</th>
+                <th>Risposta attuale</th>
+              </tr>
+            </thead>
+            <tbody id="clinician-table-body"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <p class="label" style="margin-bottom: var(--space-xs);">Riflessione salvata (rodbt_reflections)</p>
+          <div id="clinician-reflection-preview" class="reflection-preview">Nessuna riflessione salvata al momento.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="csv-delimiter-select" class="field-label">Formato separatore CSV</label>
+            <select id="csv-delimiter-select" class="select-input">
+              <option value=";">Punto e virgola (;) — Excel italiano</option>
+              <option value=",">Virgola (,) — Google Sheets / Standard</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="exportClinicianCSV()">Esporta CSV per Excel / Google Sheets</button>
+        </div>
+        <div id="clinician-export-feedback" class="form-feedback" aria-live="polite"></div>
+
+        <div class="btn-row" style="border-top: var(--hairline); padding-top: var(--space-md); justify-content: space-between;">
+          <span class="label">Gestione dati locali del livello</span>
+          <button type="button" class="btn btn-danger-outline" id="reset-level-btn" onclick="resetLevelProgress(this)">Azzera progressi Livello 1</button>
+        </div>
+      </div>
+    </details>
+
+    <footer class="source-footer">
+      Contenuti ispirati al Capitolo 1 di <em>The Radically Open DBT Workbook for Eating Disorders</em> (Karyn D. Hall, Ellen Astrachan-Fletcher, Mima Simic — New Harbinger Publications). Strumento psicoeducativo di accompagnamento: non sostituisce la valutazione di un team clinico qualificato.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SCENES = [
+      {
+        id: 1,
+        kicker: `Scena 1 di 6 · Ipercontrollo maladattivo`,
+        title: `Stephanie e l’invito imprevisto`,
+        construct: `Ipercontrollo maladattivo`,
+        illustrationId: `stephanie`,
+        dialogues: [
+          {
+            type: `narrator`,
+            speaker: `Contesto`,
+            text: `È venerdì pomeriggio. Stephanie ha pianificato con precisione millimetrica ogni pasto, l’orario dello studio e la routine serale. Un’amica le scrive: «Passo sotto casa tua tra dieci minuti, prendiamo un caffè insieme?»`
+          },
+          {
+            type: `thought`,
+            speaker: `Pensiero di Stephanie`,
+            text: `«Non era previsto nella mia lista. Se esco adesso salta la mia tabella oraria e poi non saprò gestire la merenda. Meglio rispondere che sono sommersa dal lavoro.»`
+          },
+          {
+            type: `speech`,
+            speaker: `Stephanie (al telefono)`,
+            text: `«Mi dispiace tantissimo, oggi proprio non riesco! Facciamo la prossima settimana, così organizziamo tutto con calma.»`
+          }
+        ],
+        question: `Dal punto di vista della RO-DBT, che cosa rende questo funzionamento un esempio di ipercontrollo maladattivo?`,
+        correctIndex: 1,
+        options: [
+          {
+            letter: `A`,
+            text: `Stephanie sta mostrando una sana capacità organizzativa: rispettare sempre i propri programmi protegge dall’ansia ed è l’obiettivo principale della terapia.`,
+            feedback: `L’autocontrollo è effettivamente una risorsa utile quando rimane flessibile, ma qui non sta proteggendo il benessere di Stephanie: sta prendendo il sopravvento sulla sua vita sociale. In RO-DBT il problema non è l’organizzazione in sé, bensì la rigidità che impedisce di adattarsi all’imprevisto e di godersi una connessione spontanea.`
+          },
+          {
+            letter: `B`,
+            text: `L’autocontrollo è diventato rigido e iper-pianificato: pur di evitare incertezza ed errori alimentari o di routine, Stephanie sacrifica la spontaneità e la vicinanza.`,
+            feedback: `Esatto! La RO-DBT distingue tra autocontrollo sano e ipercontrollo maladattivo. Quando il bisogno di regole, prevedibilità e perfezione diventa inflessibile, finisce per restringere la vita, alimentare la tensione interiore e bloccare le opportunità di relazione autentica.`
+          },
+          {
+            letter: `C`,
+            text: `Stephanie soffre di ipocontrollo emotivo, cioè agisce d’impulso senza riuscire a frenare le proprie reazioni davanti a un invito.`,
+            feedback: `Questa è la dinamica opposta: l’ipocontrollo (trattato dalla DBT standard) è caratterizzato da impulsività e difficoltà a regolare emozioni espresse in modo intenso. Stephanie, al contrario, esercita un controllo eccessivo: inibisce il desiderio di compagnia e sceglie la regola rigida al posto della flessibilità.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        kicker: `Scena 2 di 6 · Solitudine emotiva`,
+        title: `Amy al tavolo di famiglia`,
+        construct: `Solitudine emotiva`,
+        illustrationId: `amy`,
+        dialogues: [
+          {
+            type: `narrator`,
+            speaker: `Contesto`,
+            text: `Domenica a pranzo, la sala è piena di parenti che parlano e ridono. Amy ascolta tutti con attenzione, sorride al momento giusto e aiuta a sparecchiare. Nessuno sospetterebbe quanto sia esausta per le restrizioni della settimana.`
+          },
+          {
+            type: `speech`,
+            speaker: `Zia Laura`,
+            text: `«Amy è sempre così serena e composta, non dà mai un pensiero a nessuno!»`
+          },
+          {
+            type: `thought`,
+            speaker: `Pensiero di Amy`,
+            text: `«Sono seduta qui in mezzo a loro, eppure mi sembra di guardare tutto da dietro un vetro spesso. Se dicessi come sto davvero, rovinerei la giornata a tutti.»`
+          }
+        ],
+        question: `Che cosa spiega meglio il concetto di “solitudine emotiva” descritto nel Capitolo 1 per Amy e per chi vive nell’ipercontrollo?`,
+        correctIndex: 0,
+        options: [
+          {
+            letter: `A`,
+            text: `Ci si può sentire profondamente isolati anche in mezzo agli altri perché si nascondono vulnerabilità e bisogni dietro una facciata composta e controllata.`,
+            feedback: `Centrato! Nella RO-DBT la solitudine emotiva non coincide con l’essere fisicamente soli. Nasce quando mascheriamo ciò che proviamo per apparire impeccabili o non essere di peso: così gli altri incontrano solo la nostra “maschera”, mai la nostra esperienza reale, e il senso di isolamento cresce.`
+          },
+          {
+            letter: `B`,
+            text: `È una conseguenza inevitabile della timidezza: chi parla poco ha meno amici e quindi dovrebbe sforzarsi di frequentare più eventi sociali.`,
+            feedback: `Aumentare gli impegni sociali senza cambiare il modo in cui ci si mostra spesso peggiora il senso di estraneità. Il cuore del problema di Amy non è la mancanza di occasioni o di compagnia, ma l’abitudine a trattenere ogni emozione autentica anche con le persone vicine.`
+          },
+          {
+            letter: `C`,
+            text: `Significa che la famiglia di Amy non prova affetto per lei e preferisce ignorare la sua sofferenza.`,
+            feedback: `Attenzione a non trarre questa conclusione affrettata: se Amy segnala all’esterno calma perfetta e autosufficienza, anche chi le vuole bene fatica a cogliere il suo disagio. L’ipercontrollo rende la sofferenza quasi invisibile dall’esterno.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        kicker: `Scena 3 di 6 · Oltre gli stereotipi`,
+        title: `John e Antonio negli spogliatoi`,
+        construct: `Profili dell’ipercontrollo`,
+        illustrationId: `john_antonio`,
+        dialogues: [
+          {
+            type: `narrator`,
+            speaker: `Contesto`,
+            text: `Dopo l’allenamento serale, John controlla ossessivamente il conteggio di passi e calorie sull’orologio, mentre Antonio ripassa mentalmente i propri errori al lavoro e il piano alimentare rigido dell’indomani.`
+          },
+          {
+            type: `speech`,
+            speaker: `John`,
+            text: `«La gente pensa che l’alimentazione controllata e il peso siano “problemi da ragazze”. Io la chiamo solo disciplina.»`
+          },
+          {
+            type: `speech`,
+            speaker: `Antonio`,
+            text: `«Esatto. Finché rendi al massimo e non mostri cedimenti, nessuno fa domande. Chiedere aiuto sarebbe ammettere di non farcela.»`
+          }
+        ],
+        question: `Perché nel workbook vengono presentate storie diverse come quelle di John, Antonio, Stephanie, Amy e Suzi?`,
+        correctIndex: 2,
+        options: [
+          {
+            letter: `A`,
+            text: `Perché gli uomini seguono un protocollo RO-DBT completamente diverso da quello pensato per le donne.`,
+            feedback: `Non è così: i principi della RO-DBT e le abilità di apertura radicale sono gli stessi per tutti, perché lavorano sul temperamento ipercontrollato e sui segnali sociali, indipendentemente dal genere.`
+          },
+          {
+            letter: `B`,
+            text: `Perché John e Antonio mostrano che l’ipercontrollo nel cibo e nello sport diventa patologico solo quando compromette la carriera lavorativa.`,
+            feedback: `Anzi, spesso le persone con ipercontrollo ottengono ottimi risultati scolastici o lavorativi! Il criterio di sofferenza non è il fallimento esterno, ma la perdita di connessione, piacere, flessibilità e salute fisica o mentale.`
+          },
+          {
+            letter: `C`,
+            text: `Per mostrare che l’ipercontrollo e i disturbi alimentari attraversano generi, età e contesti diversi, spesso nascosti dietro l’etichetta socialmente premiata della “disciplina”.`,
+            feedback: `Esatto! Il Capitolo 1 sfata lo stereotipo secondo cui i disturbi alimentari riguarderebbero un solo profilo. Che si manifestino come restrizione silenziosa, regole sportive estreme o perfezionismo lavorativo, la radice ipercontrollata porta tutti verso rigidità e isolamento.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        kicker: `Scena 4 di 6 · Segnalazione sociale`,
+        title: `Suzi e il messaggio non verbale`,
+        construct: `Segnalazione sociale (Social Signaling)`,
+        illustrationId: `suzi`,
+        dialogues: [
+          {
+            type: `narrator`,
+            speaker: `Contesto`,
+            text: `Suzi desidera davvero stringere amicizia in un nuovo gruppo di studio. Entra in aula con dieci minuti di anticipo, si siede in un angolo con le spalle rigide, lo sguardo fisso sul quaderno e un’espressione neutra per non sembrare invadente.`
+          },
+          {
+            type: `speech`,
+            speaker: `Compagna di corso (tra sé)`,
+            text: `«Sembra concentrata e un po’ distante… forse preferisce non essere disturbata. Meglio sedermi dall’altra parte.»`
+          },
+          {
+            type: `thought`,
+            speaker: `Pensiero di Suzi`,
+            text: `«Ecco, nessuno viene mai a parlarmi. Probabilmente risulto antipatica, anche se dentro avevo una gran voglia di conoscerli.»`
+          }
+        ],
+        question: `Che cosa ci insegna la situazione di Suzi sul ruolo della “segnalazione sociale” nella RO-DBT?`,
+        correctIndex: 1,
+        options: [
+          {
+            letter: `A`,
+            text: `La segnalazione sociale riguarda soltanto la scelta delle parole giuste durante una conversazione formale.`,
+            feedback: `Le parole contano, ma sono solo una piccola parte! In RO-DBT la segnalazione sociale include postura, espressioni del volto, contatto visivo, tono della voce, pause e micro-gesti che il sistema nervoso degli altri legge in automatico prima ancora che parliamo.`
+          },
+          {
+            letter: `B`,
+            text: `Postura, volto e sguardo inviano messaggi continui agli altri: segnali chiusi o iper-controllati possono far percepire distanza anche quando desideriamo vicinanza.`,
+            feedback: `Proprio così! La RO-DBT mette la segnalazione sociale al centro del cambiamento: quando impariamo a sciogliere la tensione corporea e a inviare segnali più aperti e coerenti con ciò che sentiamo, aiutiamo noi stessi e gli altri a sentirci al sicuro e accolti.`
+          },
+          {
+            letter: `C`,
+            text: `Per risolvere il problema Suzi dovrebbe fingere entusiasmo esagerato e forzare il sorriso anche se è tesa.`,
+            feedback: `La RO-DBT non chiede di recitare una felicità artificiale! Simulare emozioni che non corrispondono a uno stato di sicurezza interna aumenta la fatica e suona innaturale. L’obiettivo è piuttosto attivare la sicurezza sociale nel corpo e comunicare in modo genuino e flessibile.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        kicker: `Scena 5 di 6 · Apertura radicale`,
+        title: `Che cos’è davvero l’Apertura Radicale?`,
+        construct: `Apertura radicale vs rigidità`,
+        illustrationId: `group_circle`,
+        dialogues: [
+          {
+            type: `narrator`,
+            speaker: `Contesto`,
+            text: `Durante un confronto di gruppo, un amico fa notare con gentilezza a Stephanie e John che quando ricevono un suggerimento diverso dal loro piano tendono a irrigidirsi o a chiudere il discorso.`
+          },
+          {
+            type: `speech`,
+            speaker: `Amico`,
+            text: `«So che volete fare tutto al meglio, ma a volte sembra che non ci sia spazio per un’idea diversa dalla vostra.»`
+          },
+          {
+            type: `thought`,
+            speaker: `Domanda interiore`,
+            text: `«Mi sento punto sul vivo. La mia prima reazione sarebbe difendermi o dimostrare che ho ragione… oppure posso fermarmi a chiedermi cosa c’è da imparare qui?»`
+          }
+        ],
+        question: `Nel linguaggio della RO-DBT, quale atteggiamento rappresenta davvero l’“Apertura Radicale” in questo momento?`,
+        correctIndex: 0,
+        options: [
+          {
+            letter: `A`,
+            text: `Mettere in discussione con curiosità le proprie certezze, tollerare il piccolo disagio del feedback e restare aperti al punto di vista altrui senza chiudersi o giustificarsi subito.`,
+            feedback: `Esatto! L’Apertura Radicale non significa accettare passivamente tutto, ma coltivare l’umiltà e la curiosità di chiedersi: «Cosa potrei non vedere in questo momento?». Proprio nei momenti in cui vorremmo difendere le nostre regole, l’apertura ci permette di imparare e restare connessi.`
+          },
+          {
+            letter: `B`,
+            text: `Abbandonare qualsiasi valore personale o progetto e fare sempre quello che decidono gli altri per evitare conflitti.`,
+            feedback: `Questo sarebbe compiacenza o perdita di direzione, non Apertura Radicale. La RO-DBT aiuta anzi a distinguere le regole rigide dettate dalla paura dai propri valori autentici (valued goals), restando fedeli a ciò che conta davvero con mente flessibile.`
+          },
+          {
+            letter: `C`,
+            text: `Analizzare mentalmente per ore ogni dettaglio della conversazione finché non si trova una spiegazione logica perfetta che elimini ogni dubbio.`,
+            feedback: `L’iper-analisi compulsiva e il rimuginio sono strategie tipiche dell’ipercontrollo per riprendere il dominio della situazione, non vera apertura. L’Apertura Radicale accetta che non tutto possa essere previsto o controllato al 100%.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        kicker: `Scena 6 di 6 · Il team di cura`,
+        title: `Perché non farlo in solitaria`,
+        construct: `Alleanza terapeutica e team di cura`,
+        illustrationId: `care_team`,
+        dialogues: [
+          {
+            type: `narrator`,
+            speaker: `Contesto`,
+            text: `Alla fine del Capitolo 1, il workbook invita a fermarsi prima di proseguire negli esercizi. Sul tavolo ci sono i recapiti di medico, psicoterapeuta e dietista.`
+          },
+          {
+            type: `thought`,
+            speaker: `Voce dell’ipercontrollo`,
+            text: `«Questo workbook è chiarissimo. Se mi applico con metodo posso farcela completamente da sola/o, senza disturbare medici o terapeuti e senza dover raccontare le mie difficoltà.»`
+          },
+          {
+            type: `narrator`,
+            speaker: `Messaggio del Capitolo 1`,
+            text: `Un disturbo alimentare coinvolge corpo, mente e relazioni. Un percorso di auto-aiuto dà il meglio quando affianca un team di cura, non quando lo sostituisce.`
+          }
+        ],
+        question: `Perché il Capitolo 1 sottolinea con forza l’importanza di coinvolgere un team di cura professionale accanto al workbook?`,
+        correctIndex: 2,
+        options: [
+          {
+            letter: `A`,
+            text: `Perché un workbook cartaceo serve solo a compilare moduli amministrativi prima di iniziare una terapia farmacologica.`,
+            feedback: `Tutt’altro: il workbook contiene pratiche esperienziali fondamentali (auto-indagine, sicurezza sociale, flessibilità comportamentale). Tuttavia, la guida pratica e il confronto umano con i clinici rendono queste pratiche sicure ed efficaci.`
+          },
+          {
+            letter: `B`,
+            text: `Perché chi ha tratti di ipercontrollo non è capace di leggere e comprendere autonomamente gli esercizi psicologici.`,
+            feedback: `Al contrario: le persone con ipercontrollo sono spesso molto capaci, studiose e diligenti! Il limite non è la comprensione intellettuale, bensì la trappola dell’autosufficienza solitaria e i possibili rischi medici della restrizione o dei comportamenti alimentari.`
+          },
+          {
+            letter: `C`,
+            text: `Perché i disturbi alimentari comportano rischi medici reali e l’ipercontrollo tende a isolare: affidarsi a medico, psicoterapeuta e nutrizionista tutela la salute e allena già la fiducia negli altri.`,
+            feedback: `Perfetto! Chiedere supporto a un team multidisciplinare protegge la sicurezza fisica (fondamentale nei disturbi alimentari) e offre uno sguardo esterno gentile sui propri punti ciechi. Lasciarsi aiutare è il primo passo concreto fuori dalla solitudine emotiva.`
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      rodbt_player_name: ``,
+      rodbt_reflections: {},
+      rodbt_completed_levels: [],
+      level1_current_step: 0,
+      level1_answers: {},
+      level1_first_attempts: {},
+      level1_updated_at: ``
+    };
+
+    let appState = cloneDefaultState();
+    let inspectedOptionByScene = {};
+
+    function cloneDefaultState() {
+      return {
+        rodbt_player_name: ``,
+        rodbt_reflections: {},
+        rodbt_completed_levels: [],
+        level1_current_step: 0,
+        level1_answers: {},
+        level1_first_attempts: {},
+        level1_updated_at: ``
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function persistState() {
+      appState.level1_updated_at = new Date().toISOString();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          console.error(`Errore salvataggio stato:`, err);
+        }
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = {
+              ...cloneDefaultState(),
+              ...loaded,
+              rodbt_reflections: (loaded.rodbt_reflections && typeof loaded.rodbt_reflections === `object`) ? loaded.rodbt_reflections : {},
+              rodbt_completed_levels: Array.isArray(loaded.rodbt_completed_levels) ? loaded.rodbt_completed_levels : [],
+              level1_answers: (loaded.level1_answers && typeof loaded.level1_answers === `object`) ? loaded.level1_answers : {},
+              level1_first_attempts: (loaded.level1_first_attempts && typeof loaded.level1_first_attempts === `object`) ? loaded.level1_first_attempts : {}
+            };
+          }
+        }
+      } catch (err) {
+        console.error(`Errore caricamento stato:`, err);
+      }
+
+      const reflObj = appState.rodbt_reflections.livello1;
+      const reflBox = document.getElementById(`reflection-textarea`);
+      if (reflBox && reflObj && typeof reflObj.text === `string`) {
+        reflBox.value = reflObj.text;
+        updateReflectionCounter(reflObj.text.length);
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function clearNameFeedback() {
+      const fb = document.getElementById(`name-feedback`);
+      if (fb) {
+        fb.textContent = ``;
+        fb.className = `form-feedback`;
+      }
+    }
+
+    function toggleNameEditor(show) {
+      const card = document.getElementById(`name-card`);
+      const input = document.getElementById(`player-name-input`);
+      if (!card) return;
+      if (show) {
+        card.classList.remove(`is-hidden`);
+        if (input) {
+          input.value = appState.rodbt_player_name || ``;
+          input.focus();
+        }
+      } else if (appState.rodbt_player_name) {
+        card.classList.add(`is-hidden`);
+      }
+    }
+
+    async function savePlayerName() {
+      const input = document.getElementById(`player-name-input`);
+      const fb = document.getElementById(`name-feedback`);
+      if (!input) return;
+      const trimmed = input.value.trim();
+      if (trimmed.length < 2) {
+        if (fb) {
+          fb.textContent = `Inserisci almeno 2 caratteri per il nome o pseudonimo.`;
+          fb.className = `form-feedback is-error`;
+        }
+        return;
+      }
+      appState.rodbt_player_name = trimmed;
+      await persistState();
+      clearNameFeedback();
+      renderAll();
+    }
+
+    function startScenes() {
+      goToStep(1);
+    }
+
+    async function goToStep(stepIndex) {
+      const clamped = Math.max(0, Math.min(7, Number(stepIndex) || 0));
+      appState.level1_current_step = clamped;
+      await persistState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    async function selectOption(sceneId, optionIndex) {
+      const key = String(sceneId);
+      if (appState.level1_first_attempts[key] === undefined) {
+        appState.level1_first_attempts[key] = optionIndex;
+      }
+      appState.level1_answers[key] = optionIndex;
+      inspectedOptionByScene[key] = optionIndex;
+      await persistState();
+      renderAll();
+    }
+
+    function inspectOption(sceneId, optionIndex) {
+      inspectedOptionByScene[String(sceneId)] = optionIndex;
+      renderCurrentScene();
+    }
+
+    function onReflectionInput() {
+      const textarea = document.getElementById(`reflection-textarea`);
+      const fb = document.getElementById(`reflection-feedback`);
+      if (textarea) updateReflectionCounter(textarea.value.length);
+      if (fb) {
+        fb.textContent = ``;
+        fb.className = `form-feedback`;
+      }
+    }
+
+    function updateReflectionCounter(len) {
+      const counter = document.getElementById(`reflection-counter`);
+      if (counter) {
+        counter.textContent = `${len} / 2000 caratteri`;
+      }
+    }
+
+    async function saveReflectionAndComplete() {
+      const textarea = document.getElementById(`reflection-textarea`);
+      const fb = document.getElementById(`reflection-feedback`);
+      if (!textarea) return;
+      const text = textarea.value.trim();
+      if (text.length < 15) {
+        if (fb) {
+          fb.textContent = `Scrivi almeno 15 caratteri per registrare la tua riflessione finale.`;
+          fb.className = `form-feedback is-error`;
+        }
+        textarea.focus();
+        return;
+      }
+
+      appState.rodbt_reflections.livello1 = {
+        level: 1,
+        title: `Capitolo 1 — Questo libro fa per te?`,
+        playerName: appState.rodbt_player_name || `Partecipante`,
+        text: text,
+        updatedAt: new Date().toISOString()
+      };
+
+      if (!appState.rodbt_completed_levels.includes(1)) {
+        appState.rodbt_completed_levels.push(1);
+      }
+
+      await persistState();
+      if (fb) {
+        fb.textContent = `Riflessione salvata! Il Livello 1 è stato registrato come completato.`;
+        fb.className = `form-feedback is-ok`;
+      }
+      renderAll();
+    }
+
+    function buildComicSvg(illustrationId) {
+      if (illustrationId === `stephanie`) {
+        return `<svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="210" fill="var(--background)"/>
+          <rect x="0" y="156" width="600" height="54" fill="var(--surface-container)"/>
+          <!-- Planner on desk -->
+          <rect x="64" y="96" width="128" height="84" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+          <line x1="128" y1="96" x2="128" y2="180" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="78" y1="116" x2="116" y2="116" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="78" y1="132" x2="116" y2="132" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="78" y1="148" x2="110" y2="148" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="140" y1="116" x2="178" y2="116" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="140" y1="132" x2="178" y2="132" stroke="var(--secondary)" stroke-width="2"/>
+          <circle cx="172" cy="158" r="10" fill="var(--error-container)" stroke="var(--error)" stroke-width="2"/>
+          <path d="M168 154 L176 162 M176 154 L168 162" stroke="var(--error)" stroke-width="2"/>
+          <!-- Stephanie figure -->
+          <circle cx="310" cy="76" r="28" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <path d="M282 72 Q310 42 338 72" fill="var(--primary)"/>
+          <path d="M266 156 C266 122 354 122 354 156 Z" fill="var(--primary)"/>
+          <line x1="298" y1="76" x2="306" y2="76" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="316" y1="76" x2="324" y2="76" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="302" y1="90" x2="318" y2="90" stroke="var(--on-surface)" stroke-width="2"/>
+          <!-- Phone notification -->
+          <rect x="430" y="64" width="110" height="72" rx="10" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+          <path d="M450 88 H520 M450 104 H502" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="525" cy="64" r="11" fill="var(--tertiary)" stroke="var(--surface-container-low)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (illustrationId === `amy`) {
+        return `<svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="210" fill="var(--background)"/>
+          <rect x="0" y="152" width="600" height="58" fill="var(--surface-container)"/>
+          <!-- Family silhouettes in background -->
+          <circle cx="115" cy="86" r="22" fill="var(--surface-container-high)"/>
+          <path d="M84 152 C84 124 146 124 146 152 Z" fill="var(--surface-container-high)"/>
+          <circle cx="485" cy="86" r="22" fill="var(--surface-container-high)"/>
+          <path d="M454 152 C454 124 516 124 516 152 Z" fill="var(--surface-container-high)"/>
+          <!-- Translucent glass wall around Amy -->
+          <rect x="210" y="28" width="180" height="156" rx="8" fill="var(--primary-container)" fill-opacity="0.55" stroke="var(--primary)" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="224" y1="42" x2="254" y2="72" stroke="var(--surface-container-low)" stroke-width="2.5"/>
+          <line x1="238" y1="42" x2="258" y2="62" stroke="var(--surface-container-low)" stroke-width="2"/>
+          <!-- Amy -->
+          <circle cx="300" cy="88" r="26" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+          <path d="M274 84 Q300 54 326 84" fill="var(--secondary)"/>
+          <path d="M260 152 C260 122 340 122 340 152 Z" fill="var(--secondary)"/>
+          <path d="M292 98 Q300 103 308 98" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (illustrationId === `john_antonio`) {
+        return `<svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="210" fill="var(--background)"/>
+          <rect x="0" y="156" width="600" height="54" fill="var(--surface-container)"/>
+          <!-- John -->
+          <circle cx="195" cy="84" r="27" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <path d="M168 78 Q195 54 222 78" fill="var(--primary)"/>
+          <path d="M152 156 C152 120 238 120 238 156 Z" fill="var(--primary)"/>
+          <!-- Shield / metrics symbol -->
+          <rect x="92" y="92" width="52" height="52" rx="10" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+          <polyline points="102,126 112,114 122,120 134,104" fill="none" stroke="var(--secondary)" stroke-width="2.5"/>
+          <!-- Antonio -->
+          <circle cx="405" cy="84" r="27" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2"/>
+          <path d="M378 78 Q405 52 432 78" fill="var(--secondary)"/>
+          <path d="M362 156 C362 120 448 120 448 156 Z" fill="var(--secondary)"/>
+          <!-- Rigid checklist -->
+          <rect x="462" y="88" width="54" height="62" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2"/>
+          <line x1="474" y1="106" x2="504" y2="106" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="474" y1="120" x2="504" y2="120" stroke="var(--primary)" stroke-width="2.5"/>
+          <line x1="474" y1="134" x2="496" y2="134" stroke="var(--primary)" stroke-width="2.5"/>
+        </svg>`;
+      }
+      if (illustrationId === `suzi`) {
+        return `<svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="210" fill="var(--background)"/>
+          <rect x="0" y="156" width="600" height="54" fill="var(--surface-container)"/>
+          <!-- Suzi closed posture -->
+          <circle cx="170" cy="86" r="26" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <path d="M144 82 Q170 52 196 82" fill="var(--primary)"/>
+          <path d="M132 156 C132 122 208 122 208 156 Z" fill="var(--primary)"/>
+          <rect x="195" y="116" width="46" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+          <!-- Social signal barrier lines -->
+          <path d="M265 62 V148" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M242 96 L286 96" stroke="var(--error)" stroke-width="2"/>
+          <path d="M278 90 L286 96 L278 102" fill="none" stroke="var(--error)" stroke-width="2"/>
+          <!-- Peer stepping away -->
+          <circle cx="430" cy="86" r="26" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2"/>
+          <path d="M392 156 C392 122 468 122 468 156 Z" fill="var(--secondary)"/>
+          <path d="M476 105 H516 M508 98 L516 105 L508 112" fill="none" stroke="var(--secondary)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (illustrationId === `group_circle`) {
+        return `<svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="210" fill="var(--background)"/>
+          <circle cx="300" cy="108" r="78" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="300" cy="108" r="34" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <path d="M286 108 L296 118 L316 98" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 5 nodes around -->
+          <circle cx="300" cy="30" r="18" fill="var(--primary)"/>
+          <circle cx="376" cy="84" r="18" fill="var(--secondary)"/>
+          <circle cx="348" cy="168" r="18" fill="var(--primary)"/>
+          <circle cx="252" cy="168" r="18" fill="var(--secondary)"/>
+          <circle cx="224" cy="84" r="18" fill="var(--tertiary)"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="600" height="210" fill="var(--background)"/>
+        <rect x="0" y="156" width="600" height="54" fill="var(--surface-container)"/>
+        <!-- Central person -->
+        <circle cx="300" cy="80" r="28" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+        <path d="M254 156 C254 118 346 118 346 156 Z" fill="var(--primary)"/>
+        <!-- Care team: clinician, dietitian, physician -->
+        <circle cx="145" cy="92" r="23" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2"/>
+        <path d="M110 156 C110 126 180 126 180 156 Z" fill="var(--secondary)"/>
+        <circle cx="455" cy="92" r="23" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2"/>
+        <path d="M420 156 C420 126 490 126 490 156 Z" fill="var(--secondary)"/>
+        <!-- Connecting lines of support -->
+        <path d="M178 106 Q230 82 266 96" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path d="M422 106 Q370 82 334 96" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="4 3"/>
+      </svg>`;
+    }
+
+    function renderCurrentScene() {
+      const target = document.getElementById(`scene-render-target`);
+      if (!target) return;
+      const step = appState.level1_current_step;
+      if (step < 1 || step > 6) {
+        target.innerHTML = ``;
+        return;
+      }
+
+      const scene = SCENES[step - 1];
+      const key = String(scene.id);
+      const selectedIdx = appState.level1_answers[key];
+      const hasAnswered = selectedIdx !== undefined;
+      const inspectedIdx = inspectedOptionByScene[key] !== undefined ? inspectedOptionByScene[key] : selectedIdx;
+
+      const dialogueHtml = scene.dialogues.map(function (d) {
+        const cls = d.type === `thought` ? `is-thought` : (d.type === `narrator` ? `is-narrator` : ``);
+        return `
+          <div class="speech-bubble ${cls}">
+            <span class="speaker-name">${escapeHtml(d.speaker)}</span>
+            <p class="speech-text">${escapeHtml(d.text)}</p>
+          </div>
+        `;
+      }).join(``);
+
+      const optionsHtml = scene.options.map(function (opt, idx) {
+        let cardClass = `option-card`;
+        let statusTag = ``;
+        if (hasAnswered) {
+          if (idx === selectedIdx) {
+            cardClass += (idx === scene.correctIndex) ? ` is-selected-correct` : ` is-selected-wrong`;
+            statusTag = (idx === scene.correctIndex) ? `Risposta scelta · Corretta` : `Risposta scelta · Da rivedere`;
+          } else if (idx === inspectedIdx) {
+            cardClass += ` is-inspected`;
+            statusTag = `Spiegazione visualizzata`;
+          }
+        }
+        return `
+          <button type="button" class="${cardClass}" onclick="selectOption(${scene.id}, ${idx})">
+            <span class="option-letter">${escapeHtml(opt.letter)}</span>
+            <span class="option-body">
+              <span class="option-text">${escapeHtml(opt.text)}</span>
+              ${statusTag ? `<span class="option-tag">${escapeHtml(statusTag)}</span>` : ``}
+            </span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (hasAnswered) {
+        const activeIdx = inspectedIdx !== undefined ? inspectedIdx : selectedIdx;
+        const activeOpt = scene.options[activeIdx];
+        const isCorrect = activeIdx === scene.correctIndex;
+        const panelCls = isCorrect ? `is-correct` : `is-wrong`;
+        const verdict = isCorrect
+          ? `Ottima lettura clinica (Opzione ${activeOpt.letter})`
+          : `Spiegazione psicoeducativa (Opzione ${activeOpt.letter})`;
+
+        const otherNotesHtml = scene.options.map(function (opt, idx) {
+          if (idx === activeIdx) return ``;
+          const badge = idx === scene.correctIndex ? `Concetto chiave RO-DBT` : `Fraintendimento comune`;
+          return `
+            <div class="mini-note">
+              <strong>Opzione ${escapeHtml(opt.letter)} (${escapeHtml(badge)}):</strong> ${escapeHtml(opt.feedback)}
+            </div>
+          `;
+        }).join(``);
+
+        feedbackHtml = `
+          <div class="feedback-panel ${panelCls}">
+            <h3 class="feedback-title">${escapeHtml(verdict)}</h3>
+            <p class="feedback-copy">${escapeHtml(activeOpt.feedback)}</p>
+            <details class="other-explanations">
+              <summary>Esplora la spiegazione dettagliata di tutte le altre opzioni</summary>
+              <div class="all-options-notes">
+                ${otherNotesHtml}
+              </div>
+            </details>
+          </div>
+        `;
+      }
+
+      const prevStep = step - 1;
+      const nextStep = step + 1;
+      const nextLabel = step === 6 ? `Vai alla Riflessione Finale →` : `Prossima scena (${nextStep}/6) →`;
+
+      target.innerHTML = `
+        <article class="comic-stage">
+          <div>
+            <p class="label">${escapeHtml(scene.kicker)}</p>
+            <h2 class="headline section-title">${escapeHtml(scene.title)}</h2>
+          </div>
+
+          <div class="comic-frame">
+            <div class="comic-caption-bar">
+              <span>Vignetta ${scene.id} di 6</span>
+              <span>${escapeHtml(scene.construct)}</span>
+            </div>
+            <div class="comic-svg-wrap">
+              ${buildComicSvg(scene.illustrationId)}
+            </div>
+            <div class="comic-dialogue-list">
+              ${dialogueHtml}
+            </div>
+          </div>
+
+          <div class="question-box">
+            <h3 class="question-prompt">${escapeHtml(scene.question)}</h3>
+            <div class="options-list">
+              ${optionsHtml}
+            </div>
+          </div>
+
+          ${feedbackHtml}
+
+          <div class="scene-nav">
+            <button type="button" class="btn btn-secondary" onclick="goToStep(${prevStep})">← Precedente</button>
+            <button type="button" class="btn btn-primary" ${hasAnswered ? `` : `disabled`} onclick="goToStep(${nextStep})">${escapeHtml(nextLabel)}</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProgress() {
+      const answeredCount = Object.keys(appState.level1_answers).length;
+      const isCompleted = appState.rodbt_completed_levels.includes(1);
+      const completedUnits = answeredCount + (isCompleted ? 1 : 0);
+      const percent = Math.round((completedUnits / 7) * 100);
+
+      const labelEl = document.getElementById(`progress-stage-label`);
+      const pctEl = document.getElementById(`progress-percent-text`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const roleEl = document.getElementById(`progress-bar-role`);
+
+      if (labelEl) {
+        const step = appState.level1_current_step;
+        if (step === 0) labelEl.textContent = `Introduzione e personaggi`;
+        else if (step >= 1 && step <= 6) labelEl.textContent = `Scena ${step} di 6`;
+        else labelEl.textContent = isCompleted ? `Livello 1 completato` : `Riflessione finale`;
+      }
+      if (pctEl) pctEl.textContent = `${percent}% · ${completedUnits}/7 completati`;
+      if (fillEl) fillEl.style.width = `${percent}%`;
+      if (roleEl) roleEl.setAttribute(`aria-valuenow`, String(percent));
+
+      const dotsContainer = document.getElementById(`step-dots`);
+      if (dotsContainer) {
+        const buttons = dotsContainer.querySelectorAll(`.step-pill`);
+        buttons.forEach(function (btn, idx) {
+          btn.classList.remove(`is-active`, `is-done`);
+          if (idx === appState.level1_current_step) {
+            btn.classList.add(`is-active`);
+          } else if (idx === 0 && answeredCount > 0) {
+            btn.classList.add(`is-done`);
+          } else if (idx >= 1 && idx <= 6 && appState.level1_answers[String(idx)] !== undefined) {
+            btn.classList.add(`is-done`);
+          } else if (idx === 7 && isCompleted) {
+            btn.classList.add(`is-done`);
+          }
+        });
+      }
+    }
+
+    function renderClinicianArea() {
+      const answeredCount = Object.keys(appState.level1_answers).length;
+      let firstAttemptCorrect = 0;
+      SCENES.forEach(function (s) {
+        const first = appState.level1_first_attempts[String(s.id)];
+        if (first !== undefined && first === s.correctIndex) {
+          firstAttemptCorrect += 1;
+        }
+      });
+
+      const isCompleted = appState.rodbt_completed_levels.includes(1);
+      const badgeEl = document.getElementById(`clinician-badge-status`);
+      const nameValEl = document.getElementById(`clinician-name-val`);
+      const scenesValEl = document.getElementById(`clinician-scenes-val`);
+      const accValEl = document.getElementById(`clinician-accuracy-val`);
+      const statusValEl = document.getElementById(`clinician-status-val`);
+      const tbodyEl = document.getElementById(`clinician-table-body`);
+      const reflPreviewEl = document.getElementById(`clinician-reflection-preview`);
+
+      if (badgeEl) badgeEl.textContent = isCompleted ? `Completato` : `${answeredCount}/6 scene`;
+      if (nameValEl) nameValEl.textContent = appState.rodbt_player_name || `Non inserito`;
+      if (scenesValEl) scenesValEl.textContent = `${answeredCount} / 6`;
+      if (accValEl) accValEl.textContent = `${firstAttemptCorrect} / 6`;
+      if (statusValEl) statusValEl.textContent = isCompleted ? `Completato` : `In corso`;
+
+      if (tbodyEl) {
+        tbodyEl.innerHTML = SCENES.map(function (s) {
+          const key = String(s.id);
+          const firstIdx = appState.level1_first_attempts[key];
+          const currIdx = appState.level1_answers[key];
+          const firstText = firstIdx !== undefined
+            ? (firstIdx === s.correctIndex
+                ? `<span class="status-pill is-ok">Corretta (${escapeHtml(s.options[firstIdx].letter)})</span>`
+                : `<span class="status-pill is-warn">Opzione ${escapeHtml(s.options[firstIdx].letter)}</span>`)
+            : `<span class="status-pill is-pending">In attesa</span>`;
+          const currText = currIdx !== undefined
+            ? `Opzione ${escapeHtml(s.options[currIdx].letter)}${currIdx === s.correctIndex ? ` (Corretta)` : ``}`
+            : `—`;
+          return `
+            <tr>
+              <td>#${s.id}</td>
+              <td>${escapeHtml(s.construct)}</td>
+              <td>${firstText}</td>
+              <td>${escapeHtml(currText)}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      if (reflPreviewEl) {
+        const refl = appState.rodbt_reflections.livello1;
+        reflPreviewEl.textContent = (refl && refl.text) ? refl.text : `Nessuna riflessione salvata al momento.`;
+      }
+    }
+
+    function renderAll() {
+      const hasName = Boolean(appState.rodbt_player_name && appState.rodbt_player_name.trim().length > 0);
+      const nameCard = document.getElementById(`name-card`);
+      const badge = document.getElementById(`player-badge`);
+      const greeting = document.getElementById(`player-greeting-text`);
+      const introSec = document.getElementById(`intro-section`);
+      const sceneSec = document.getElementById(`scene-section`);
+      const reflSec = document.getElementById(`reflection-section`);
+      const completionBanner = document.getElementById(`completion-banner`);
+      const completionName = document.getElementById(`completion-player-name`);
+
+      if (badge && greeting) {
+        if (hasName) {
+          badge.classList.remove(`is-hidden`);
+          greeting.textContent = `Ciao, ${appState.rodbt_player_name}`;
+        } else {
+          badge.classList.add(`is-hidden`);
+        }
+      }
+
+      if (nameCard) {
+        if (hasName) nameCard.classList.add(`is-hidden`);
+        else nameCard.classList.remove(`is-hidden`);
+      }
+
+      const step = appState.level1_current_step;
+      if (introSec) introSec.classList.toggle(`is-hidden`, step !== 0);
+      if (sceneSec) sceneSec.classList.toggle(`is-hidden`, step < 1 || step > 6);
+      if (reflSec) reflSec.classList.toggle(`is-hidden`, step !== 7);
+
+      const isCompleted = appState.rodbt_completed_levels.includes(1);
+      if (completionBanner) {
+        completionBanner.classList.toggle(`is-hidden`, !isCompleted);
+      }
+      if (completionName) {
+        completionName.textContent = appState.rodbt_player_name || `partecipante`;
+      }
+
+      if (step >= 1 && step <= 6) {
+        renderCurrentScene();
+      }
+      renderProgress();
+      renderClinicianArea();
+    }
+
+    function csvEscape(val, sep) {
+      const str = String(val === undefined || val === null ? `` : val);
+      const needsQuotes = str.includes(sep) || str.includes(`"`) || str.includes(`\n`) || str.includes(`\r`);
+      const escaped = str.replace(/"/g, `""`);
+      return needsQuotes ? `"${escaped}"` : escaped;
+    }
+
+    function exportClinicianCSV() {
+      const sepSelect = document.getElementById(`csv-delimiter-select`);
+      const sep = sepSelect ? sepSelect.value : `;`;
+      const fb = document.getElementById(`clinician-export-feedback`);
+
+      const playerName = appState.rodbt_player_name || `Anonimo`;
+      const isCompleted = appState.rodbt_completed_levels.includes(1) ? `Completato` : `In corso`;
+      const refl = (appState.rodbt_reflections.livello1 && appState.rodbt_reflections.livello1.text)
+        ? appState.rodbt_reflections.livello1.text
+        : ``;
+      const timestamp = appState.level1_updated_at || new Date().toISOString();
+
+      const headers = [
+        `Partecipante`,
+        `Livello`,
+        `Stato_Livello`,
+        `Scena_ID`,
+        `Costrutto_RO_DBT`,
+        `Prima_Risposta`,
+        `Esito_Primo_Tentativo`,
+        `Risposta_Finale`,
+        `Riflessione_Finale`,
+        `Data_Aggiornamento`
+      ];
+
+      const rows = [headers.map(function (h) { return csvEscape(h, sep); }).join(sep)];
+
+      SCENES.forEach(function (s) {
+        const key = String(s.id);
+        const firstIdx = appState.level1_first_attempts[key];
+        const currIdx = appState.level1_answers[key];
+        const firstLetter = firstIdx !== undefined ? s.options[firstIdx].letter : `Non risposta`;
+        const firstOutcome = firstIdx !== undefined ? (firstIdx === s.correctIndex ? `Corretta` : `Errata`) : `Non risposta`;
+        const currLetter = currIdx !== undefined ? s.options[currIdx].letter : `Non risposta`;
+
+        const row = [
+          playerName,
+          `Livello 1 - Capitolo 1`,
+          isCompleted,
+          s.id,
+          s.construct,
+          firstLetter,
+          firstOutcome,
+          currLetter,
+          s.id === 1 ? refl : ``,
+          timestamp
+        ];
+        rows.push(row.map(function (cell) { return csvEscape(cell, sep); }).join(sep));
+      });
+
+      const csvContent = `\uFEFF` + rows.join(`\r\n`);
+      const safeName = playerName.toLowerCase().replace(/[^a-z0-9]+/gi, `_`).replace(/^_|_$/g, ``) || `partecipante`;
+      const filename = `rodbt_livello1_${safeName}.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      if (fb) {
+        fb.textContent = `Esportazione completata: ${filename}`;
+        fb.className = `form-feedback is-ok`;
+      }
+    }
+
+    async function resetLevelProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Conferma azzeramento Livello 1`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Azzera progressi Livello 1`;
+
+      appState.level1_current_step = 0;
+      appState.level1_answers = {};
+      appState.level1_first_attempts = {};
+      delete appState.rodbt_reflections.livello1;
+      appState.rodbt_completed_levels = appState.rodbt_completed_levels.filter(function (lvl) { return lvl !== 1; });
+      inspectedOptionByScene = {};
+
+      const reflBox = document.getElementById(`reflection-textarea`);
+      if (reflBox) {
+        reflBox.value = ``;
+        updateReflectionCounter(0);
+      }
+      const fb = document.getElementById(`reflection-feedback`);
+      if (fb) {
+        fb.textContent = ``;
+        fb.className = `form-feedback`;
+      }
+
+      await persistState();
+      renderAll();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

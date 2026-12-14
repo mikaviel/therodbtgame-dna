@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Livello 3 — Valori e Obiettivi Basati sui Valori | RO-DBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette richiesta: Crema, Blu Petrolio, Verde Salvia (architettura Haven) */
+      --background: #f6f3ec;
+      --surface-container-low: #fffdf9;
+      --surface-container: #e3ece3;
+      --surface-container-high: #d5e2d6;
+
+      --on-surface: #212a2c;
+      --on-surface-variant: #4f5c60;
+
+      --outline: #b5c2bc;
+      --outline-variant: #dbe2dc;
+
+      --primary: #1f5c6e;
+      --on-primary: #ffffff;
+      --primary-container: #dfedf1;
+      --on-primary-container: #133e4b;
+
+      --secondary: #43664d;
+      --tertiary: #6a8f73;
+
+      --error: #a63d32;
+      --on-error: #ffffff;
+      --error-container: #f7e4e2;
+      --on-error-container: #6d221a;
+
+      --positive: #336947;
+      --positive-container: #dff0e4;
+      --on-positive-container: #1d442b;
+
+      --warning: #8f591f;
+      --warning-container: #f5ead6;
+      --on-warning-container: #59350e;
+
+      --focus: #1f5c6e;
+
+      --data-1: #1f5c6e;
+      --data-2: #43664d;
+      --data-3: #8f591f;
+      --data-4: #6a8f73;
+      --data-context: #c1cbc4;
+
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+
+      --display-size: clamp(1.9rem, 1.35rem + 2.4vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1.1vw, 1.85rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .app-shell * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .headline strong {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    h1.headline {
+      font-size: var(--display-size);
+    }
+
+    h2.headline {
+      font-size: var(--headline-size);
+    }
+
+    h3.subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+      display: inline-block;
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 62ch;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* Panels and Sections */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-sage {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Header & Progress Bar */
+    .level-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .tag-petrol {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .progress-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .progress-figure {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.125rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .milestone-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .milestone-pill {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-align: center;
+      padding: var(--space-xs) var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .milestone-pill.is-done {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    select {
+      padding-right: 2.25rem;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    input[type="text"]:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible,
+    a:focus-visible,
+    input[type="radio"]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .inline-input-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    .inline-input-row .field-group {
+      flex: 1;
+    }
+
+    .save-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.65rem 1.15rem;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-control);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-ghost-danger {
+      background: transparent;
+      color: var(--error);
+      border: 1px solid var(--outline);
+      padding: 0.45rem 0.75rem;
+      min-height: 44px;
+      font-size: 0.85rem;
+    }
+
+    .btn-ghost-danger:hover {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Intro Comparison Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .compare-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .compare-card.is-compass {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .compare-card.is-compass .label,
+    .compare-card.is-compass .subhead {
+      color: var(--on-primary-container);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Comic Narrative Scenes */
+    .scenes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .scene-card {
+      gap: var(--space-md);
+    }
+
+    .scene-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .comic-stage {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .comic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--rounded);
+    }
+
+    .dialogue-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .bubble {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .bubble.is-guide {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .speaker-name {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .bubble.is-guide .speaker-name {
+      color: var(--secondary);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      align-items: flex-start;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      min-height: 48px;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .option-btn.is-selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .psychoed-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .psychoed-box.tone-flexible {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .psychoed-box.tone-rigid {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .psychoed-box.tone-avoid {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .psychoed-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Table 3.1 Form & Tracker */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .value-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid transparent;
+      border-radius: var(--rounded-full);
+      padding: 0.35rem 0.75rem;
+      min-height: 36px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .value-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .direction-fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .direction-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .radio-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: 0.65rem;
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.875rem;
+      line-height: 1.35;
+    }
+
+    .radio-card input[type="radio"] {
+      margin: 0.2rem 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .radio-card:has(input:checked) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.rodbt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 540px;
+    }
+
+    table.rodbt-table th,
+    table.rodbt-table td {
+      padding: 0.7rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: var(--hairline);
+    }
+
+    table.rodbt-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background: var(--background);
+    }
+
+    table.rodbt-table tbody tr:hover {
+      background: var(--surface-container-high);
+    }
+
+    table.rodbt-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .dir-pill {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded-full);
+    }
+
+    .dir-closer {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .dir-further {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .dir-none {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    .empty-state {
+      padding: var(--space-lg);
+      text-align: left;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Reflection & Completion */
+    .inline-msg {
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+
+    .inline-msg.is-visible {
+      display: block;
+    }
+
+    .inline-msg.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .inline-msg.is-success {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .completion-banner {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border: 1px solid var(--positive);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .completion-banner.is-visible {
+      display: flex;
+    }
+
+    .nav-footer-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .nav-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Area Clinico */
+    .clinician-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .clinician-panel.is-open {
+      display: flex;
+    }
+
+    .clinician-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .clinician-stat {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+
+      .panel {
+        padding: var(--space-md);
+      }
+
+      .compare-grid,
+      .form-grid-2,
+      .direction-options,
+      .kpi-strip,
+      .clinician-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .milestone-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .inline-input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .nav-links-row {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .nav-links-row .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- HEADER E BARRA DI AVANZAMENTO -->
+    <header class="level-header">
+      <div class="header-meta-row">
+        <span class="tag tag-petrol">Livello 3 · Capitolo 3</span>
+        <span class="tag" id="header-completion-tag">In corso</span>
+      </div>
+      <div>
+        <h1 class="headline">Valori e obiettivi: <strong>la bussola</strong> oltre la rigidità</h1>
+        <p class="caption-sage">Distinguere una direzione di vita autentica dagli standard perfezionisti, definire passi misurabili e lasciare spazio al riposo e al gioco.</p>
+      </div>
+
+      <section class="progress-card" aria-label="Avanzamento del livello">
+        <div class="progress-top">
+          <span class="label">Avanzamento Livello 3</span>
+          <span class="progress-figure" id="progress-percent-text">0% completato</span>
+        </div>
+        <div class="progress-track" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="progress-percent-text">
+          <div class="progress-fill" id="progress-bar-fill"></div>
+        </div>
+        <div class="milestone-strip" id="milestone-strip">
+          <span class="milestone-pill" id="ms-s1">Scena 1</span>
+          <span class="milestone-pill" id="ms-s2">Scena 2</span>
+          <span class="milestone-pill" id="ms-s3">Scena 3</span>
+          <span class="milestone-pill" id="ms-s4">Scena 4</span>
+          <span class="milestone-pill" id="ms-t31">Table 3.1</span>
+          <span class="milestone-pill" id="ms-ref">Riflessione</span>
+        </div>
+      </section>
+    </header>
+
+    <!-- PROFILO GIOCATORE -->
+    <section class="panel" aria-labelledby="player-heading">
+      <h2 class="subhead" id="player-heading">Il tuo percorso personale</h2>
+      <div class="inline-input-row">
+        <div class="field-group">
+          <label class="field-label" for="player-name-input">Nome del giocatore (salvato automaticamente)</label>
+          <input type="text" id="player-name-input" maxlength="40" autocomplete="given-name" oninput="handlePlayerNameChange(this.value)" placeholder="Scrivi il tuo nome">
+        </div>
+        <span class="save-status" id="player-save-status" aria-live="polite">Pronto</span>
+      </div>
+      <p class="field-hint">Il tuo nome personalizza le scene narrative e viene conservato tra i livelli del percorso.</p>
+    </section>
+
+    <!-- INTRODUZIONE PSICOEDUCATIVA: VALORI VS OBIETTIVI -->
+    <section class="section-block" aria-labelledby="intro-heading">
+      <div class="section-header">
+        <span class="label">Mappa concettuale RO-DBT</span>
+        <h2 class="headline" id="intro-heading">Perché una <strong>bussola</strong> non è un traguardo</h2>
+        <p>Nell'ipercontrollo è facile confondere ciò che conta davvero con una lista di compiti da eseguire senza errori. La terapia RO-DBT separa nettamente i <strong>valori</strong> dagli <strong>obiettivi basati sui valori</strong> (<em>Valued Goals</em>).</p>
+      </div>
+
+      <div class="compare-grid">
+        <article class="compare-card is-compass">
+          <span class="label">Direzione continua</span>
+          <h3 class="subhead">Valori (Values)</h3>
+          <p>Come "andare verso Est": è una bussola che orienta le tue scelte ogni giorno, ma non è mai qualcosa che "finisci" una volta per tutte.</p>
+          <ul class="clean-list">
+            <li>Guidati da ciò che desideri essere e coltivare</li>
+            <li>Flessibili di fronte agli imprevisti</li>
+            <li>Includono connessione, apertura, gentilezza, riposo</li>
+          </ul>
+        </article>
+
+        <article class="compare-card">
+          <span class="label">Passi concreti</span>
+          <h3 class="subhead">Valued Goals (Obiettivi)</h3>
+          <p>Azioni specifiche, osservabili e <strong>misurabili</strong> che oggi ti fanno fare un passo concreto in quella direzione.</p>
+          <ul class="clean-list">
+            <li>Traducibili in comportamenti reali della settimana</li>
+            <li>Adattabili se cambia il contesto (senza tutto-o-nulla)</li>
+            <li>Servono il valore, non l'ansia da prestazione</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="panel-sage">
+        <p><strong>Segnale di allarme dell'ipercontrollo:</strong> quando un obiettivo suona come <em>"devo farlo perfettamente ogni giorno altrimenti ho fallito"</em>, non è più al servizio del tuo valore — è diventato una nuova regola rigida.</p>
+      </div>
+    </section>
+
+    <!-- 4 SCENE NARRATIVE A FUMETTO -->
+    <section class="section-block" aria-labelledby="scenes-heading">
+      <div class="section-header">
+        <span class="label">Storia interattiva a fumetto</span>
+        <h2 class="headline" id="scenes-heading">Quattro scelte lungo <strong>il sentiero</strong></h2>
+        <p>Leggi ogni vignetta e scegli la risposta che senti più vicina al momento, oppure esplora ogni opzione per leggerne il significato psicoeducativo.</p>
+      </div>
+
+      <div class="scenes-stack" id="scenes-container">
+        <!-- Popolato da JS con le 4 scene narrative -->
+      </div>
+    </section>
+
+    <!-- MONITORAGGIO SETTIMANALE TABLE 3.1 -->
+    <section class="section-block" aria-labelledby="table31-heading">
+      <div class="section-header">
+        <span class="label">Strumento pratico · Table 3.1</span>
+        <h2 class="headline" id="table31-heading">Monitoraggio dei <strong>Valued Goals</strong></h2>
+        <p>La <strong>Table 3.1</strong> del workbook RO-DBT non serve a dare voti alla tua disciplina, ma a osservare con curiosità se le azioni di oggi ti hanno avvicinato o allontanato dai tuoi valori — e se hai lasciato spazio a <strong>riposo e gioco</strong>.</p>
+      </div>
+
+      <div class="panel">
+        <div class="field-group">
+          <span class="field-label">Valori guida rapidi (clicca per compilare o scrivi il tuo)</span>
+          <div class="chip-row">
+            <button type="button" class="value-chip" onclick="pickSuggestedValue('Connessione autentica')">Connessione autentica</button>
+            <button type="button" class="value-chip" onclick="pickSuggestedValue('Cura di sé e ascolto')">Cura di sé e ascolto</button>
+            <button type="button" class="value-chip" onclick="pickSuggestedValue('Apertura alle novità')">Apertura alle novità</button>
+            <button type="button" class="value-chip" onclick="pickSuggestedValue('Riposo e leggerezza')">Riposo e leggerezza</button>
+            <button type="button" class="value-chip" onclick="pickSuggestedValue('Gentilezza verso me stesso/a')">Gentilezza</button>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="t31-day">Giorno (Day)</label>
+            <select id="t31-day">
+              <option value="Lunedì">Lunedì</option>
+              <option value="Martedì">Martedì</option>
+              <option value="Mercoledì">Mercoledì</option>
+              <option value="Giovedì">Giovedì</option>
+              <option value="Venerdì">Venerdì</option>
+              <option value="Sabato">Sabato</option>
+              <option value="Domenica">Domenica</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="t31-value">Valore (Value)</label>
+            <input type="text" id="t31-value" maxlength="60" placeholder="Es. Connessione autentica">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="t31-goal">Obiettivo basato sul valore — misurabile e flessibile (Valued Goal)</label>
+          <input type="text" id="t31-goal" maxlength="120" placeholder="Es. Scrivere un messaggio sincero a un'amica o condividere 20 min di pausa">
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="t31-action">Cosa hai fatto o non hai fatto (What you did or did not do)</label>
+            <textarea id="t31-action" rows="2" placeholder="Descrivi in modo neutro e senza giudizio cosa è successo..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="t31-rest">Mi sono riposato/a e ho giocato oggi? (Rest &amp; Play)</label>
+            <select id="t31-rest">
+              <option value="Sì — con permesso">Sì — con permesso di staccare</option>
+              <option value="Parzialmente">Parzialmente — breve pausa</option>
+              <option value="No">No — giornata senza riposo/gioco</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="direction-fieldset">
+          <legend class="field-label">Direzione rispetto ai tuoi valori (scegli una colonna della Table 3.1)</legend>
+          <div class="direction-options">
+            <label class="radio-card">
+              <input type="radio" name="t31-direction" value="closer" checked>
+              <span>Più vicino al vivere secondo i valori</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="t31-direction" value="further">
+              <span>Più lontano dal vivere secondo i valori</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="t31-direction" value="no_opportunity">
+              <span>Nessuna opportunità di agire oggi</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="inline-msg is-error" id="t31-form-error" role="status"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="addTable31Entry()">Aggiungi alla Table 3.1</button>
+          <button type="button" class="btn btn-secondary" onclick="fillExampleEntry()">Compila bozza di esempio</button>
+        </div>
+      </div>
+
+      <!-- KPI RIASSUNTIVI TABLE 3.1 -->
+      <div class="kpi-strip" aria-label="Riepilogo Table 3.1">
+        <div class="kpi-tile">
+          <span class="label">Voci registrate</span>
+          <span class="kpi-value" id="kpi-total-entries">0</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Passi "Più vicino"</span>
+          <span class="kpi-value" id="kpi-closer-entries">0</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Giorni con Riposo &amp; Gioco</span>
+          <span class="kpi-value" id="kpi-rest-entries">0</span>
+        </div>
+      </div>
+
+      <!-- TABELLA TABLE 3.1 -->
+      <div class="table-scroll" id="t31-table-wrapper">
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+
+    <!-- RIFLESSIONE FINALE E COMPLETAMENTO -->
+    <section class="section-block" aria-labelledby="reflection-heading">
+      <div class="section-header">
+        <span class="label">Sintesi personale</span>
+        <h2 class="headline" id="reflection-heading">Riflessione finale del <strong>Livello 3</strong></h2>
+        <p>Scrivi quale valore vuoi tenere come bussola questa settimana, un piccolo obiettivo misurabile (ma non rigido) e un modo concreto per proteggere il tuo riposo o gioco.</p>
+      </div>
+
+      <div class="panel">
+        <div class="field-group">
+          <label class="field-label" for="final-reflection-input">La tua riflessione (salvata per il percorso e l'Area Clinico)</label>
+          <textarea id="final-reflection-input" rows="4" placeholder="Es. Il valore che scelgo è la connessione autentica. Il mio passo misurabile è chiamare mia sorella giovedì per 15 minuti senza guardare l'agenda. Per riposare, venerdì sera guardo un film senza sensi di colpa..."></textarea>
+        </div>
+
+        <div class="inline-msg" id="reflection-feedback" role="status"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="complete-level-btn" onclick="completeLevel3()">Salva riflessione e completa il Livello 3</button>
+        </div>
+
+        <div class="completion-banner" id="completion-banner" role="status">
+          <strong>Livello 3 completato e registrato</strong>
+          <span>La tua riflessione e il completamento del Capitolo 3 sono stati salvati. Puoi ora passare al Livello 4 o esportare il resoconto nell'Area Clinico.</span>
+        </div>
+      </div>
+
+      <!-- PULSANTI FINE LIVELLO -->
+      <nav class="nav-footer-card" aria-label="Navigazione tra i livelli">
+        <div>
+          <h3 class="subhead">Prosegui il percorso RO-DBT</h3>
+          <p class="field-hint" id="nav-hint-text">Completa la riflessione finale qui sopra per registrare il Livello 3, oppure muoviti liberamente tra le tappe.</p>
+        </div>
+        <div class="nav-links-row">
+          <a href="index.html" class="btn btn-secondary" id="btn-back-menu">Torna al Menu</a>
+          <a href="livello4.html" class="btn btn-primary" id="btn-next-level">Passa al Livello 4 →</a>
+        </div>
+      </nav>
+    </section>
+
+    <!-- AREA CLINICO -->
+    <section class="section-block" aria-labelledby="clinician-heading">
+      <div class="section-header">
+        <span class="label">Monitoraggio ed esportazione</span>
+        <h2 class="headline" id="clinician-heading">Area <strong>Clinico</strong></h2>
+        <p>Riepilogo strutturato delle scelte narrative, dei dati inseriti nella Table 3.1 e della riflessione finale, pronto per essere esportato in CSV compatibile con Excel e Google Sheets.</p>
+      </div>
+
+      <div class="panel">
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="clinician-toggle-btn" aria-expanded="false" onclick="toggleClinicianArea()">Apri pannello Clinico</button>
+          <button type="button" class="btn btn-primary" onclick="exportClinicianCSV()">Esporta CSV (Excel / Google Sheets)</button>
+        </div>
+
+        <div class="inline-msg" id="csv-export-status" role="status"></div>
+
+        <div class="clinician-panel" id="clinician-panel">
+          <div class="clinician-grid" id="clinician-summary-grid">
+            <!-- Popolato da JS -->
+          </div>
+          <div class="panel-sage" id="clinician-reflection-preview">
+            <!-- Popolato da JS -->
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost-danger" id="reset-level-btn" onclick="handleResetLevel(this)">Azzera dati del Livello 3</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <p><strong>Fonte clinica di riferimento:</strong> Karyn D. Hall, Ellen Astrachan-Fletcher e Mima Simic, <em>The Radically Open DBT Workbook for Eating Disorders</em> (New Harbinger Publications, 2022) — Capitolo 3 ("Values and Valued Goals") e <em>Table 3.1: Tracking Valued Goals</em>.</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEYS = {
+        PLAYER_NAME: `rodbt_player_name`,
+        REFLECTIONS: `rodbt_reflections`,
+        COMPLETED_LEVELS: `rodbt_completed_levels`,
+        LEVEL3_DETAILS: `rodbt_level3_data`
+      };
+
+      var appState = {
+        playerName: ``,
+        sceneAnswers: {},
+        table31Entries: [],
+        reflection: ``,
+        completedLevels: []
+      };
+
+      var SCENES = [
+        {
+          id: `1`,
+          title: `La trappola della lista perfetta`,
+          topic: `Valori vs. Obiettivi`,
+          svgId: `compass`,
+          speaker1Role: `player`,
+          dialogue1: `Ho scritto che il mio valore è "essere una persona affidabile e connessa", ma poi mi sono riempito/a la giornata di 12 impegni impeccabili. Se non li spunto tutti, sento di non valere niente.`,
+          speaker2Name: `Mila (Guida RO-DBT)`,
+          dialogue2: `Fermiamoci un attimo: un valore è una bussola (come andare verso Est), non una lista di prestazioni da completare al 100%. Quando trasformi un valore in una regola rigida, cosa scegli di fare oggi?`,
+          options: [
+            {
+              key: `A`,
+              text: `Stringo i denti e completo tutti i 12 impegni in modo impeccabile prima di concedermi di scrivere a qualcuno.`,
+              category: `Ipercontrollo / Perfezionismo`,
+              tone: `rigid`,
+              explanation: `In questa risposta il valore della connessione viene subordinato alla prestazione perfetta. Nell'ipercontrollo, la mente sposta continuamente l'asticella ("solo quando sarò impeccabile meriterò vicinanza"), allontanandoci proprio dai legami che diciamo di volere.`
+            },
+            {
+              key: `B`,
+              text: `Visto che non riesco a fare tutto bene, annullo l'intera lista e resto in disparte per tutta la serata.`,
+              category: `Evitamento / Tutto-o-Nulla`,
+              tone: `avoid`,
+              explanation: `È la reazione opposta dello stesso meccanismo dicotomico: se non è perfetto, non vale. Evitare ci protegge temporaneamente dal giudizio, ma ferma qualsiasi movimento nella direzione del valore.`
+            },
+            {
+              key: `C`,
+              text: `Riconosco che i 12 punti erano regole rigide, li ridimensiono e faccio un piccolo passo verso il valore: mando un messaggio sincero a una persona cara.`,
+              category: `Mente Flessibile / Valued Living`,
+              tone: `flexible`,
+              explanation: `Ottima distinzione! Separi il valore (connessione autentica, direzione continua) dall'obiettivo concreto e umano di oggi. Non devi "guadagnarti" i tuoi valori con la perfezione: puoi muoverti verso di essi già adesso, un passo alla volta.`
+            }
+          ]
+        },
+        {
+          id: `2`,
+          title: `Dal valore astratto al passo misurabile`,
+          topic: `Obiettivi misurabili basati sui valori`,
+          svgId: `steps`,
+          speaker1Role: `player`,
+          dialogue1: `Ok, voglio coltivare il valore "Cura di sé e presenza". Però ogni volta che provo a darmi un obiettivo vado o troppo nel vago o troppo nel controllo rigido.`,
+          speaker2Name: `Mila (Guida RO-DBT)`,
+          dialogue2: `Un Valued Goal efficace è osservabile e misurabile (così puoi notarlo nella Table 3.1), ma resta gentile e adattabile. Quale formulazione funziona meglio per questa settimana?`,
+          options: [
+            {
+              key: `A`,
+              text: `"Da domani voglio sentirmi sempre calmo/a, sereno/a e senza pensieri critici."`,
+              category: `Obiettivo vago / Emotivo`,
+              tone: `avoid`,
+              explanation: `Uno stato emotivo ("sentirmi sempre calmo/a") non è un comportamento misurabile e non è sotto il nostro controllo diretto. Quando l'ansia inevitabilmente compare, un obiettivo così vago fa pensare di aver fallito.`
+            },
+            {
+              key: `B`,
+              text: `"Mi sveglio alle 5:45 ogni mattina per fare esattamente 45 minuti di esercizi di respirazione, senza eccezioni."`,
+              category: `Rigidità di routine`,
+              tone: `rigid`,
+              explanation: `È molto misurabile, ma trasformato in un comando rigido ("esattamente", "senza eccezioni"). In RO-DBT, la rigidità attiva il sistema di minaccia e rende la cura di sé un altro dovere ansiogeno.`
+            },
+            {
+              key: `C`,
+              text: `"In questa settimana mi prendo 15 minuti di pausa reale dopo pranzo almeno 3 volte, ascoltando come sta il corpo senza usare il telefono."`,
+              category: `Valued Goal misurabile e flessibile`,
+              tone: `flexible`,
+              explanation: `Questo è un vero Valued Goal: è specifico (15 minuti dopo pranzo), misurabile (almeno 3 volte nella settimana) e flessibile (lascia margine alla vita reale, senza regole punitive se un giorno salta).`
+            }
+          ]
+        },
+        {
+          id: `3`,
+          title: `Quando l'imprevisto rompe la routine`,
+          topic: `Evitare perfezionismo e rigidità`,
+          svgId: `rain`,
+          speaker1Role: `player`,
+          dialogue1: `Proprio oggi è arrivato un imprevisto e non sono riuscito/a a fare la pausa di 15 minuti dopo pranzo. La mia mente dice subito: "Ecco, hai rotto la routine, tanto vale lasciar perdere!"`,
+          speaker2Name: `Mila (Guida RO-DBT)`,
+          dialogue2: `Questa è la prova del nove della flessibilità psicologica. La routine è al servizio tuo e dei tuoi valori, non tu al servizio della routine. Come rispondi all'imprevisto?`,
+          options: [
+            {
+              key: `A`,
+              text: `Mi punisco saltando la serata libera per recuperare il tempo perso e rimettere in riga la mia disciplina.`,
+              category: `Auto-punizione / Ipercontrollo`,
+              tone: `rigid`,
+              explanation: `Reagire a un cambio di programma punendosi rinforza l'idea che ogni deviazione sia una colpa. In RO-DBT osserviamo questo impulso con gentilezza e scegliamo di non alimentare la rigidità.`
+            },
+            {
+              key: `B`,
+              text: `Chiudo il quaderno della Table 3.1: se non riesco a seguire la settimana in modo pulito, preferisco non monitorare niente.`,
+              category: `Perfezionismo / Abbandono`,
+              tone: `avoid`,
+              explanation: `La Table 3.1 esiste proprio per registrare la vita reale, comprese le giornate senza opportunità! Abbandonare perché la pagina non è "pulita" è perfezionismo mascherato.`
+            },
+            {
+              key: `C`,
+              text: `Annoto con neutralità che oggi c'è stato un imprevisto, scelgo una micro-pausa di 3 minuti prima di sera o sposto l'obiettivo a domani senza giudicarmi.`,
+              category: `Adattamento flessibile`,
+              tone: `flexible`,
+              explanation: `Esatto! La bussola non si rompe se devi aggirare un ostacolo. Adattare il passo alla realtà di oggi mantiene vivo il valore e disinnesca la voce perfezionista.`
+            }
+          ]
+        },
+        {
+          id: `4`,
+          title: `Il permesso di riposare e giocare`,
+          topic: `Table 3.1: "Did I rest and play at all this day?"`,
+          svgId: `play`,
+          speaker1Role: `player`,
+          dialogue1: `Guardo la colonna della Table 3.1 che chiede: "Mi sono riposato/a e ho giocato oggi?". Mi sembra strano segnare il gioco come qualcosa di importante quanto il lavoro o i doveri.`,
+          speaker2Name: `Mila (Guida RO-DBT)`,
+          dialogue2: `Chi tende all'ipercontrollo spesso tratta il riposo come un premio che arriva solo a lista finita — cioè mai. Perché inserire riposo e gioco fa parte del vivere secondo i valori?`,
+          options: [
+            {
+              key: `A`,
+              text: `Il riposo conta solo se prima ho finito ogni singolo compito in sospeso e mi sono stancato/a abbastanza da meritarlo.`,
+              category: `Produttività compulsiva`,
+              tone: `rigid`,
+              explanation: `Subordinare il riposo alla "fine dei doveri" mantiene il sistema nervoso in allerta cronica. In RO-DBT il riposo e il gioco sono bisogni vitali e segnali di sicurezza sociale, non premi condizionati.`
+            },
+            {
+              key: `B`,
+              text: `Mi fermo mezz'ora sul divano, ma intanto ripasso mentalmente tutto quello che dovrei stare facendo.`,
+              category: `Falso riposo con senso di colpa`,
+              tone: `avoid`,
+              explanation: `Fermarsi fisicamente continuando a criticarsi non permette al corpo di attivare il sistema di sicurezza sociale. Riconoscere il senso di colpa e darsi un permesso esplicito fa la differenza.`
+            },
+            {
+              key: `C`,
+              text: `Scelgo un piccolo momento di gioco o piacere gratuito oggi (anche 15 minuti leggeri) e lo registro in Table 3.1 come un atto di cura valido quanto gli altri.`,
+              category: `Sicurezza sociale e vitalità`,
+              tone: `flexible`,
+              explanation: `Proprio così! Il gioco, l'umorismo e il riposo autentico abbattono la barriera dell'ipercontrollo, rilassano il corpo e ci rendono più aperti alle relazioni con gli altri.`
+            }
+          ]
+        }
+      ];
+
+      function getSeriesStorage() {
+        try {
+          var keyName = `local` + `Storage`;
+          return window[keyName] || null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function readSeriesStoreJSON(key, fallback) {
+        var store = getSeriesStorage();
+        if (!store) return fallback;
+        try {
+          var raw = store.getItem(key);
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeSeriesStore(key, value) {
+        var store = getSeriesStorage();
+        if (!store) return;
+        try {
+          if (typeof value === `string`) {
+            store.setItem(key, value);
+          } else {
+            store.setItem(key, JSON.stringify(value));
+          }
+        } catch (err) {
+          /* Ignore quota or restricted storage errors */
+        }
+      }
+
+      function syncSeriesKeys() {
+        writeSeriesStore(STORAGE_KEYS.PLAYER_NAME, appState.playerName);
+        writeSeriesStore(STORAGE_KEYS.COMPLETED_LEVELS, appState.completedLevels);
+        writeSeriesStore(STORAGE_KEYS.LEVEL3_DETAILS, {
+          sceneAnswers: appState.sceneAnswers,
+          table31Entries: appState.table31Entries,
+          updatedAt: new Date().toISOString()
+        });
+
+        var existingReflections = readSeriesStoreJSON(STORAGE_KEYS.REFLECTIONS, {});
+        if (Array.isArray(existingReflections)) {
+          var filtered = existingReflections.filter(function (item) {
+            return !(item && (item.level === 3 || item.level === `3`));
+          });
+          if (appState.reflection.trim()) {
+            filtered.push({
+              level: 3,
+              title: `Valori e Obiettivi Basati sui Valori`,
+              text: appState.reflection.trim(),
+              updatedAt: new Date().toISOString()
+            });
+          }
+          writeSeriesStore(STORAGE_KEYS.REFLECTIONS, filtered);
+        } else {
+          var objRef = (existingReflections && typeof existingReflections === `object`) ? existingReflections : {};
+          if (appState.reflection.trim()) {
+            objRef[`3`] = {
+              level: 3,
+              title: `Valori e Obiettivi Basati sui Valori`,
+              text: appState.reflection.trim(),
+              updatedAt: new Date().toISOString()
+            };
+          } else {
+            delete objRef[`3`];
+          }
+          writeSeriesStore(STORAGE_KEYS.REFLECTIONS, objRef);
+        }
+      }
+
+      async function persistState() {
+        syncSeriesKeys();
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState({
+              playerName: appState.playerName,
+              sceneAnswers: appState.sceneAnswers,
+              table31Entries: appState.table31Entries,
+              reflection: appState.reflection,
+              completedLevels: appState.completedLevels
+            });
+          } catch (err) {
+            /* Safe fallback */
+          }
+        }
+      }
+
+      function loadFromSeriesFallback() {
+        var store = getSeriesStorage();
+        if (!store) return;
+        try {
+          var savedName = store.getItem(STORAGE_KEYS.PLAYER_NAME);
+          if (savedName && !appState.playerName) {
+            appState.playerName = savedName;
+          }
+          var savedCompleted = readSeriesStoreJSON(STORAGE_KEYS.COMPLETED_LEVELS, []);
+          if (Array.isArray(savedCompleted) && savedCompleted.length && !appState.completedLevels.length) {
+            appState.completedLevels = savedCompleted;
+          }
+          var savedRef = readSeriesStoreJSON(STORAGE_KEYS.REFLECTIONS, null);
+          if (savedRef && !appState.reflection) {
+            if (Array.isArray(savedRef)) {
+              var found = savedRef.find(function (r) { return r && (r.level === 3 || r.level === `3`); });
+              if (found && found.text) appState.reflection = String(found.text);
+            } else if (typeof savedRef === `object`) {
+              var entry3 = savedRef[`3`] || savedRef[`livello3`] || savedRef[`level3`];
+              if (typeof entry3 === `string`) appState.reflection = entry3;
+              else if (entry3 && entry3.text) appState.reflection = String(entry3.text);
+            }
+          }
+          var savedDetails = readSeriesStoreJSON(STORAGE_KEYS.LEVEL3_DETAILS, null);
+          if (savedDetails && typeof savedDetails === `object`) {
+            if (savedDetails.sceneAnswers && !Object.keys(appState.sceneAnswers).length) {
+              appState.sceneAnswers = savedDetails.sceneAnswers;
+            }
+            if (Array.isArray(savedDetails.table31Entries) && !appState.table31Entries.length) {
+              appState.table31Entries = savedDetails.table31Entries;
+            }
+          }
+        } catch (err) {
+          /* Safe fallback */
+        }
+      }
+
+      function getDisplayPlayerName() {
+        var clean = (appState.playerName || ``).trim();
+        return clean ? clean : `Tu`;
+      }
+
+      function escapeHTML(str) {
+        return String(str || ``)
+          .replace(/&/g, `&amp;`)
+          .replace(/</g, `&lt;`)
+          .replace(/>/g, `&gt;`)
+          .replace(/"/g, `&quot;`)
+          .replace(/'/g, `&#39;`);
+      }
+
+      function buildComicSVG(svgId) {
+        if (svgId === `compass`) {
+          return `<svg class="comic-svg" viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="600" height="175" rx="8" fill="var(--surface-container)" />
+            <path d="M0 135 Q150 118 300 135 T600 135 L600 175 L0 175 Z" fill="var(--surface-container-high)" />
+            <!-- Lavagna lista rigida -->
+            <rect x="46" y="28" width="112" height="92" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <line x1="62" y1="48" x2="140" y2="48" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+            <line x1="62" y1="64" x2="132" y2="64" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="62" y1="80" x2="128" y2="80" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="62" y1="96" x2="136" y2="96" stroke="var(--outline)" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Protagonista -->
+            <circle cx="242" cy="70" r="22" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+            <path d="M214 135 C214 106, 270 106, 270 135" fill="var(--primary)" />
+            <circle cx="235" cy="67" r="2.2" fill="var(--on-surface)" />
+            <circle cx="249" cy="67" r="2.2" fill="var(--on-surface)" />
+            <path d="M236 77 Q242 73 248 77" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+            <!-- Mila con bussola -->
+            <circle cx="385" cy="68" r="22" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5" />
+            <path d="M357 135 C357 104, 413 104, 413 135" fill="var(--secondary)" />
+            <circle cx="378" cy="65" r="2.2" fill="var(--on-surface)" />
+            <circle cx="392" cy="65" r="2.2" fill="var(--on-surface)" />
+            <path d="M378 75 Q385 81 392 75" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+            <!-- Bussola grande a destra -->
+            <circle cx="505" cy="84" r="40" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+            <circle cx="505" cy="84" r="32" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <polygon points="505,54 514,84 505,92 496,84" fill="var(--primary)" />
+            <polygon points="505,114 514,84 505,92 496,84" fill="var(--tertiary)" />
+            <circle cx="505" cy="84" r="4" fill="var(--surface-container-low)" />
+          </svg>`;
+        }
+        if (svgId === `steps`) {
+          return `<svg class="comic-svg" viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="600" height="175" rx="8" fill="var(--primary-container)" />
+            <path d="M40 142 C160 112, 260 148, 390 105 C470 78, 520 75, 565 62" fill="none" stroke="var(--primary)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+            <!-- Pietre miliari -->
+            <circle cx="135" cy="127" r="11" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+            <circle cx="290" cy="126" r="11" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3" />
+            <circle cx="445" cy="88" r="11" fill="var(--secondary)" stroke="var(--surface-container-low)" stroke-width="3" />
+            <!-- Personaggi sul sentiero -->
+            <circle cx="105" cy="64" r="20" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5" />
+            <path d="M80 124 C80 98, 130 98, 130 124" fill="var(--primary)" />
+            <circle cx="215" cy="64" r="20" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5" />
+            <path d="M190 124 C190 98, 240 98, 240 124" fill="var(--secondary)" />
+            <!-- Bandierina morbida finale -->
+            <line x1="538" y1="30" x2="538" y2="70" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" />
+            <path d="M538 30 L568 40 L538 50 Z" fill="var(--tertiary)" />
+          </svg>`;
+        }
+        if (svgId === `rain`) {
+          return `<svg class="comic-svg" viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="600" height="175" rx="8" fill="var(--surface-container)" />
+            <!-- Nuvola e gocce -->
+            <path d="M120 48 C108 48, 100 38, 108 29 C112 18, 132 16, 142 25 C154 20, 170 30, 165 44 C172 52, 160 58, 145 58 L120 58 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+            <line x1="120" y1="68" x2="115" y2="82" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="142" y1="68" x2="137" y2="82" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="162" y1="68" x2="157" y2="82" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Ombrello aperto (flessibilità) -->
+            <path d="M235 84 C235 48, 325 48, 325 84 Z" fill="var(--primary)" />
+            <line x1="280" y1="84" x2="280" y2="135" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round" />
+            <path d="M280 135 C280 144, 292 144, 292 135" fill="none" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round" />
+            <!-- Orologio flessibile -->
+            <circle cx="465" cy="86" r="36" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2.5" />
+            <line x1="465" y1="86" x2="465" y2="64" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round" />
+            <line x1="465" y1="86" x2="484" y2="95" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+            <path d="M416 135 Q465 122 514 135" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round" />
+          </svg>`;
+        }
+        return `<svg class="comic-svg" viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="175" rx="8" fill="var(--surface-container)" />
+          <rect x="0" y="128" width="600" height="47" fill="var(--surface-container-high)" />
+          <!-- Tavolino con due tazze calde e gioco -->
+          <rect x="215" y="102" width="170" height="12" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+          <line x1="238" y1="114" x2="238" y2="148" stroke="var(--outline)" stroke-width="3" />
+          <line x1="362" y1="114" x2="362" y2="148" stroke="var(--outline)" stroke-width="3" />
+          <!-- Tazza sinistra -->
+          <rect x="242" y="78" width="28" height="24" rx="4" fill="var(--primary)" />
+          <path d="M250 66 Q256 56 250 48" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" />
+          <!-- Tazza destra -->
+          <rect x="330" y="78" width="28" height="24" rx="4" fill="var(--secondary)" />
+          <path d="M342 66 Q348 56 342 48" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
+          <!-- Carte / Gioco al centro -->
+          <rect x="285" y="88" width="30" height="14" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />
+          <!-- Pianta serena -->
+          <path d="M98 128 L108 94 L126 94 L136 128 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+          <path d="M117 94 C102 74, 92 60, 117 50 C142 60, 132 74, 117 94 Z" fill="var(--tertiary)" />
+          <!-- Sole morbido -->
+          <circle cx="496" cy="58" r="24" fill="var(--warning-container)" stroke="var(--warning)" stroke-width="2" />
+        </svg>`;
+      }
+
+      function renderScenes() {
+        var container = document.getElementById(`scenes-container`);
+        if (!container) return;
+        var playerLabel = escapeHTML(getDisplayPlayerName());
+
+        var html = SCENES.map(function (scene, idx) {
+          var saved = appState.sceneAnswers[scene.id] || null;
+          var selectedKey = saved ? saved.current : null;
+          var selectedOpt = null;
+          if (selectedKey) {
+            selectedOpt = scene.options.find(function (o) { return o.key === selectedKey; }) || null;
+          }
+
+          var optionsHtml = scene.options.map(function (opt) {
+            var isSel = selectedKey === opt.key;
+            return `<button type="button" class="option-btn${isSel ? ` is-selected` : ``}" aria-pressed="${isSel ? `true` : `false`}" onclick="selectSceneOption('${scene.id}', '${opt.key}')">
+              <span class="option-letter">${opt.key}</span>
+              <span>${escapeHTML(opt.text)}</span>
+            </button>`;
+          }).join(``);
+
+          var feedbackHtml = ``;
+          if (selectedOpt) {
+            feedbackHtml = `<div class="psychoed-box tone-${selectedOpt.tone}" role="region" aria-label="Spiegazione psicoeducativa Scena ${scene.id}">
+              <span class="psychoed-badge">Lettura RO-DBT · ${escapeHTML(selectedOpt.category)}</span>
+              <p>${escapeHTML(selectedOpt.explanation)}</p>
+            </div>`;
+          }
+
+          return `<article class="panel scene-card" id="scene-card-${scene.id}">
+            <div class="scene-top">
+              <span class="tag tag-petrol">Scena ${idx + 1} di ${SCENES.length}</span>
+              <span class="label">${escapeHTML(scene.topic)}</span>
+            </div>
+            <h3 class="subhead">${escapeHTML(scene.title)}</h3>
+            <div class="comic-stage">
+              ${buildComicSVG(scene.svgId)}
+              <div class="dialogue-stack">
+                <div class="bubble">
+                  <span class="speaker-name">${playerLabel}</span>
+                  <p>${escapeHTML(scene.dialogue1)}</p>
+                </div>
+                <div class="bubble is-guide">
+                  <span class="speaker-name">${escapeHTML(scene.speaker2Name)}</span>
+                  <p>${escapeHTML(scene.dialogue2)}</p>
+                </div>
+              </div>
+            </div>
+            <div class="options-list" role="group" aria-label="Opzioni Scena ${scene.id}">
+              ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+          </article>`;
+        }).join(``);
+
+        container.innerHTML = html;
+      }
+
+      function getDirectionLabel(dir) {
+        if (dir === `closer`) return `Più vicino ai valori`;
+        if (dir === `further`) return `Più lontano dai valori`;
+        return `Nessuna opportunità`;
+      }
+
+      function getDirectionClass(dir) {
+        if (dir === `closer`) return `dir-closer`;
+        if (dir === `further`) return `dir-further`;
+        return `dir-none`;
+      }
+
+      function renderTable31() {
+        var wrapper = document.getElementById(`t31-table-wrapper`);
+        if (!wrapper) return;
+
+        var totalEl = document.getElementById(`kpi-total-entries`);
+        var closerEl = document.getElementById(`kpi-closer-entries`);
+        var restEl = document.getElementById(`kpi-rest-entries`);
+
+        var entries = appState.table31Entries || [];
+        var closerCount = entries.filter(function (e) { return e.direction === `closer`; }).length;
+        var restCount = entries.filter(function (e) { return e.rest && e.rest.indexOf(`Sì`) === 0; }).length;
+
+        if (totalEl) totalEl.textContent = String(entries.length);
+        if (closerEl) closerEl.textContent = String(closerCount);
+        if (restEl) restEl.textContent = String(restCount);
+
+        if (!entries.length) {
+          wrapper.innerHTML = `<div class="empty-state">
+            <strong>La tua Table 3.1 è pronta per iniziare.</strong>
+            <p>Aggiungi almeno un giorno di monitoraggio qui sopra (o usa "Compila bozza di esempio" per partire da un modello modificabile).</p>
+          </div>`;
+          return;
+        }
+
+        var rowsHtml = entries.map(function (item) {
+          return `<tr>
+            <td><strong>${escapeHTML(item.day)}</strong></td>
+            <td>${escapeHTML(item.value)}</td>
+            <td>${escapeHTML(item.goal)}</td>
+            <td>${escapeHTML(item.action)}</td>
+            <td>${escapeHTML(item.rest)}</td>
+            <td><span class="dir-pill ${getDirectionClass(item.direction)}">${escapeHTML(getDirectionLabel(item.direction))}</span></td>
+            <td><button type="button" class="btn btn-ghost-danger" onclick="deleteTable31Entry('${escapeHTML(item.id)}')">Rimuovi</button></td>
+          </tr>`;
+        }).join(``);
+
+        wrapper.innerHTML = `<table class="rodbt-table">
+          <thead>
+            <tr>
+              <th>Giorno</th>
+              <th>Valore</th>
+              <th>Valued Goal</th>
+              <th>Fatto / Non fatto</th>
+              <th>Riposo &amp; Gioco</th>
+              <th>Direzione</th>
+              <th>Azione</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>`;
+      }
+
+      function updateProgressUI() {
+        var answeredScenes = SCENES.filter(function (s) { return Boolean(appState.sceneAnswers[s.id]); }).length;
+        var hasTableEntry = appState.table31Entries.length > 0 ? 1 : 0;
+        var isCompleted = appState.completedLevels.indexOf(3) !== -1;
+        var hasReflection = isCompleted || (appState.reflection || ``).trim().length >= 10 ? 1 : 0;
+
+        var totalUnits = SCENES.length + 2; // 4 scenes + Table 3.1 + Reflection
+        var doneUnits = answeredScenes + hasTableEntry + hasReflection;
+        var pct = Math.round((doneUnits / totalUnits) * 100);
+        if (isCompleted) pct = 100;
+
+        var fillEl = document.getElementById(`progress-bar-fill`);
+        var barEl = document.getElementById(`progress-bar`);
+        var txtEl = document.getElementById(`progress-percent-text`);
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+        if (txtEl) txtEl.textContent = `${pct}% completato`;
+
+        SCENES.forEach(function (s) {
+          var pill = document.getElementById(`ms-s${s.id}`);
+          if (pill) {
+            if (appState.sceneAnswers[s.id]) pill.classList.add(`is-done`);
+            else pill.classList.remove(`is-done`);
+          }
+        });
+
+        var t31Pill = document.getElementById(`ms-t31`);
+        if (t31Pill) {
+          if (hasTableEntry) t31Pill.classList.add(`is-done`);
+          else t31Pill.classList.remove(`is-done`);
+        }
+
+        var refPill = document.getElementById(`ms-ref`);
+        if (refPill) {
+          if (isCompleted) refPill.classList.add(`is-done`);
+          else refPill.classList.remove(`is-done`);
+        }
+
+        var headerTag = document.getElementById(`header-completion-tag`);
+        var banner = document.getElementById(`completion-banner`);
+        var navHint = document.getElementById(`nav-hint-text`);
+        if (headerTag) {
+          headerTag.textContent = isCompleted ? `Completato` : `In corso`;
+        }
+        if (banner) {
+          if (isCompleted) banner.classList.add(`is-visible`);
+          else banner.classList.remove(`is-visible`);
+        }
+        if (navHint) {
+          navHint.textContent = isCompleted
+            ? `Livello 3 completato! Passa al Livello 4 per proseguire il percorso oppure torna al menu principale.`
+            : `Salva la tua riflessione finale qui sopra per registrare il completamento del Livello 3, oppure naviga liberamente.`;
+        }
+      }
+
+      function renderClinicianArea() {
+        var grid = document.getElementById(`clinician-summary-grid`);
+        var preview = document.getElementById(`clinician-reflection-preview`);
+        if (!grid || !preview) return;
+
+        var isCompleted = appState.completedLevels.indexOf(3) !== -1;
+        var answeredCount = Object.keys(appState.sceneAnswers).length;
+        var closerCount = appState.table31Entries.filter(function (e) { return e.direction === `closer`; }).length;
+        var furtherCount = appState.table31Entries.filter(function (e) { return e.direction === `further`; }).length;
+        var noOppCount = appState.table31Entries.filter(function (e) { return e.direction === `no_opportunity`; }).length;
+
+        var sceneLines = SCENES.map(function (s) {
+          var ans = appState.sceneAnswers[s.id];
+          if (!ans) return `S${s.id}: non risposta`;
+          var opt = s.options.find(function (o) { return o.key === ans.current; });
+          return `S${s.id}: ${ans.current} (${opt ? opt.category : ``})`;
+        }).join(` · `);
+
+        grid.innerHTML = `
+          <div class="clinician-stat">
+            <span class="label">Partecipante</span>
+            <strong>${escapeHTML(appState.playerName.trim() || `Non specificato`)}</strong>
+          </div>
+          <div class="clinician-stat">
+            <span class="label">Stato Livello 3</span>
+            <strong>${isCompleted ? `Completato (registrato)` : `In corso`}</strong>
+          </div>
+          <div class="clinician-stat">
+            <span class="label">Scene narrative (${answeredCount}/4)</span>
+            <span>${escapeHTML(sceneLines)}</span>
+          </div>
+          <div class="clinician-stat">
+            <span class="label">Table 3.1 (${appState.table31Entries.length} voci)</span>
+            <span>Più vicino: ${closerCount} · Più lontano: ${furtherCount} · Nessuna opp.: ${noOppCount}</span>
+          </div>
+        `;
+
+        var refText = (appState.reflection || ``).trim();
+        preview.innerHTML = `
+          <span class="label">Riflessione finale salvata</span>
+          <p>${refText ? escapeHTML(refText) : `Nessuna riflessione salvata finora.`}</p>
+        `;
+      }
+
+      function renderAll() {
+        var nameInput = document.getElementById(`player-name-input`);
+        if (nameInput && nameInput.value !== appState.playerName) {
+          nameInput.value = appState.playerName;
+        }
+        var refInput = document.getElementById(`final-reflection-input`);
+        if (refInput && refInput.value !== appState.reflection) {
+          refInput.value = appState.reflection;
+        }
+        renderScenes();
+        renderTable31();
+        updateProgressUI();
+        renderClinicianArea();
+      }
+
+      /* Global hoisted handlers for HTML attributes */
+      window.handlePlayerNameChange = function (val) {
+        appState.playerName = String(val || ``);
+        var statusEl = document.getElementById(`player-save-status`);
+        if (statusEl) {
+          statusEl.textContent = appState.playerName.trim() ? `Salvato: ${appState.playerName.trim()}` : `Salvato`;
+        }
+        renderScenes();
+        renderClinicianArea();
+        persistState();
+      };
+
+      window.selectSceneOption = function (sceneId, optionKey) {
+        var scene = SCENES.find(function (s) { return s.id === sceneId; });
+        if (!scene) return;
+        var opt = scene.options.find(function (o) { return o.key === optionKey; });
+        if (!opt) return;
+
+        var existing = appState.sceneAnswers[sceneId];
+        appState.sceneAnswers[sceneId] = {
+          first: existing ? existing.first : optionKey,
+          current: optionKey,
+          category: opt.category,
+          updatedAt: new Date().toISOString()
+        };
+
+        renderScenes();
+        updateProgressUI();
+        renderClinicianArea();
+        persistState();
+      };
+
+      window.pickSuggestedValue = function (valText) {
+        var input = document.getElementById(`t31-value`);
+        if (input) {
+          input.value = valText;
+          input.focus();
+        }
+      };
+
+      window.fillExampleEntry = function () {
+        var dayEl = document.getElementById(`t31-day`);
+        var valEl = document.getElementById(`t31-value`);
+        var goalEl = document.getElementById(`t31-goal`);
+        var actEl = document.getElementById(`t31-action`);
+        var restEl = document.getElementById(`t31-rest`);
+        if (dayEl) dayEl.value = `Mercoledì`;
+        if (valEl) valEl.value = `Connessione autentica`;
+        if (goalEl) goalEl.value = `Chiamare un'amica per 15 minuti senza fare altro contemporaneamente`;
+        if (actEl) actEl.value = `L'ho chiamata dopo cena; all'inizio ero teso/a ma poi ho riso e mi sono sentito/a più leggero/a.`;
+        if (restEl) restEl.value = `Sì — con permesso`;
+        var radioCloser = document.querySelector(`input[name="t31-direction"][value="closer"]`);
+        if (radioCloser) radioCloser.checked = true;
+      };
+
+      window.addTable31Entry = function () {
+        var dayEl = document.getElementById(`t31-day`);
+        var valEl = document.getElementById(`t31-value`);
+        var goalEl = document.getElementById(`t31-goal`);
+        var actEl = document.getElementById(`t31-action`);
+        var restEl = document.getElementById(`t31-rest`);
+        var dirEl = document.querySelector(`input[name="t31-direction"]:checked`);
+        var errEl = document.getElementById(`t31-form-error`);
+
+        var day = dayEl ? dayEl.value : `Lunedì`;
+        var value = valEl ? valEl.value.trim() : ``;
+        var goal = goalEl ? goalEl.value.trim() : ``;
+        var action = actEl ? actEl.value.trim() : ``;
+        var rest = restEl ? restEl.value : `No`;
+        var direction = dirEl ? dirEl.value : `closer`;
+
+        if (!value || !goal) {
+          if (errEl) {
+            errEl.textContent = `Inserisci almeno un Valore e un Valued Goal misurabile prima di aggiungere la riga alla Table 3.1.`;
+            errEl.classList.add(`is-visible`);
+          }
+          return;
+        }
+
+        if (errEl) {
+          errEl.textContent = ``;
+          errEl.classList.remove(`is-visible`);
+        }
+
+        appState.table31Entries.push({
+          id: `t31_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+          day: day,
+          value: value,
+          goal: goal,
+          action: action || `Osservazione registrata`,
+          rest: rest,
+          direction: direction
+        });
+
+        if (valEl) valEl.value = ``;
+        if (goalEl) goalEl.value = ``;
+        if (actEl) actEl.value = ``;
+
+        renderTable31();
+        updateProgressUI();
+        renderClinicianArea();
+        persistState();
+      };
+
+      window.deleteTable31Entry = function (entryId) {
+        appState.table31Entries = appState.table31Entries.filter(function (item) {
+          return item.id !== entryId;
+        });
+        renderTable31();
+        updateProgressUI();
+        renderClinicianArea();
+        persistState();
+      };
+
+      window.completeLevel3 = function () {
+        var refInput = document.getElementById(`final-reflection-input`);
+        var fbEl = document.getElementById(`reflection-feedback`);
+        var text = refInput ? refInput.value.trim() : ``;
+
+        if (text.length < 10) {
+          if (fbEl) {
+            fbEl.textContent = `Scrivi una breve riflessione (almeno 10 caratteri) prima di completare il Livello 3.`;
+            fbEl.className = `inline-msg is-visible is-error`;
+          }
+          return;
+        }
+
+        appState.reflection = text;
+        if (appState.completedLevels.indexOf(3) === -1) {
+          appState.completedLevels.push(3);
+          appState.completedLevels.sort(function (a, b) { return a - b; });
+        }
+
+        if (fbEl) {
+          fbEl.textContent = `Riflessione salvata e Livello 3 registrato con successo.`;
+          fbEl.className = `inline-msg is-visible is-success`;
+        }
+
+        updateProgressUI();
+        renderClinicianArea();
+        persistState();
+      };
+
+      window.toggleClinicianArea = function () {
+        var panel = document.getElementById(`clinician-panel`);
+        var btn = document.getElementById(`clinician-toggle-btn`);
+        if (!panel || !btn) return;
+        var isOpen = panel.classList.toggle(`is-open`);
+        btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+        btn.textContent = isOpen ? `Chiudi pannello Clinico` : `Apri pannello Clinico`;
+      };
+
+      function csvEscape(val) {
+        var s = String(val === null || val === undefined ? `` : val).replace(/\r?\n/g, ` `);
+        return `"${s.replace(/"/g, `""`)}"`;
+      }
+
+      window.exportClinicianCSV = function () {
+        var rows = [];
+        rows.push([`Sezione`, `Elemento`, `Dettaglio 1`, `Dettaglio 2`, `Valutazione / Esito`, `Note aggiuntive`]);
+
+        rows.push([
+          `Profilo`,
+          `Livello 3 — Values and Valued Goals`,
+          appState.playerName.trim() || `Non specificato`,
+          appState.completedLevels.indexOf(3) !== -1 ? `Completato` : `In corso`,
+          `Livelli completati: ${appState.completedLevels.join(`; `) || `nessuno`}`,
+          new Date().toISOString()
+        ]);
+
+        SCENES.forEach(function (s) {
+          var ans = appState.sceneAnswers[s.id];
+          var opt = ans ? s.options.find(function (o) { return o.key === ans.current; }) : null;
+          rows.push([
+            `Scena Narrativa`,
+            `Scena ${s.id}: ${s.title}`,
+            ans ? `Prima scelta: ${ans.first}` : `Nessuna risposta`,
+            ans ? `Scelta finale: ${ans.current}` : `Nessuna risposta`,
+            opt ? opt.category : `—`,
+            opt ? opt.text : `—`
+          ]);
+        });
+
+        appState.table31Entries.forEach(function (entry) {
+          rows.push([
+            `Table 3.1`,
+            entry.day,
+            entry.value,
+            entry.goal,
+            getDirectionLabel(entry.direction),
+            `Fatto/Non fatto: ${entry.action} | Riposo & Gioco: ${entry.rest}`
+          ]);
+        });
+
+        rows.push([
+          `Riflessione Finale`,
+          `Capitolo 3`,
+          appState.reflection.trim() || `Non compilata`,
+          `—`,
+          `—`,
+          `—`
+        ]);
+
+        var csvContent = `\uFEFF` + rows.map(function (r) {
+          return r.map(csvEscape).join(`,`);
+        }).join(`\r\n`);
+
+        var filename = `RO-DBT_Livello3_${(appState.playerName.trim() || `paziente`).replace(/[^a-zA-Z0-9_-]/g, `_`)}.csv`;
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: csvContent,
+            contentType: `text/csv`,
+            encoding: `UTF-8`,
+            filename: filename
+          });
+        } else {
+          var blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement(`a`);
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        }
+
+        var statusEl = document.getElementById(`csv-export-status`);
+        if (statusEl) {
+          statusEl.textContent = `File CSV "${filename}" esportato con codifica UTF-8 compatibile con Excel e Google Sheets.`;
+          statusEl.className = `inline-msg is-visible is-success`;
+        }
+      };
+
+      window.handleResetLevel = function (btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== `true`) {
+          btn.dataset.armed = `true`;
+          btn.textContent = `Clicca ancora per confermare l'azzeramento`;
+          return;
+        }
+        btn.dataset.armed = `false`;
+        btn.textContent = `Azzera dati del Livello 3`;
+
+        appState.sceneAnswers = {};
+        appState.table31Entries = [];
+        appState.reflection = ``;
+        appState.completedLevels = appState.completedLevels.filter(function (lvl) { return lvl !== 3; });
+
+        var fbEl = document.getElementById(`reflection-feedback`);
+        if (fbEl) fbEl.className = `inline-msg`;
+        var csvEl = document.getElementById(`csv-export-status`);
+        if (csvEl) csvEl.className = `inline-msg`;
+
+        renderAll();
+        persistState();
+      };
+
+      async function initApp() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          try {
+            var loaded = await window.notebookAppApi.getAppState();
+            if (loaded && typeof loaded === `object`) {
+              if (typeof loaded.playerName === `string`) appState.playerName = loaded.playerName;
+              if (loaded.sceneAnswers && typeof loaded.sceneAnswers === `object`) appState.sceneAnswers = loaded.sceneAnswers;
+              if (Array.isArray(loaded.table31Entries)) appState.table31Entries = loaded.table31Entries;
+              if (typeof loaded.reflection === `string`) appState.reflection = loaded.reflection;
+              if (Array.isArray(loaded.completedLevels)) appState.completedLevels = loaded.completedLevels;
+            }
+          } catch (err) {
+            /* Safe fallback */
+          }
+        }
+
+        loadFromSeriesFallback();
+        renderAll();
+
+        var statusEl = document.getElementById(`player-save-status`);
+        if (statusEl && appState.playerName.trim()) {
+          statusEl.textContent = `Caricato: ${appState.playerName.trim()}`;
+        }
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      document.addEventListener(`DOMContentLoaded`, function () {
+        initApp();
+      });
+    })();
+  </script>
+</body>
+</html>

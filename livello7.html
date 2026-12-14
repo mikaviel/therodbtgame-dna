@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>RO-DBT Livello 7 · Flessibilità Sociale (Fixed, Fatalistic &amp; Flexible Mind)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Comic illustration semantic palette */
+      --illus-skin-1: #f4d6c4;
+      --illus-skin-2: #e3b89e;
+      --illus-hair-1: #2f3e46;
+      --illus-hair-2: #6b4e3d;
+      --illus-hair-3: #8c6239;
+      --illus-shirt-1: #d5e9ec;
+      --illus-shirt-2: #d8ece0;
+      --illus-shirt-3: #f5e6cc;
+      --illus-table: #e9eff1;
+      --illus-amber-soft: #fdf3e1;
+      --illus-error-soft: #fbeae9;
+      --illus-ok-soft: #e6f3eb;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Narrative type scale */
+      --display-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.15vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .app-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top utility bar */
+    .top-nav {
+      background: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-link-back {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link-back:hover {
+      background-color: var(--surface-container-low);
+      text-decoration-thickness: 2px;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lede {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Cards & Vitals treatments */
+    .surface-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] {
+      border-left-color: var(--tertiary);
+      background: var(--illus-ok-soft);
+    }
+    .status-card[data-status="alert"] {
+      border-left-color: var(--error);
+      background: var(--illus-error-soft);
+    }
+    .status-card[data-status="warn"] {
+      border-left-color: var(--data-3);
+      background: var(--illus-amber-soft);
+    }
+    .status-card[data-status="info"] {
+      border-left-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--illus-ok-soft);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--illus-error-soft);
+      color: var(--error);
+    }
+    .chip[data-status="warn"] {
+      background: var(--illus-amber-soft);
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--illus-error-soft);
+    }
+
+    /* Inputs & labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.875rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .text-area {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .text-input:focus, .text-area:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--surface-container);
+      outline: none;
+    }
+
+    .inline-row-align-end {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    .inline-row-align-end .field-group {
+      flex: 1 1 240px;
+    }
+
+    /* Progress Section */
+    .progress-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-stat {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.is-complete {
+      background: var(--tertiary);
+    }
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .step-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-dot:hover:not(:disabled) {
+      background: var(--surface-container-low);
+    }
+    .step-dot.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-dot.is-done {
+      background: var(--illus-ok-soft);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+    .step-dot:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Mind-States Intro & Reference Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Comic Panels */
+    .comic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .comic-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .comic-caption-bar {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .comic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--background);
+    }
+    .comic-dialogue-transcript {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      margin: 0;
+    }
+
+    /* Choice buttons */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .choice-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--surface-container-high);
+    }
+    .choice-letter {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .choice-btn.is-wrong {
+      background: var(--illus-error-soft);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .choice-btn.is-wrong .choice-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .choice-btn.is-correct {
+      background: var(--illus-ok-soft);
+      border-color: var(--tertiary);
+      box-shadow: inset 4px 0 0 var(--tertiary);
+    }
+    .choice-btn.is-correct .choice-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Feedback reveal */
+    .feedback-panel {
+      margin-top: var(--space-lg);
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    .enquiry-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+    }
+    .enquiry-box strong {
+      font-family: var(--font-label);
+      color: var(--on-primary-container);
+    }
+
+    /* Key figures / summary metrics */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin: var(--space-xs) 0;
+    }
+
+    /* Target-range / Mind-State visual bar */
+    .range-band-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .stacked-bar {
+      display: flex;
+      height: 18px;
+      width: 100%;
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      background: var(--surface-container-high);
+      margin: var(--space-sm) 0;
+    }
+    .bar-seg-flex { background: var(--data-2); transition: width var(--dur-long) var(--ease-out); }
+    .bar-seg-fixed { background: var(--data-3); transition: width var(--dur-long) var(--ease-out); }
+    .bar-seg-fatal { background: var(--error); transition: width var(--dur-long) var(--ease-out); }
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+    .dot-flex { background: var(--data-2); }
+    .dot-fixed { background: var(--data-3); }
+    .dot-fatal { background: var(--error); }
+
+    /* Mind Comparator tabs/pills */
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pill-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .pill-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Tables (Clinician Area) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    thead {
+      background: var(--surface-container-low);
+    }
+    th {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    /* Collapsible / Clinician panel */
+    .clinician-panel {
+      background: var(--background);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+    .hidden { display: none !important; }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inline-status-msg {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+
+    .sources-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .surface-card, .clinician-panel {
+        padding: var(--space-md);
+      }
+      .top-nav {
+        padding: var(--space-xs) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar Navigation -->
+    <nav class="top-nav" aria-label="Navigazione del percorso RO-DBT">
+      <div class="top-nav-inner">
+        <a href="index.html" class="nav-link-back">
+          <i data-lucide="arrow-left" aria-hidden="true" style="width:18px;height:18px;"></i>
+          <span>Menu principale</span>
+        </a>
+        <div class="nav-actions">
+          <span id="nav-player-chip" class="chip hidden" data-status="info"></span>
+          <button type="button" id="btn-toggle-clinician" class="btn btn-ghost" onclick="toggleClinicianArea()">
+            <i data-lucide="clipboard-list" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>Area Clinico</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="page-grid">
+      <!-- Page Title Block -->
+      <header class="surface-card">
+        <p class="kicker">Percorso RO-DBT · Disturbi Alimentari · Capitolo 7</p>
+        <h1 class="title">Livello 7: Flessibilità Sociale</h1>
+        <p class="lede">
+          Riconoscere gli stati mentali di chiusura — <strong>Fixed Mind</strong> (Mente Fissa) e <strong>Fatalistic Mind</strong> (Mente Fatalistica) — per allenare la <strong>Flexible Mind</strong> attraverso scene di vita quotidiana, auto-indagine e segnalazione sociale aperta.
+        </p>
+      </header>
+
+      <!-- Progress Bar & Stage Map -->
+      <section id="progress-section" class="progress-card" aria-label="Avanzamento del Livello 7">
+        <div class="progress-header">
+          <div>
+            <span class="kicker" style="margin:0;">Avanzamento capitolo</span>
+            <div id="progress-label" class="progress-stat">Inizio percorso · 0 di 7 tappe completate</div>
+          </div>
+          <div id="progress-percent" class="chip" data-status="info">0%</div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="step-dots" class="step-dots" role="navigation" aria-label="Mappa delle tappe"></div>
+      </section>
+
+      <!-- VIEW 1: Intro & Player Setup -->
+      <section id="view-intro" class="surface-card">
+        <p class="kicker">Preparazione al Livello 7</p>
+        <h2 class="section-title">I tre stati mentali della Flessibilità Sociale</h2>
+        <p class="lede">
+          Prima di entrare nelle 7 scene a fumetto, inserisci il tuo nome (verrà ricordato tra una sessione e l'altra) ed esplora la bussola dei tre stati mentali descritti nella RO-DBT.
+        </p>
+
+        <div class="card-grid" style="margin-top: var(--space-lg);">
+          <article class="status-card" data-status="warn">
+            <span class="chip" data-status="warn">Fixed Mind · Mente Fissa</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Rigidità e ipercontrollo</h3>
+            <p style="margin: var(--space-xs) 0 0 0;">
+              Crede che esista un solo modo giusto e che il cambiamento sia pericoloso. Si manifesta con regole alimentari inflessibili, perfezionismo e chiusura al feedback.
+            </p>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <span class="chip" data-status="alert">Fatalistic Mind · Mente Fatalistica</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Rassegnazione e ritiro</h3>
+            <p style="margin: var(--space-xs) 0 0 0;">
+              Crede che ogni sforzo sia inutile e che nulla possa mai cambiare. Porta a mollare il percorso, isolarsi e abbandonare i propri valori dopo un imprevisto.
+            </p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <span class="chip">Flexible Mind · Mente Flessibile</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">Apertura e valori</h3>
+            <p style="margin: var(--space-xs) 0 0 0;">
+              Attiva la sicurezza sociale, accoglie le novità con curiosità, usa l'<strong>Auto-Indagine</strong> (<em>Self-Enquiry</em>) e sceglie in coerenza con i propri <em>Valued Goals</em>.
+            </p>
+          </article>
+        </div>
+
+        <div class="status-card" data-status="info" style="margin-top: var(--space-lg);">
+          <div class="inline-row-align-end">
+            <div class="field-group">
+              <label for="player-name-input" class="field-label">Nome o pseudonimo del giocatore</label>
+              <input id="player-name-input" type="text" class="text-input" maxlength="48" autocomplete="name" placeholder="Es. Giulia o Paziente 07" oninput="handleNameInput(this.value)">
+            </div>
+            <button type="button" id="btn-start-game" class="btn btn-primary" onclick="startOrResumeGame()">
+              <span id="btn-start-label">Inizia Tappa 1</span>
+              <i data-lucide="arrow-right" aria-hidden="true" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+          <p id="intro-resume-hint" class="inline-status-msg" style="margin: var(--space-sm) 0 0 0;"></p>
+        </div>
+      </section>
+
+      <!-- VIEW 2: Active Comic Stage -->
+      <section id="view-stage" class="surface-card hidden" aria-live="polite">
+        <div class="progress-header">
+          <div>
+            <p id="stage-kicker" class="kicker"></p>
+            <h2 id="stage-title" class="section-title"></h2>
+          </div>
+          <span id="stage-status-chip" class="chip" data-status="info">In corso</span>
+        </div>
+        <p id="stage-context" class="lede"></p>
+
+        <!-- 2-Panel Comic Strip -->
+        <div id="comic-grid" class="comic-grid"></div>
+
+        <!-- Question & Multiple Choice -->
+        <div style="margin-top: var(--space-lg);">
+          <h3 id="stage-question" class="subhead"></h3>
+          <div id="choices-list" class="choices-list"></div>
+        </div>
+
+        <!-- Psychoeducational Feedback Card -->
+        <div id="feedback-container" class="feedback-panel hidden"></div>
+
+        <!-- Stage Navigation Footer -->
+        <div class="action-bar">
+          <button type="button" class="btn btn-ghost" onclick="goPreviousView()">
+            <i data-lucide="chevron-left" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>Indietro</span>
+          </button>
+          <button type="button" id="btn-next-stage" class="btn btn-primary hidden" onclick="goNextStage()">
+            <span id="btn-next-stage-label">Prosegui alla Tappa successiva</span>
+            <i data-lucide="arrow-right" aria-hidden="true" style="width:18px;height:18px;"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: End-of-Chapter Summary & Next Level -->
+      <section id="view-summary" class="surface-card hidden">
+        <p class="kicker">Capitolo 7 completato</p>
+        <h2 id="summary-headline" class="section-title">Ottimo percorso di Flessibilità Sociale</h2>
+        <p id="summary-lede" class="lede"></p>
+
+        <div class="kpi-grid" style="margin-top: var(--space-lg);">
+          <div class="status-card" data-status="ok">
+            <span class="kicker">Tappe completate</span>
+            <div id="kpi-completed" class="kpi-value">7 / 7</div>
+            <span class="chip">Percorso completato</span>
+          </div>
+          <div class="status-card" data-status="info">
+            <span class="kicker">Flexible Mind al 1° tentativo</span>
+            <div id="kpi-first-try" class="kpi-value">0 / 7</div>
+            <span id="kpi-accuracy-chip" class="chip" data-status="info">0%</span>
+          </div>
+          <div class="status-card" data-status="warn">
+            <span class="kicker">Profilo prevalente rilevato</span>
+            <div id="kpi-profile" class="kpi-value" style="font-size:1.25rem;">Flexible Mind</div>
+            <span class="chip" data-status="warn">Analisi 1° tentativo</span>
+          </div>
+        </div>
+
+        <!-- Reference-range & Distribution Band -->
+        <div class="range-band-card" style="margin-top: var(--space-lg);">
+          <div class="progress-header">
+            <span class="subhead" style="font-size:1rem;">Distribuzione degli stati mentali al primo tentativo</span>
+            <span class="chip">Obiettivo RO-DBT: zona Flexible Mind</span>
+          </div>
+          <div class="stacked-bar" aria-label="Distribuzione risposte">
+            <div id="bar-flex" class="bar-seg-flex" style="width:0%"></div>
+            <div id="bar-fixed" class="bar-seg-fixed" style="width:0%"></div>
+            <div id="bar-fatal" class="bar-seg-fatal" style="width:0%"></div>
+          </div>
+          <div class="bar-legend">
+            <span class="legend-item"><span class="legend-dot dot-flex"></span> Flexible Mind: <strong id="leg-flex">0</strong></span>
+            <span class="legend-item"><span class="legend-dot dot-fixed"></span> Fixed Mind: <strong id="leg-fixed">0</strong></span>
+            <span class="legend-item"><span class="legend-dot dot-fatal"></span> Fatalistic Mind: <strong id="leg-fatal">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Interactive Mind-State Comparator -->
+        <div class="surface-card" style="margin-top: var(--space-lg); box-shadow:none; background: var(--surface-container-low);">
+          <p class="kicker">Strumento di Auto-Indagine (Self-Enquiry)</p>
+          <h3 class="subhead">Specchio delle 3 Menti</h3>
+          <p style="margin: var(--space-xs) 0 var(--space-md) 0; color: var(--on-surface-variant);">
+            Seleziona uno stato mentale per rivederne i segnali corporei, l'impatto sul disturbo alimentare e la domanda di sblocco.
+          </p>
+          <div class="pill-tabs" role="tablist" aria-label="Confronto stati mentali">
+            <button type="button" class="pill-tab is-active" id="tab-mind-fixed" onclick="selectMindComparator('fixed')">Fixed Mind</button>
+            <button type="button" class="pill-tab" id="tab-mind-fatal" onclick="selectMindComparator('fatal')">Fatalistic Mind</button>
+            <button type="button" class="pill-tab" id="tab-mind-flex" onclick="selectMindComparator('flex')">Flexible Mind</button>
+          </div>
+          <div id="mind-comparator-body" class="status-card" data-status="warn"></div>
+        </div>
+
+        <!-- Personal Reflection Journal -->
+        <div class="field-group" style="margin-top: var(--space-lg);">
+          <label for="player-reflection-input" class="field-label">Il tuo diario di Self-Enquiry (opzionale — salvato per il riepilogo)</label>
+          <textarea id="player-reflection-input" class="text-area" placeholder="Qual è una situazione sociale di questa settimana in cui vuoi allenare la Flexible Mind?" oninput="handlePlayerReflection(this.value)"></textarea>
+        </div>
+
+        <!-- Final Navigation Buttons -->
+        <div class="action-bar">
+          <div class="action-group">
+            <a href="index.html" class="btn btn-secondary">
+              <i data-lucide="home" aria-hidden="true" style="width:18px;height:18px;"></i>
+              <span>Menu principale</span>
+            </a>
+            <button type="button" class="btn btn-ghost" onclick="toggleClinicianArea(true)">
+              <i data-lucide="clipboard-list" aria-hidden="true" style="width:18px;height:18px;"></i>
+              <span>Area Clinico</span>
+            </button>
+          </div>
+          <a href="livello8.html" class="btn btn-primary" id="btn-next-level">
+            <span>Passa al Livello successivo →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Area Clinico (Expandable Dashboard & CSV Export) -->
+      <section id="clinician-area" class="clinician-panel hidden" aria-label="Area Clinico e Esportazione Dati">
+        <div class="progress-header">
+          <div>
+            <p class="kicker">Area Clinico · Monitoraggio RO-DBT</p>
+            <h2 class="section-title">Report Flessibilità Sociale — Livello 7</h2>
+          </div>
+          <button type="button" class="btn btn-ghost" onclick="toggleClinicianArea(false)">
+            <i data-lucide="x" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>Chiudi Area Clinico</span>
+          </button>
+        </div>
+
+        <p class="lede">
+          Riepilogo delle scelte al primo tentativo per distinguere la tendenza all'ipercontrollo rigido (<strong>Fixed Mind</strong>), alla rassegnazione passiva (<strong>Fatalistic Mind</strong>) e all'apertura guidata dai valori (<strong>Flexible Mind</strong>).
+        </p>
+
+        <div class="kpi-grid" style="margin-top: var(--space-md);">
+          <div class="status-card" data-status="info">
+            <span class="kicker">Giocatore / Paziente</span>
+            <div id="clin-player-name" class="kpi-value" style="font-size:1.25rem;">Non inserito</div>
+          </div>
+          <div class="status-card" data-status="ok">
+            <span class="kicker">Flessibilità 1° tentativo</span>
+            <div id="clin-flex-score" class="kpi-value">0 / 7</div>
+          </div>
+          <div class="status-card" data-status="warn">
+            <span class="kicker">Risposte Fixed / Fatalistic</span>
+            <div id="clin-trap-counts" class="kpi-value" style="font-size:1.25rem;">0 Fixed · 0 Fatalistic</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top: var(--space-lg);">
+          <table>
+            <thead>
+              <tr>
+                <th>Tappa</th>
+                <th>Scenario clinico</th>
+                <th>1° Tentativo</th>
+                <th>Tentativi</th>
+                <th>Stato attuale</th>
+              </tr>
+            </thead>
+            <tbody id="clinician-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="field-group" style="margin-top: var(--space-lg);">
+          <label for="clinician-notes-input" class="field-label">Note del clinico (incluse nell'esportazione CSV)</label>
+          <textarea id="clinician-notes-input" class="text-area" placeholder="Osservazioni su attivazione del sistema di sicurezza sociale, segnalazione sociale o temi per la prossima seduta..." oninput="handleClinicianNotes(this.value)"></textarea>
+        </div>
+
+        <div class="action-bar">
+          <div class="action-group">
+            <button type="button" class="btn btn-primary" onclick="exportClinicianCSV()">
+              <i data-lucide="download" aria-hidden="true" style="width:18px;height:18px;"></i>
+              <span>Esporta CSV (Excel / Google Sheets)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="copyClinicianCSV()">
+              <i data-lucide="copy" aria-hidden="true" style="width:18px;height:18px;"></i>
+              <span>Copia CSV</span>
+            </button>
+          </div>
+          <button type="button" id="btn-reset-progress" class="btn btn-danger-outline" onclick="resetLevelProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>Azzera progressi Livello 7</span>
+          </button>
+        </div>
+        <p id="clinician-status-msg" class="inline-status-msg" style="margin: var(--space-sm) 0 0 0;"></p>
+      </section>
+
+      <!-- Grounded Sources Note -->
+      <footer class="sources-footer">
+        <strong>Riferimenti clinici:</strong> concetti, acronimi (<em>PROVEs</em>, <em>VARIEs</em>, <em>DEEP</em>), diario di <em>Self-Enquiry</em> e schede di pratica (Table 3.1, Worksheet 5.1, 6.3, 6.7, 6.8, 9.7, 9.8, 12.3, Handout 6.2) tratti da <em>The Radically Open DBT Workbook for Eating Disorders</em> (Karyn D. Hall, Ellen Astrachan-Fletcher e Mima Simic, New Harbinger Publications).
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const STAGES = [
+      {
+        id: 1,
+        title: `Cambio di programma prima di cena`,
+        kicker: `Tappa 1 di 7 · Rigidità vs. Connessione`,
+        context: `Un gruppo di amici propone all'ultimo momento di cambiare locale e andare in una pizzeria informale invece del ristorante con menù fisso che avevi già studiato.`,
+        question: `Quale scelta esprime la Flexible Mind nel contesto sociale?`,
+        panels: [
+          {
+            label: `Vignetta 1 · L'imprevisto`,
+            speaker: `Amica: «Il locale di prima è pieno! Andiamo in pizzeria qui all'angolo?»`,
+            thought: `Protagonista (tesa): «Avevo già pianificato ogni dettaglio del menù...»`,
+            sceneType: `change_plan`
+          },
+          {
+            label: `Vignetta 2 · Il bivio interno`,
+            speaker: `Protagonista osserva la tensione nelle spalle prima di rispondere.`,
+            thought: `Quale stato mentale guiderà la mia risposta verso il gruppo?`,
+            sceneType: `crossroad_breath`
+          }
+        ],
+        options: [
+          {
+            id: `1a`,
+            state: `fixed`,
+            stateLabel: `Fixed Mind`,
+            text: `«Se cambiamo locale io non vengo: le uscite funzionano solo quando si rispettano i piani stabiliti.»`,
+            feedbackTitle: `Trappola identificata: Fixed Mind (Mente Fissa)`,
+            feedbackText: `La Fixed Mind cerca sicurezza imponendo regole rigide e non negoziabili. Rifiutare il cambiamento protegge temporaneamente dall'ansia legata al cibo, ma riduce la spontaneità e allontana dalle relazioni significative.`,
+            enquiry: `Cosa temo che accada davvero se per una sera lascio che il piano cambi? E questo timore serve il mio benessere o la rigidità del disturbo?`
+          },
+          {
+            id: `1b`,
+            state: `flex`,
+            stateLabel: `Flexible Mind`,
+            text: `«Sento ansia per l'imprevisto, ma il mio valore è stare con gli amici: attivo la sicurezza sociale con un respiro lento e vado con loro.»`,
+            feedbackTitle: `Flexible Mind attivata · Valued Goals & Social Safety`,
+            feedbackText: `Riconosci l'emozione scomoda senza farti bloccare né controllare gli altri. Usi le abilità di attivazione del sistema di sicurezza sociale (Worksheet 5.1) e scegli un passo coerente con il valore dell'amicizia (Table 3.1).`,
+            enquiry: `Che cosa noto nel mio corpo e sul mio volto quando scelgo l'apertura invece del ritiro?`
+          },
+          {
+            id: `1c`,
+            state: `fatal`,
+            stateLabel: `Fatalistic Mind`,
+            text: `«Tanto ogni volta che esco finisce male. È inutile che ci provi ancora, resto a casa e basta.»`,
+            feedbackTitle: `Trappola identificata: Fatalistic Mind (Mente Fatalistica)`,
+            feedbackText: `La Fatalistic Mind trasforma un momento di disagio in una sentenza definitiva («tanto è inutile»). Rinunciare prima ancora di provare conferma la convinzione di impotenza e rafforza l'isolamento.`,
+            enquiry: `Sto scambiando la fatica di questo istante per una previsione certa sul mio futuro?`
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `Un passo falso e la voce della resa`,
+        kicker: `Tappa 2 di 7 · Resilienza dopo una difficoltà`,
+        context: `A metà settimana hai saltato una parte del tuo piano di cura e ti senti scoraggiata. Guardando il diario terapeutico chiuso sul tavolo, emerge una forte spinta a mollare.`,
+        question: `Come risponde la Flexible Mind a questa ondata di scoraggiamento?`,
+        panels: [
+          {
+            label: `Vignetta 1 · Il diario chiuso`,
+            speaker: `Protagonista guarda il diario: «Oggi non è andata come avevo promesso.»`,
+            thought: `Senso di pesantezza al petto e spalle curve.`,
+            sceneType: `closed_journal`
+          },
+          {
+            label: `Vignetta 2 · Il dialogo interiore`,
+            speaker: `Voce interna: «Forse sono fatta così e niente cambierà mai davvero.»`,
+            thought: `Posso osservare questo pensiero come un segnale di stato mentale.`,
+            sceneType: `reflect_desk`
+          }
+        ],
+        options: [
+          {
+            id: `2a`,
+            state: `fatal`,
+            stateLabel: `Fatalistic Mind`,
+            text: `«Ormai ho rovinato la settimana: tanto vale abbandonare il diario fino a lunedì e smettere di impegnarmi.»`,
+            feedbackTitle: `Trappola identificata: Fatalistic Mind (Mente Fatalistica)`,
+            feedbackText: `Il pensiero "ormai tutto è perduto" è tipico della Fatalistic Mind: scambia un singolo ostacolo per un fallimento totale, spingendoti ad abbandonare gli strumenti di cura proprio quando ti servono di più.`,
+            enquiry: `Se un'amica cara avesse avuto una giornata difficile, le direi davvero che tutto il suo percorso è da buttare?`
+          },
+          {
+            id: `2b`,
+            state: `fixed`,
+            stateLabel: `Fixed Mind`,
+            text: `«Da domani devo raddoppiare la disciplina e azzerare ogni margine di errore: non posso permettermi nessuna debolezza.»`,
+            feedbackTitle: `Trappola identificata: Fixed Mind (Mente Fissa)`,
+            feedbackText: `Reagire a una fatica stringendo ancora di più le regole e il perfezionismo alimenta il ciclo dell'ipercontrollo. La rigidità punitiva aumenta la tensione corporea e rende più probabili futuri crolli.`,
+            enquiry: `In che modo pretendere la perfezione assoluta mi impedisce di imparare con gentilezza da ciò che è successo?`
+          },
+          {
+            id: `2c`,
+            state: `flex`,
+            stateLabel: `Flexible Mind`,
+            text: `«Noto che è la Fatalistic Mind a parlare per proteggermi dalla delusione. Apro il Self-Enquiry Journal e valuto cosa imparare senza giudicarmi.»`,
+            feedbackTitle: `Flexible Mind attivata · Self-Enquiry & Valutazione non giudicante`,
+            feedbackText: `Etichettare lo stato mentale crea spazio tra te e il pensiero. Con il Self-Enquiry Journal e il principio "Evaluate" di Handout 6.2 (VARIEs), trasformi l'incidente in informazione utile anziché in condanna.`,
+            enquiry: `Qual è un piccolo passo realistico, coerente con i miei valori, che posso fare già nelle prossime due ore?`
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: `Il "Dono della Verità" di un'amica`,
+        kicker: `Tappa 3 di 7 · Accogliere il feedback sociale`,
+        context: `Durante un caffè, un'amica fidata pratica il "Gift of Truth" (Worksheet 12.3) e con tatto ti dice: «A volte sembri così rigida sugli orari che ho timore di disturbarti quando propongo qualcosa.»`,
+        question: `Quale reazione incarna la Flexible Mind invece della chiusura?`,
+        panels: [
+          {
+            label: `Vignetta 1 · Il feedback sincero`,
+            speaker: `Amica: «Ti voglio bene, per questo ti dico che a volte fatico a proporti novità per paura di metterti in crisi.»`,
+            thought: `Tono calmo, sguardo aperto e non accusatorio.`,
+            sceneType: `coffee_feedback`
+          },
+          {
+            label: `Vignetta 2 · L'impulso immediato`,
+            speaker: `Protagonista sente calore al viso e un nodo alla gola.`,
+            thought: `Come accolgo questa informazione sulla mia segnalazione sociale?`,
+            sceneType: `listen_open`
+          }
+        ],
+        options: [
+          {
+            id: `3a`,
+            state: `flex`,
+            stateLabel: `Flexible Mind`,
+            text: `«All'inizio sento fastidio, ma la ringrazio per la sincerità e le chiedo con curiosità come vive quei momenti con me.»`,
+            feedbackTitle: `Flexible Mind attivata · Gift of Truth & Umiltà sociale`,
+            feedbackText: `Nella RO-DBT il feedback costruttivo di chi ci vuole bene è un "Gift of Truth" (Worksheet 12.3). Accettare di provare disagio iniziale restando curiosi permette di migliorare il proprio modo di segnalare apertura e fiducia.`,
+            enquiry: `Che cosa può insegnarmi lo sguardo di questa amica su come gli altri percepiscono la mia rigidità?`
+          },
+          {
+            id: `3b`,
+            state: `fixed`,
+            stateLabel: `Fixed Mind`,
+            text: `«Non è affatto vero! Io sono solo precisa, sei tu che non sai organizzarti e critichi sempre il mio carattere.»`,
+            feedbackTitle: `Trappola identificata: Fixed Mind (Mente Fissa)`,
+            feedbackText: `La Fixed Mind vive il feedback come una minaccia alla propria correttezza e risponde sulla difensiva o contrattaccando. Questo segnale di chiusura scoraggia gli amici dall'essere autentici con te.`,
+            enquiry: `Sto difendendo il bisogno di avere ragione a costo di perdere vicinanza e sincerità in questa amicizia?`
+          },
+          {
+            id: `3c`,
+            state: `fatal`,
+            stateLabel: `Fatalistic Mind`,
+            text: `«Hai ragione, sono impossibile da frequentare. Meglio se sparisci dalla mia vita così non ti rovino più le giornate.»`,
+            feedbackTitle: `Trappola identificata: Fatalistic Mind (Mente Fatalistica)`,
+            feedbackText: `Sotto la maschera dell'apparente accordo, la Fatalistic Mind trasforma un feedback specifico in vergogna globale («sono impossibile») e chiude la relazione invece di esplorare soluzioni insieme.`,
+            enquiry: `Perché trasformo un'osservazione su un comportamento modificabile in un verdetto definitivo su tutta la mia persona?`
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: `Prima del pranzo di famiglia`,
+        kicker: `Tappa 4 di 7 · Lasciar andare le prove compulsive`,
+        context: `Domenica parteciperai a un pranzo con parenti che talvolta fanno commenti sul corpo o sulle porzioni. Senti l'impulso di scrivere un copione dettagliato di risposte per ogni frase possibile.`,
+        question: `Quale preparazione segue i principi VARIEs e la Flexible Mind?`,
+        panels: [
+          {
+            label: `Vignetta 1 · La lista infinita`,
+            speaker: `Protagonista con taccuino: «Se zio dice X, io rispondo Y... se guarda il piatto, allora Z...»`,
+            thought: `La mente prova e riprova scenari aumentando l'ansia fisica.`,
+            sceneType: `rehearsal_notes`
+          },
+          {
+            label: `Vignetta 2 · Scegliere la presenza`,
+            speaker: `Ricordo di Handout 6.2 (VARIEs): Relinquish compulsive rehearsal.`,
+            thought: `Come preparo corpo e mente prima di entrare nella stanza?`,
+            sceneType: `safety_posture`
+          }
+        ],
+        options: [
+          {
+            id: `4a`,
+            state: `fixed`,
+            stateLabel: `Fixed Mind`,
+            text: `Passare due ore a memorizzare risposte pronte per ogni scenario e controllare in anticipo ogni dettaglio della tavola.`,
+            feedbackTitle: `Trappola identificata: Fixed Mind (Mente Fissa)`,
+            feedbackText: `La pianificazione e le prove mentali compulsive danno un'illusione di controllo, ma attivano il sistema di minaccia prima ancora che l'evento inizi. In VARIEs (Handout 6.2), la "R" invita a lasciar andare (Relinquish) la preparazione compulsiva.`,
+            enquiry: `Tutta questa preparazione mentale mi sta davvero calmando o sta convincendo il mio corpo che c'è un pericolo imminente?`
+          },
+          {
+            id: `4b`,
+            state: `flex`,
+            stateLabel: `Flexible Mind`,
+            text: `Chiudere il quaderno delle prove, rilassare spalle e sopracciglia (sicurezza sociale) e ricordare il valore di restare presente con autenticità.`,
+            feedbackTitle: `Flexible Mind attivata · VARIEs (Relinquish & Initiate)`,
+            feedbackText: `Lasciando andare le prove compulsive (R di VARIEs) e attivando il sistema di sicurezza sociale prima di iniziare (I di VARIEs), entri in relazione con un volto più disteso e una mente pronta a rispondere al momento reale.`,
+            enquiry: `Quale piccolo gesto corporeo (es. appoggiare la schiena, respirare lento) segnala a me stessa che sono al sicuro?`
+          },
+          {
+            id: `4c`,
+            state: `fatal`,
+            stateLabel: `Fatalistic Mind`,
+            text: `Andarci già rassegnata: «Tanto starò malissimo e nessuno rispetterà i miei confini, non serve provare nessuna strategia.»`,
+            feedbackTitle: `Trappola identificata: Fatalistic Mind (Mente Fatalistica)`,
+            feedbackText: `Partire convinti della sconfitta spegne le risorse prima della situazione e porta spesso a chiudersi nel silenzio o nell'evitamento emotivo a tavola, confermando la profezia negativa.`,
+            enquiry: `Cosa cambierebbe se entrassi in quella stanza con curiosità anziché con la certezza che andrà male?`
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: `L'imprevisto del dessert condiviso`,
+        kicker: `Tappa 5 di 7 · "Let the chips fall where they may"`,
+        context: `A cena con compagni di corso o colleghi, qualcuno porta al centro del tavolo un dolce a sorpresa per festeggiare. Avverti subito tensione allo stomaco e pensieri giudicanti.`,
+        question: `Quale atteggiamento esprime la Flexible Mind in quel momento?`,
+        panels: [
+          {
+            label: `Vignetta 1 · Il piatto al centro`,
+            speaker: `Collega sorridente: «Ecco il dolce per festeggiare insieme!»`,
+            thought: `Allarme interiore: il cuore accelera alla vista dell'imprevisto.`,
+            sceneType: `shared_dessert`
+          },
+          {
+            label: `Vignetta 2 · Osservare la tensione`,
+            speaker: `Protagonista controlla il livello di tensione corporea e il proprio giudizio.`,
+            thought: `Posso lasciare che le cose vadano senza rigidità né resa.`,
+            sceneType: `calm_table`
+          }
+        ],
+        options: [
+          {
+            id: `5a`,
+            state: `fatal`,
+            stateLabel: `Fatalistic Mind`,
+            text: `«Ormai la cena è fuori controllo: tanto vale perdere ogni freno o chiudermi in bagno perché non so gestirlo.»`,
+            feedbackTitle: `Trappola identificata: Fatalistic Mind (Mente Fatalistica)`,
+            feedbackText: `Quando una regola rigida viene toccata, la Fatalistic Mind può spingere al crollo rassegnato ("ormai ho rovinato tutto"). Non è mancanza di forza di volontà, ma l'altro estremo della dicotomia controllo/resa.`,
+            enquiry: `Chi ha deciso che un dolce imprevisto cancella la mia capacità di prendermi cura di me in modo equilibrato?`
+          },
+          {
+            id: `5b`,
+            state: `flex`,
+            stateLabel: `Flexible Mind`,
+            text: `Riconosco la tensione (da 1 a 5), lascio andare i giudizi severi su di me e sugli altri, partecipo al momento in linea con i miei valori e "lascio cadere le fiches".`,
+            feedbackTitle: `Flexible Mind attivata · Worksheet 6.8 & 9.8`,
+            feedbackText: `Integrando Worksheet 9.8 (Coping with Harsh Judgments) e Worksheet 6.8 ("Let the chips fall where they may"), osservi la tensione senza assecondare il giudizio rigido e resti connessa al piacere della serata.`,
+            enquiry: `La mia segnalazione sociale a tavola in questo momento rispecchia i valori che voglio incarnare?`
+          },
+          {
+            id: `5c`,
+            state: `fixed`,
+            stateLabel: `Fixed Mind`,
+            text: `Irrigidirmi sulla sedia con volto freddo, criticare mentalmente chi mangia e respingere il piatto bruscamente per sentirmi al sicuro.`,
+            feedbackTitle: `Trappola identificata: Fixed Mind (Mente Fissa)`,
+            feedbackText: `Il volto teso e i giudizi severi verso chi mangia con naturalezza (Worksheet 9.8) inviano un segnale sociale di minaccia e distanza, mantenendo il corpo in allerta e rafforzando l'isolamento.`,
+            enquiry: `In che modo giudicare chi è spontaneo sta proteggendo le regole del disturbo alimentare invece della mia libertà?`
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: `Chiedere ascolto con Flexible Mind PROVEs`,
+        kicker: `Tappa 6 di 7 · Esprimere bisogni senza ultimatum`,
+        context: `Dopo una giornata faticosa hai bisogno di condividere come ti senti con un familiare, ma temi che inizi subito a darti consigli sul piano alimentare o a minimizzare.`,
+        question: `Quale frase applica l'acronimo PROVEs (Worksheet 6.3)?`,
+        panels: [
+          {
+            label: `Vignetta 1 · Il bisogno di vicinanza`,
+            speaker: `Protagonista sul divano: «Vorrei parlare con te, ma temo che finiremo a litigare sul cibo...»`,
+            thought: `Obiettivo: essere chiara ma aperta ai bisogni dell'altro.`,
+            sceneType: `sofa_talk`
+          },
+          {
+            label: `Vignetta 2 · Segnalazione aperta`,
+            speaker: `Applicare PROVEs: Provide, Reveal, Other's needs, Valued goals, Enquiry.`,
+            thought: `Scegli la formulazione più collaborativa.`,
+            sceneType: `open_hands`
+          }
+        ],
+        options: [
+          {
+            id: `6a`,
+            state: `flex`,
+            stateLabel: `Flexible Mind`,
+            text: `«Oggi sono molto stanca e tesa (Reveal): vorrei parlarti per dieci minuti solo per essere ascoltata senza consigli sul cibo. A te va bene in questo momento? (Other)»`,
+            feedbackTitle: `Flexible Mind attivata · Flexible Mind PROVEs (Worksheet 6.3)`,
+            feedbackText: `Descrivi la circostanza (Provide), esprimi l'emozione senza accusare (Reveal), riconosci i bisogni e i tempi dell'altro (Other) e guidi la richiesta con il tuo valore di connessione autentica (Valued goals).`,
+            enquiry: `Se l'altro in questo momento fosse occupato, come posso usare la Self-Enquiry per negoziare un altro orario senza chiudermi?`
+          },
+          {
+            id: `6b`,
+            state: `fatal`,
+            stateLabel: `Fatalistic Mind`,
+            text: `Non dire nulla, chiudersi in camera e pensare: «Tanto non capirà mai quello che provo, è inutile anche provare a spiegarlo.»`,
+            feedbackTitle: `Trappola identificata: Fatalistic Mind (Mente Fatalistica)`,
+            feedbackText: `Aspettarsi che gli altri indovinino i nostri bisogni o rinunciare in partenza alla parola impedisce alle persone vicine di conoscerci davvero e conferma la solitudine emotiva.`,
+            enquiry: `Sto dando all'altra persona una possibilità reale di ascoltarmi o sto decidendo al posto suo che non capirebbe?`
+          },
+          {
+            id: `6c`,
+            state: `fixed`,
+            stateLabel: `Fixed Mind`,
+            text: `«Devi sederti qui adesso e non azzardarti a nominare il cibo, altrimenti chiudo la conversazione e me ne vado!»`,
+            feedbackTitle: `Trappola identificata: Fixed Mind (Mente Fissa)`,
+            feedbackText: `Esprimere un bisogno sotto forma di ultimatum rigido (senza considerare l'altro, la "O" di PROVEs) mette l'interlocutore sulla difensiva e trasforma un momento di vicinanza in uno scontro di controllo.`,
+            enquiry: `Il mio tono e la mia postura stanno invitando l'altro al dialogo o lo stanno mettendo in guardia?`
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: `Incontrare chi vive in modo diverso`,
+        kicker: `Tappa 7 di 7 · Compassione e apertura al diverso`,
+        context: `Un collega o compagno di corso racconta con spontaneità un modo di gestire studio, pause e pasti molto più rilassato e imperfetto rispetto ai tuoi standard abituali.`,
+        question: `Come pratica la Flexible Mind la flessibilità sociale descritta nel Worksheet 9.7?`,
+        panels: [
+          {
+            label: `Vignetta 1 · Stili a confronto`,
+            speaker: `Collega: «Io cambio programma spesso, improvviso e se una cosa viene così così va bene lo stesso!»`,
+            thought: `Reazione automatica: confronto tra il suo stile e le mie regole.`,
+            sceneType: `diverse_views`
+          },
+          {
+            label: `Vignetta 2 · Scegliere la curiosità`,
+            speaker: `Pratica di compassione verso gli altri (Worksheet 9.7): apertura invece di giudizio.`,
+            thought: `Come posso trasformare questa differenza in crescita?`,
+            sceneType: `bridge_connection`
+          }
+        ],
+        options: [
+          {
+            id: `7a`,
+            state: `fixed`,
+            stateLabel: `Fixed Mind`,
+            text: `Pensare con fastidio: «Che superficialità! Solo chi segue regole precise e costanti merita davvero rispetto.»`,
+            feedbackTitle: `Trappola identificata: Fixed Mind (Mente Fissa)`,
+            feedbackText: `La Fixed Mind usa il giudizio morale verso chi è diverso per proteggere la propria rigidità. Sentirsi superiori o criticare in silenzio mantiene le distanze e blocca la flessibilità sociale.`,
+            enquiry: `Di cosa ho paura che accadrebbe se ammettessi che anche un modo più spontaneo di vivere ha valore?`
+          },
+          {
+            id: `7b`,
+            state: `fatal`,
+            stateLabel: `Fatalistic Mind`,
+            text: `Pensare con amarezza: «Beato lui, io non riuscirò mai a essere così leggera: sono destinata a restare bloccata nelle mie ansie.»`,
+            feedbackTitle: `Trappola identificata: Fatalistic Mind (Mente Fatalistica)`,
+            feedbackText: `Il confronto invalidante ("lui sì, io mai") trasforma la spontaneità altrui in prova della propria immutabilità. La flessibilità sociale non è un dono innato: è una serie di piccole abilità che si allenano.`,
+            enquiry: `Quale piccolo aspetto della sua leggerezza potrei sperimentare con curiosità questa settimana, anziché invidiarlo da lontano?`
+          },
+          {
+            id: `7c`,
+            state: `flex`,
+            stateLabel: `Flexible Mind`,
+            text: `Chiedergli con gentilezza come riesce a gestire gli imprevisti senza stressarsi, cercando punti in comune e imparando dal suo sguardo.`,
+            feedbackTitle: `Flexible Mind attivata · Increasing Compassion for Others (Worksheet 9.7)`,
+            feedbackText: `Chiedere con gentilezza a chi pensa diversamente di spiegare il proprio punto di vista (Worksheet 9.7) allena l'umiltà, scioglie i pregiudizi della Fixed Mind e dimostra a te stessa che imparare è sempre possibile.`,
+            enquiry: `Cosa abbiamo in comune io e questa persona nonostante le nostre abitudini diverse?`
+          }
+        ]
+      }
+    ];
+
+    const MIND_COMPARATOR_DATA = {
+      fixed: {
+        status: `warn`,
+        chip: `Fixed Mind · Mente Fissa`,
+        thought: `«C'è un solo modo giusto di fare le cose. Se cambio piano o accetto un imprevisto, perderò il controllo.»`,
+        body: `Mascella serrata, spalle rigide, sguardo fisso o critico, voce controllata o difensiva, alta tensione corporea (4–5 su 5).`,
+        impact: `Mantiene regole alimentari inflessibili, iper-pianificazione compulsiva, rifiuto del feedback e isolamento relazionale.`,
+        enquiry: `«Qual è l'evidenza reale che cambiare o provare qualcosa di nuovo sia pericoloso? Che cosa sto evitando di sentire?»`
+      },
+      fatal: {
+        status: `alert`,
+        chip: `Fatalistic Mind · Mente Fatalistica`,
+        thought: `«Tanto non cambierà mai nulla. Ho già sbagliato una volta, quindi ogni altro sforzo è completamente inutile.»`,
+        body: `Spalle curve, sguardo abbassato, senso di pesantezza o intorpidimento, ritiro dal contatto visivo e silenzio.`,
+        impact: `Porta ad abbandonare i diari di cura, saltare le uscite sociali, chiudersi nel silenzio invece di chiedere aiuto.`,
+        enquiry: `«Sto scambiando una giornata faticosa per una condanna permanente? Qual è un micro-passo possibile adesso?»`
+      },
+      flex: {
+        status: `ok`,
+        chip: `Flexible Mind · Mente Flessibile`,
+        thought: `«Posso sentire disagio e allo stesso tempo restare curiosa, imparare dal feedback e agire secondo i miei valori.»`,
+        body: `Sopracciglia distese, respiro lento, postura aperta, voce morbida, capacità di ascolto e micro-sorriso di sicurezza sociale.`,
+        impact: `Favorisce la riparazione nelle amicizie, la spontaneità a tavola, l'uso di PROVEs, VARIEs e dell'Auto-Indagine.`,
+        enquiry: `«Come voglio segnalare la mia apertura in questo momento per vivere più vicina ai miei Valued Goals?»`
+      }
+    };
+
+    const APP_STORAGE_VERSION = 1;
+
+    let appState = {
+      version: APP_STORAGE_VERSION,
+      level: 7,
+      playerName: ``,
+      currentView: `intro`, // 'intro' | 'stage' | 'summary'
+      activeStageIndex: 0,
+      stageRecords: {}, // { [stageId]: { firstAttemptState, firstAttemptChoiceId, selectedChoices: [], completed: bool, attempts: number, lastFeedbackChoiceId: string } }
+      playerReflection: ``,
+      clinicianNotes: ``,
+      lastUpdated: ``
+    };
+
+    let clinicianVisible = false;
+    let activeMindTab = `fixed`;
+
+    function getDefaultStageRecord() {
+      return {
+        firstAttemptState: ``,
+        firstAttemptChoiceId: ``,
+        selectedChoices: [],
+        completed: false,
+        attempts: 0,
+        lastFeedbackChoiceId: ``
+      };
+    }
+
+    function ensureStageRecords() {
+      if (!appState.stageRecords || typeof appState.stageRecords !== `object`) {
+        appState.stageRecords = {};
+      }
+      STAGES.forEach((s) => {
+        if (!appState.stageRecords[s.id]) {
+          appState.stageRecords[s.id] = getDefaultStageRecord();
+        }
+      });
+    }
+
+    async function persistState() {
+      appState.lastUpdated = new Date().toISOString();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host rejects transient update
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function buildComicSvg(panel) {
+      const type = panel.sceneType;
+      let art = ``;
+
+      if (type === `change_plan`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <rect x="0" y="145" width="360" height="50" fill="var(--surface-container)"/>
+          <!-- Friend left with phone -->
+          <circle cx="95" cy="76" r="24" fill="var(--illus-skin-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M71 74 C73 48, 117 48, 119 74 C112 60, 78 60, 71 74 Z" fill="var(--illus-hair-2)"/>
+          <circle cx="88" cy="76" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="102" cy="76" r="2.2" fill="var(--on-surface)"/>
+          <path d="M89 86 Q95 91 101 86" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M62 150 C64 114, 126 114, 128 150 Z" fill="var(--illus-shirt-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="122" y="102" width="16" height="26" rx="3" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <!-- Protagonist right tense -->
+          <circle cx="258" cy="78" r="24" fill="var(--illus-skin-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M233 78 C235 46, 282 46, 284 78 L286 105 L276 105 L275 72 C265 62, 245 62, 238 76 L236 105 L229 105 Z" fill="var(--illus-hair-1)"/>
+          <line x1="246" y1="68" x2="255" y2="71" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="270" y1="68" x2="261" y2="71" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="250" cy="77" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="266" cy="77" r="2.2" fill="var(--on-surface)"/>
+          <line x1="251" y1="89" x2="265" y2="89" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M225 150 C228 115, 288 115, 291 150 Z" fill="var(--illus-shirt-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <!-- Speech bubbles -->
+          <rect x="14" y="12" width="165" height="32" rx="10" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="96" y="32" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Cambio locale stasera!</text>
+          <rect x="195" y="14" width="150" height="32" rx="10" fill="var(--illus-amber-soft)" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="270" y="34" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Avevo già deciso tutto...</text>
+        `;
+      } else if (type === `crossroad_breath`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <path d="M180 155 Q100 105 64 58" fill="none" stroke="var(--data-3)" stroke-width="3" stroke-dasharray="5 4"/>
+          <path d="M180 155 Q180 95 180 48" fill="none" stroke="var(--tertiary)" stroke-width="4"/>
+          <path d="M180 155 Q260 105 296 58" fill="none" stroke="var(--error)" stroke-width="3" stroke-dasharray="5 4"/>
+          <rect x="18" y="20" width="94" height="28" rx="14" fill="var(--illus-amber-soft)" stroke="var(--data-3)" stroke-width="1.5"/>
+          <text x="65" y="38" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-surface)">Fixed Mind</text>
+          <rect x="126" y="14" width="108" height="30" rx="15" fill="var(--illus-ok-soft)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="180" y="33" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Flexible Mind</text>
+          <rect x="242" y="20" width="104" height="28" rx="14" fill="var(--illus-error-soft)" stroke="var(--error)" stroke-width="1.5"/>
+          <text x="294" y="38" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--error)">Fatalistic Mind</text>
+          <circle cx="180" cy="148" r="20" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <path d="M172 148 L178 154 L189 142" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      } else if (type === `closed_journal`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <rect x="0" y="138" width="360" height="57" fill="var(--illus-table)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <circle cx="135" cy="76" r="23" fill="var(--illus-skin-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M112 76 C114 48, 156 48, 158 76 L154 62 C144 55, 126 55, 112 76 Z" fill="var(--illus-hair-1)"/>
+          <circle cx="127" cy="78" r="2" fill="var(--on-surface)"/>
+          <circle cx="143" cy="78" r="2" fill="var(--on-surface)"/>
+          <path d="M128 89 Q135 84 142 89" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M104 138 C108 106, 162 106, 166 138 Z" fill="var(--illus-shirt-3)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="195" y="114" width="76" height="34" rx="4" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <line x1="205" y1="125" x2="260" y2="125" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="205" y1="135" x2="248" y2="135" stroke="var(--outline-variant)" stroke-width="2"/>
+          <rect x="178" y="16" width="166" height="44" rx="12" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="261" y="35" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Diario chiuso sul tavolo</text>
+          <text x="261" y="50" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="var(--on-surface-variant)">Senso di scoraggiamento</text>
+        `;
+      } else if (type === `reflect_desk`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <circle cx="180" cy="96" r="56" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <path d="M148 96 Q180 62 212 96" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="180" cy="96" r="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="30" y="16" width="136" height="32" rx="10" fill="var(--illus-error-soft)" stroke="var(--error)" stroke-width="1.5"/>
+          <text x="98" y="36" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--error)">Niente cambierà mai</text>
+          <rect x="194" y="148" width="144" height="32" rx="10" fill="var(--illus-ok-soft)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="266" y="168" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">Osserva con Self-Enquiry</text>
+        `;
+      } else if (type === `rehearsal_notes`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <rect x="52" y="28" width="120" height="145" rx="8" fill="var(--background)" stroke="var(--data-3)" stroke-width="2"/>
+          <line x1="68" y1="54" x2="156" y2="54" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="68" y1="74" x2="148" y2="74" stroke="var(--outline-variant)" stroke-width="2"/>
+          <line x1="68" y1="94" x2="154" y2="94" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="68" y1="114" x2="138" y2="114" stroke="var(--outline-variant)" stroke-width="2"/>
+          <line x1="68" y1="134" x2="150" y2="134" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="255" cy="84" r="24" fill="var(--illus-skin-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M231 82 C233 52, 277 52, 279 82 Z" fill="var(--illus-hair-1)"/>
+          <line x1="244" y1="76" x2="252" y2="79" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="266" y1="76" x2="258" y2="79" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="247" y1="94" x2="263" y2="94" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="190" y="18" width="154" height="32" rx="10" fill="var(--illus-amber-soft)" stroke="var(--data-3)" stroke-width="1.5"/>
+          <text x="267" y="38" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Prove mentali compulsive</text>
+        `;
+      } else if (type === `safety_posture`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <circle cx="180" cy="88" r="30" fill="var(--illus-skin-1)" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <path d="M150 86 C153 50, 207 50, 210 86 Z" fill="var(--illus-hair-1)"/>
+          <circle cx="170" cy="88" r="2.2" fill="var(--on-surface)"/>
+          <circle cx="190" cy="88" r="2.2" fill="var(--on-surface)"/>
+          <path d="M170 100 Q180 107 190 100" fill="none" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M132 170 C138 128, 222 128, 228 170 Z" fill="var(--illus-ok-soft)" stroke="var(--tertiary)" stroke-width="2"/>
+          <rect x="78" y="14" width="204" height="30" rx="14" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="180" y="33" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">VARIEs: Relinquish &amp; Safety</text>
+        `;
+      } else if (type === `coffee_feedback`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <rect x="0" y="146" width="360" height="49" fill="var(--illus-table)"/>
+          <circle cx="105" cy="76" r="23" fill="var(--illus-skin-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M82 74 C85 45, 125 45, 128 74 C120 60, 90 60, 82 74 Z" fill="var(--illus-hair-3)"/>
+          <circle cx="98" cy="76" r="2.1" fill="var(--on-surface)"/>
+          <circle cx="112" cy="76" r="2.1" fill="var(--on-surface)"/>
+          <path d="M99 86 Q105 91 111 86" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M74 146 C78 112, 132 112, 136 146 Z" fill="var(--illus-shirt-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="160" y="128" width="16" height="18" rx="3" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <rect x="190" y="128" width="16" height="18" rx="3" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <circle cx="255" cy="76" r="23" fill="var(--illus-skin-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M231 76 C233 46, 278 46, 280 76 L273 64 C264 58, 246 58, 231 76 Z" fill="var(--illus-hair-1)"/>
+          <circle cx="248" cy="76" r="2.1" fill="var(--on-surface)"/>
+          <circle cx="262" cy="76" r="2.1" fill="var(--on-surface)"/>
+          <line x1="249" y1="88" x2="261" y2="87" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M224 146 C228 112, 282 112, 286 146 Z" fill="var(--illus-shirt-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="85" y="14" width="190" height="30" rx="12" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="180" y="33" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary-container)">Gift of Truth · Feedback sincero</text>
+        `;
+      } else if (type === `listen_open`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <circle cx="180" cy="96" r="46" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <path d="M164 96 L176 108 L198 84" fill="none" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="20" y="16" width="134" height="30" rx="10" fill="var(--illus-amber-soft)" stroke="var(--data-3)" stroke-width="1.5"/>
+          <text x="87" y="35" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Impulso di difesa</text>
+          <rect x="206" y="148" width="134" height="30" rx="10" fill="var(--illus-ok-soft)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="273" y="167" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">Curiosità e ascolto</text>
+        `;
+      } else if (type === `shared_dessert`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <ellipse cx="180" cy="148" rx="135" ry="26" fill="var(--background)" stroke="var(--outline)" stroke-width="2"/>
+          <ellipse cx="180" cy="142" rx="44" ry="13" fill="var(--illus-amber-soft)" stroke="var(--data-3)" stroke-width="2"/>
+          <path d="M162 138 Q180 116 198 138 Z" fill="var(--illus-shirt-3)" stroke="var(--data-3)" stroke-width="1.8"/>
+          <circle cx="88" cy="76" r="21" fill="var(--illus-skin-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M67 74 C70 48, 106 48, 109 74 Z" fill="var(--illus-hair-2)"/>
+          <circle cx="82" cy="76" r="2" fill="var(--on-surface)"/>
+          <circle cx="94" cy="76" r="2" fill="var(--on-surface)"/>
+          <path d="M82 85 Q88 90 94 85" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="272" cy="76" r="21" fill="var(--illus-skin-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M251 74 C254 48, 290 48, 293 74 Z" fill="var(--illus-hair-1)"/>
+          <circle cx="266" cy="76" r="2" fill="var(--on-surface)"/>
+          <circle cx="278" cy="76" r="2" fill="var(--on-surface)"/>
+          <path d="M266 86 Q272 86 278 86" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <rect x="92" y="14" width="176" height="30" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="180" y="33" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary-container)">Dolce condiviso a sorpresa</text>
+        `;
+      } else if (type === `calm_table`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <rect x="34" y="48" width="292" height="22" rx="11" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <rect x="34" y="48" width="130" height="22" rx="11" fill="var(--illus-ok-soft)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="99" y="63" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10" font-weight="700" fill="var(--secondary)">Tensione 2/5</text>
+          <rect x="52" y="96" width="256" height="44" rx="12" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="180" y="122" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">Let the chips fall where they may</text>
+        `;
+      } else if (type === `open_hands`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <rect x="28" y="34" width="94" height="52" rx="10" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="75" y="56" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">Provide</text>
+          <text x="75" y="72" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="var(--on-surface-variant)">Circostanza</text>
+          <rect x="133" y="34" width="94" height="52" rx="10" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="180" y="56" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--primary)">Reveal</text>
+          <text x="180" y="72" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="var(--on-surface-variant)">Emozioni</text>
+          <rect x="238" y="34" width="94" height="52" rx="10" fill="var(--illus-ok-soft)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="285" y="56" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Other</text>
+          <text x="285" y="72" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif" font-size="10" fill="var(--secondary)">Bisogni altrui</text>
+          <rect x="64" y="108" width="232" height="44" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="180" y="134" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">Valued goals + Self-Enquiry</text>
+        `;
+      } else if (type === `diverse_views`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <circle cx="106" cy="84" r="24" fill="var(--illus-skin-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M82 82 C85 52, 127 52, 130 82 Z" fill="var(--illus-hair-3)"/>
+          <circle cx="98" cy="84" r="2" fill="var(--on-surface)"/>
+          <circle cx="114" cy="84" r="2" fill="var(--on-surface)"/>
+          <path d="M98 94 Q106 100 114 94" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="254" cy="84" r="24" fill="var(--illus-skin-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M230 82 C233 52, 275 52, 278 82 Z" fill="var(--illus-hair-1)"/>
+          <circle cx="246" cy="84" r="2" fill="var(--on-surface)"/>
+          <circle cx="262" cy="84" r="2" fill="var(--on-surface)"/>
+          <line x1="247" y1="95" x2="261" y2="95" stroke="var(--on-surface)" stroke-width="2"/>
+          <rect x="26" y="130" width="150" height="32" rx="10" fill="var(--illus-ok-soft)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="101" y="150" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">Improvvisazione serena</text>
+          <rect x="190" y="130" width="144" height="32" rx="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+          <text x="262" y="150" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">Standard rigidi</text>
+        `;
+      } else if (type === `bridge_connection`) {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <path d="M56 142 Q180 42 304 142" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="56" cy="142" r="14" fill="var(--illus-shirt-2)" stroke="var(--tertiary)" stroke-width="2"/>
+          <circle cx="304" cy="142" r="14" fill="var(--illus-shirt-1)" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="76" y="22" width="208" height="34" rx="14" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <text x="180" y="43" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="var(--secondary)">Ponte di curiosità e compassione</text>
+        `;
+      } else {
+        art = `
+          <rect x="0" y="0" width="360" height="195" fill="var(--surface-container-low)"/>
+          <rect x="20" y="128" width="320" height="52" rx="12" fill="var(--illus-shirt-1)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="118" cy="76" r="23" fill="var(--illus-skin-1)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M95 76 C97 47, 139 47, 141 76 Z" fill="var(--illus-hair-1)"/>
+          <circle cx="111" cy="76" r="2" fill="var(--on-surface)"/>
+          <circle cx="125" cy="76" r="2" fill="var(--on-surface)"/>
+          <path d="M112 86 Q118 90 124 86" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="242" cy="76" r="23" fill="var(--illus-skin-2)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M219 76 C221 47, 263 47, 265 76 Z" fill="var(--illus-hair-3)"/>
+          <circle cx="235" cy="76" r="2" fill="var(--on-surface)"/>
+          <circle cx="249" cy="76" r="2" fill="var(--on-surface)"/>
+          <path d="M236 86 Q242 90 248 86" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <rect x="85" y="14" width="190" height="30" rx="12" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="180" y="33" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary-container)">Flexible Mind PROVEs</text>
+        `;
+      }
+
+      return `<svg class="comic-svg" viewBox="0 0 360 195" aria-hidden="true">${art}</svg>`;
+    }
+
+    function countCompletedStages() {
+      return STAGES.filter((s) => appState.stageRecords[s.id] && appState.stageRecords[s.id].completed).length;
+    }
+
+    function getMaxUnlockedStageIndex() {
+      const completedCount = countCompletedStages();
+      return Math.min(completedCount, STAGES.length - 1);
+    }
+
+    function getAnalyticsStats() {
+      let completed = 0;
+      let firstTryFlex = 0;
+      let firstTryFixed = 0;
+      let firstTryFatal = 0;
+      let answeredFirst = 0;
+
+      STAGES.forEach((s) => {
+        const rec = appState.stageRecords[s.id] || getDefaultStageRecord();
+        if (rec.completed) completed += 1;
+        if (rec.firstAttemptState) {
+          answeredFirst += 1;
+          if (rec.firstAttemptState === `flex`) firstTryFlex += 1;
+          else if (rec.firstAttemptState === `fixed`) firstTryFixed += 1;
+          else if (rec.firstAttemptState === `fatal`) firstTryFatal += 1;
+        }
+      });
+
+      const accuracyPct = answeredFirst > 0 ? Math.round((firstTryFlex / STAGES.length) * 100) : 0;
+      let profile = `In valutazione`;
+      if (answeredFirst > 0) {
+        if (firstTryFlex >= firstTryFixed && firstTryFlex >= firstTryFatal) {
+          profile = `Orientamento Flexible Mind`;
+        } else if (firstTryFixed >= firstTryFatal) {
+          profile = `Tendenza Fixed Mind`;
+        } else {
+          profile = `Tendenza Fatalistic Mind`;
+        }
+      }
+
+      return { completed, firstTryFlex, firstTryFixed, firstTryFatal, answeredFirst, accuracyPct, profile };
+    }
+
+    function updateProgressUI() {
+      const completed = countCompletedStages();
+      const pct = Math.round((completed / STAGES.length) * 100);
+
+      const labelEl = document.getElementById(`progress-label`);
+      const pctEl = document.getElementById(`progress-percent`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const ariaEl = document.getElementById(`progress-bar-aria`);
+      const navChip = document.getElementById(`nav-player-chip`);
+
+      if (labelEl) {
+        if (appState.currentView === `intro`) {
+          labelEl.textContent = `Introduzione · ${completed} di ${STAGES.length} tappe completate`;
+        } else if (appState.currentView === `summary`) {
+          labelEl.textContent = `Capitolo 7 completato · ${completed} di ${STAGES.length} tappe`;
+        } else {
+          labelEl.textContent = `Tappa ${appState.activeStageIndex + 1} di ${STAGES.length} · ${completed} completate`;
+        }
+      }
+      if (pctEl) {
+        pctEl.textContent = `${pct}%`;
+        pctEl.setAttribute(`data-status`, completed === STAGES.length ? `ok` : `info`);
+      }
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+        fillEl.classList.toggle(`is-complete`, completed === STAGES.length);
+      }
+      if (ariaEl) {
+        ariaEl.setAttribute(`aria-valuenow`, String(pct));
+      }
+      if (navChip) {
+        const cleanName = (appState.playerName || ``).trim();
+        if (cleanName) {
+          navChip.textContent = `Giocatore: ${cleanName}`;
+          navChip.classList.remove(`hidden`);
+        } else {
+          navChip.classList.add(`hidden`);
+        }
+      }
+
+      renderStepDots();
+    }
+
+    function renderStepDots() {
+      const dotsWrap = document.getElementById(`step-dots`);
+      if (!dotsWrap) return;
+
+      const completedCount = countCompletedStages();
+      const maxUnlocked = getMaxUnlockedStageIndex();
+      let html = ``;
+
+      const introCurrent = appState.currentView === `intro` ? `is-current` : ``;
+      html += `<button type="button" class="step-dot ${introCurrent}" onclick="navigateToIntro()">Intro</button>`;
+
+      STAGES.forEach((s, idx) => {
+        const rec = appState.stageRecords[s.id] || getDefaultStageRecord();
+        const isCurrent = appState.currentView === `stage` && appState.activeStageIndex === idx;
+        const isDone = rec.completed;
+        const unlocked = idx <= maxUnlocked || isDone;
+        const cls = isCurrent ? `is-current` : (isDone ? `is-done` : ``);
+        const disabledAttr = unlocked ? `` : `disabled`;
+        html += `<button type="button" class="step-dot ${cls}" ${disabledAttr} onclick="navigateToStage(${idx})">T${s.id}</button>`;
+      });
+
+      const summaryUnlocked = completedCount === STAGES.length;
+      const summaryCurrent = appState.currentView === `summary` ? `is-current` : (summaryUnlocked ? `is-done` : ``);
+      html += `<button type="button" class="step-dot ${summaryCurrent}" ${summaryUnlocked ? `` : `disabled`} onclick="navigateToSummary()">Fine</button>`;
+
+      dotsWrap.innerHTML = html;
+    }
+
+    function updateIntroUI() {
+      const nameInput = document.getElementById(`player-name-input`);
+      const startLabel = document.getElementById(`btn-start-label`);
+      const resumeHint = document.getElementById(`intro-resume-hint`);
+      const completed = countCompletedStages();
+
+      if (nameInput && nameInput.value !== (appState.playerName || ``)) {
+        nameInput.value = appState.playerName || ``;
+      }
+
+      if (startLabel) {
+        if (completed === STAGES.length) {
+          startLabel.textContent = `Rivedi il Riepilogo finale`;
+        } else if (completed > 0) {
+          startLabel.textContent = `Riprendi dalla Tappa ${getMaxUnlockedStageIndex() + 1}`;
+        } else {
+          startLabel.textContent = `Inizia Tappa 1`;
+        }
+      }
+
+      if (resumeHint) {
+        const name = (appState.playerName || ``).trim();
+        if (completed > 0) {
+          resumeHint.textContent = name
+            ? `Bentornata/o ${name}: hai già completato ${completed} tappe su ${STAGES.length}.`
+            : `Progressi salvati: ${completed} tappe su ${STAGES.length} completate.`;
+        } else {
+          resumeHint.textContent = `I tuoi progressi vengono salvati automaticamente a ogni passaggio.`;
+        }
+      }
+    }
+
+    function renderActiveStage() {
+      const stage = STAGES[appState.activeStageIndex];
+      if (!stage) return;
+      const rec = appState.stageRecords[stage.id] || getDefaultStageRecord();
+
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const chipEl = document.getElementById(`stage-status-chip`);
+      const contextEl = document.getElementById(`stage-context`);
+      const comicEl = document.getElementById(`comic-grid`);
+      const questionEl = document.getElementById(`stage-question`);
+      const choicesEl = document.getElementById(`choices-list`);
+      const nextBtn = document.getElementById(`btn-next-stage`);
+      const nextBtnLabel = document.getElementById(`btn-next-stage-label`);
+
+      if (kickerEl) kickerEl.textContent = stage.kicker;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (contextEl) contextEl.textContent = stage.context;
+      if (questionEl) questionEl.textContent = stage.question;
+
+      if (chipEl) {
+        if (rec.completed) {
+          chipEl.textContent = `Tappa completata`;
+          chipEl.setAttribute(`data-status`, `ok`);
+        } else {
+          chipEl.textContent = `In corso`;
+          chipEl.setAttribute(`data-status`, `info`);
+        }
+      }
+
+      if (comicEl) {
+        comicEl.innerHTML = stage.panels.map((p) => {
+          return `
+            <article class="comic-panel">
+              <div class="comic-caption-bar">
+                <span>${escapeHtml(p.label)}</span>
+              </div>
+              ${buildComicSvg(p)}
+              <p class="comic-dialogue-transcript">
+                <strong>${escapeHtml(p.speaker)}</strong><br>
+                <span style="color:var(--on-surface-variant);">${escapeHtml(p.thought)}</span>
+              </p>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      const letters = [`A`, `B`, `C`];
+      if (choicesEl) {
+        choicesEl.innerHTML = stage.options.map((opt, idx) => {
+          const isTried = rec.selectedChoices.indexOf(opt.id) !== -1;
+          let stateCls = ``;
+          if (isTried) {
+            stateCls = opt.state === `flex` ? `is-correct` : `is-wrong`;
+          }
+          return `
+            <button type="button" class="choice-btn ${stateCls}" onclick="selectStageOption('${opt.id}')">
+              <span class="choice-letter">${letters[idx]}</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      renderStageFeedback(stage, rec);
+
+      if (nextBtn) {
+        nextBtn.classList.toggle(`hidden`, !rec.completed);
+      }
+      if (nextBtnLabel) {
+        nextBtnLabel.textContent = appState.activeStageIndex === STAGES.length - 1
+          ? `Vai al Riepilogo finale`
+          : `Prosegui alla Tappa ${appState.activeStageIndex + 2}`;
+      }
+    }
+
+    function renderStageFeedback(stage, rec) {
+      const fbEl = document.getElementById(`feedback-container`);
+      if (!fbEl) return;
+
+      if (!rec.lastFeedbackChoiceId) {
+        fbEl.classList.add(`hidden`);
+        fbEl.innerHTML = ``;
+        return;
+      }
+
+      const opt = stage.options.find((o) => o.id === rec.lastFeedbackChoiceId);
+      if (!opt) {
+        fbEl.classList.add(`hidden`);
+        return;
+      }
+
+      let cardStatus = `ok`;
+      let chipStatus = ``;
+      let retryHint = ``;
+      if (opt.state === `fixed`) {
+        cardStatus = `warn`;
+        chipStatus = `warn`;
+        retryHint = `<p style="margin: var(--space-sm) 0 0 0; font-weight:700;">Prova ora a selezionare una risposta diversa per allenare la Flexible Mind.</p>`;
+      } else if (opt.state === `fatal`) {
+        cardStatus = `alert`;
+        chipStatus = `alert`;
+        retryHint = `<p style="margin: var(--space-sm) 0 0 0; font-weight:700;">Esplora le altre opzioni per scoprire come interviene la Flexible Mind.</p>`;
+      }
+
+      fbEl.classList.remove(`hidden`);
+      fbEl.innerHTML = `
+        <div class="status-card" data-status="${cardStatus}">
+          <span class="chip" ${chipStatus ? `data-status="${chipStatus}"` : ``}>${escapeHtml(opt.stateLabel)}</span>
+          <h4 class="subhead" style="margin-top: var(--space-sm);">${escapeHtml(opt.feedbackTitle)}</h4>
+          <p style="margin: var(--space-xs) 0 0 0;">${escapeHtml(opt.feedbackText)}</p>
+          <div class="enquiry-box">
+            <strong>Domanda di Auto-Indagine (Self-Enquiry):</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">${escapeHtml(opt.enquiry)}</p>
+          </div>
+          ${retryHint}
+        </div>
+      `;
+    }
+
+    function renderSummary() {
+      const stats = getAnalyticsStats();
+      const name = (appState.playerName || ``).trim();
+
+      const headlineEl = document.getElementById(`summary-headline`);
+      const ledeEl = document.getElementById(`summary-lede`);
+      const kpiComp = document.getElementById(`kpi-completed`);
+      const kpiFirst = document.getElementById(`kpi-first-try`);
+      const kpiAcc = document.getElementById(`kpi-accuracy-chip`);
+      const kpiProf = document.getElementById(`kpi-profile`);
+      const reflInput = document.getElementById(`player-reflection-input`);
+
+      if (headlineEl) {
+        headlineEl.textContent = name
+          ? `Ottimo lavoro, ${name}: Livello 7 completato`
+          : `Livello 7 completato: Flessibilità Sociale`;
+      }
+      if (ledeEl) {
+        ledeEl.textContent = `Hai attraversato tutte le 7 scene sociali del Capitolo 7, esplorando come distinguere la rigidità della Fixed Mind e la resa della Fatalistic Mind dall'apertura guidata dai valori della Flexible Mind.`;
+      }
+      if (kpiComp) kpiComp.textContent = `${stats.completed} / ${STAGES.length}`;
+      if (kpiFirst) kpiFirst.textContent = `${stats.firstTryFlex} / ${STAGES.length}`;
+      if (kpiAcc) kpiAcc.textContent = `${stats.accuracyPct}% al 1° tentativo`;
+      if (kpiProf) kpiProf.textContent = stats.profile;
+      if (reflInput && reflInput.value !== (appState.playerReflection || ``)) {
+        reflInput.value = appState.playerReflection || ``;
+      }
+
+      const total = Math.max(stats.answeredFirst, 1);
+      const pFlex = Math.round((stats.firstTryFlex / total) * 100);
+      const pFixed = Math.round((stats.firstTryFixed / total) * 100);
+      const pFatal = Math.max(0, 100 - pFlex - pFixed);
+
+      const barFlex = document.getElementById(`bar-flex`);
+      const barFixed = document.getElementById(`bar-fixed`);
+      const barFatal = document.getElementById(`bar-fatal`);
+      if (barFlex) barFlex.style.width = `${stats.answeredFirst ? pFlex : 0}%`;
+      if (barFixed) barFixed.style.width = `${stats.answeredFirst ? pFixed : 0}%`;
+      if (barFatal) barFatal.style.width = `${stats.answeredFirst ? pFatal : 0}%`;
+
+      const legFlex = document.getElementById(`leg-flex`);
+      const legFixed = document.getElementById(`leg-fixed`);
+      const legFatal = document.getElementById(`leg-fatal`);
+      if (legFlex) legFlex.textContent = String(stats.firstTryFlex);
+      if (legFixed) legFixed.textContent = String(stats.firstTryFixed);
+      if (legFatal) legFatal.textContent = String(stats.firstTryFatal);
+
+      renderMindComparator();
+    }
+
+    function renderMindComparator() {
+      const box = document.getElementById(`mind-comparator-body`);
+      const data = MIND_COMPARATOR_DATA[activeMindTab] || MIND_COMPARATOR_DATA.fixed;
+
+      [`fixed`, `fatal`, `flex`].forEach((k) => {
+        const tab = document.getElementById(`tab-mind-${k}`);
+        if (tab) tab.classList.toggle(`is-active`, k === activeMindTab);
+      });
+
+      if (!box) return;
+      box.setAttribute(`data-status`, data.status);
+      box.innerHTML = `
+        <span class="chip" ${data.status !== `ok` ? `data-status="${data.status}"` : ``}>${escapeHtml(data.chip)}</span>
+        <p style="margin: var(--space-sm) 0 0 0;"><strong>Pensiero tipico:</strong> ${escapeHtml(data.thought)}</p>
+        <p style="margin: var(--space-xs) 0 0 0;"><strong>Segnali nel corpo e sul volto:</strong> ${escapeHtml(data.body)}</p>
+        <p style="margin: var(--space-xs) 0 0 0;"><strong>Impatto sul percorso:</strong> ${escapeHtml(data.impact)}</p>
+        <p style="margin: var(--space-xs) 0 0 0;"><strong>Domanda di Auto-Indagine:</strong> ${escapeHtml(data.enquiry)}</p>
+      `;
+    }
+
+    function renderClinicianArea() {
+      const stats = getAnalyticsStats();
+      const nameEl = document.getElementById(`clin-player-name`);
+      const scoreEl = document.getElementById(`clin-flex-score`);
+      const trapsEl = document.getElementById(`clin-trap-counts`);
+      const tbody = document.getElementById(`clinician-table-body`);
+      const notesEl = document.getElementById(`clinician-notes-input`);
+
+      if (nameEl) {
+        nameEl.textContent = (appState.playerName || ``).trim() || `Non inserito`;
+      }
+      if (scoreEl) {
+        scoreEl.textContent = `${stats.firstTryFlex} / ${STAGES.length} (${stats.accuracyPct}%)`;
+      }
+      if (trapsEl) {
+        trapsEl.textContent = `${stats.firstTryFixed} Fixed · ${stats.firstTryFatal} Fatalistic`;
+      }
+      if (notesEl && notesEl.value !== (appState.clinicianNotes || ``)) {
+        notesEl.value = appState.clinicianNotes || ``;
+      }
+
+      if (tbody) {
+        tbody.innerHTML = STAGES.map((s) => {
+          const rec = appState.stageRecords[s.id] || getDefaultStageRecord();
+          let firstBadge = `<span class="chip" data-status="info">Non ancora svolta</span>`;
+          if (rec.firstAttemptState === `flex`) {
+            firstBadge = `<span class="chip">Flexible Mind</span>`;
+          } else if (rec.firstAttemptState === `fixed`) {
+            firstBadge = `<span class="chip" data-status="warn">Fixed Mind</span>`;
+          } else if (rec.firstAttemptState === `fatal`) {
+            firstBadge = `<span class="chip" data-status="alert">Fatalistic Mind</span>`;
+          }
+
+          const statusText = rec.completed
+            ? `<span class="chip">Completata</span>`
+            : `<span class="chip" data-status="info">In attesa</span>`;
+
+          return `
+            <tr>
+              <td><strong>Tappa ${s.id}</strong></td>
+              <td>${escapeHtml(s.title)}</td>
+              <td>${firstBadge}</td>
+              <td>${rec.attempts}</td>
+              <td>${statusText}</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+    }
+
+    function syncAllViews() {
+      const viewIntro = document.getElementById(`view-intro`);
+      const viewStage = document.getElementById(`view-stage`);
+      const viewSummary = document.getElementById(`view-summary`);
+      const clinPanel = document.getElementById(`clinician-area`);
+
+      if (viewIntro) viewIntro.classList.toggle(`hidden`, appState.currentView !== `intro`);
+      if (viewStage) viewStage.classList.toggle(`hidden`, appState.currentView !== `stage`);
+      if (viewSummary) viewSummary.classList.toggle(`hidden`, appState.currentView !== `summary`);
+      if (clinPanel) clinPanel.classList.toggle(`hidden`, !clinicianVisible);
+
+      updateProgressUI();
+      if (appState.currentView === `intro`) updateIntroUI();
+      if (appState.currentView === `stage`) renderActiveStage();
+      if (appState.currentView === `summary`) renderSummary();
+      if (clinicianVisible) renderClinicianArea();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* Hoisted event handlers */
+    function handleNameInput(val) {
+      appState.playerName = String(val || ``).slice(0, 48);
+      updateProgressUI();
+      if (clinicianVisible) renderClinicianArea();
+      persistState();
+    }
+
+    function handlePlayerReflection(val) {
+      appState.playerReflection = String(val || ``);
+      persistState();
+    }
+
+    function handleClinicianNotes(val) {
+      appState.clinicianNotes = String(val || ``);
+      persistState();
+    }
+
+    function startOrResumeGame() {
+      const completed = countCompletedStages();
+      if (completed === STAGES.length) {
+        appState.currentView = `summary`;
+      } else {
+        appState.currentView = `stage`;
+        appState.activeStageIndex = getMaxUnlockedStageIndex();
+      }
+      persistState();
+      syncAllViews();
+    }
+
+    function navigateToIntro() {
+      appState.currentView = `intro`;
+      persistState();
+      syncAllViews();
+    }
+
+    function navigateToStage(idx) {
+      if (idx < 0 || idx >= STAGES.length) return;
+      const maxUnlocked = getMaxUnlockedStageIndex();
+      const stage = STAGES[idx];
+      const rec = appState.stageRecords[stage.id] || getDefaultStageRecord();
+      if (idx > maxUnlocked && !rec.completed) return;
+      appState.currentView = `stage`;
+      appState.activeStageIndex = idx;
+      persistState();
+      syncAllViews();
+    }
+
+    function navigateToSummary() {
+      if (countCompletedStages() < STAGES.length) return;
+      appState.currentView = `summary`;
+      persistState();
+      syncAllViews();
+    }
+
+    function selectStageOption(optionId) {
+      const stage = STAGES[appState.activeStageIndex];
+      if (!stage) return;
+      const opt = stage.options.find((o) => o.id === optionId);
+      if (!opt) return;
+
+      const rec = appState.stageRecords[stage.id] || getDefaultStageRecord();
+      rec.attempts += 1;
+      if (!rec.firstAttemptState) {
+        rec.firstAttemptState = opt.state;
+        rec.firstAttemptChoiceId = opt.id;
+      }
+      if (rec.selectedChoices.indexOf(opt.id) === -1) {
+        rec.selectedChoices.push(opt.id);
+      }
+      rec.lastFeedbackChoiceId = opt.id;
+      if (opt.state === `flex`) {
+        rec.completed = true;
+      }
+      appState.stageRecords[stage.id] = rec;
+
+      persistState();
+      syncAllViews();
+    }
+
+    function goPreviousView() {
+      if (appState.activeStageIndex === 0) {
+        appState.currentView = `intro`;
+      } else {
+        appState.activeStageIndex -= 1;
+      }
+      persistState();
+      syncAllViews();
+    }
+
+    function goNextStage() {
+      const stage = STAGES[appState.activeStageIndex];
+      const rec = stage ? appState.stageRecords[stage.id] : null;
+      if (!rec || !rec.completed) return;
+
+      if (appState.activeStageIndex < STAGES.length - 1) {
+        appState.activeStageIndex += 1;
+        appState.currentView = `stage`;
+      } else {
+        appState.currentView = `summary`;
+      }
+      persistState();
+      syncAllViews();
+    }
+
+    function selectMindComparator(mindKey) {
+      activeMindTab = mindKey;
+      renderMindComparator();
+    }
+
+    function toggleClinicianArea(forceOpen) {
+      if (typeof forceOpen === `boolean`) {
+        clinicianVisible = forceOpen;
+      } else {
+        clinicianVisible = !clinicianVisible;
+      }
+      syncAllViews();
+      if (clinicianVisible) {
+        const panel = document.getElementById(`clinician-area`);
+        if (panel && typeof panel.scrollIntoView === `function`) {
+          panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }
+      }
+    }
+
+    function csvEscape(val) {
+      const s = String(val === null || val === undefined ? `` : val).replace(/\r?\n/g, ` `);
+      return `"${s.replace(/"/g, `""`)}"`;
+    }
+
+    function buildCsvContent() {
+      const stats = getAnalyticsStats();
+      const playerName = (appState.playerName || ``).trim() || `Anonimo`;
+      const dateStr = new Date().toLocaleString(`it-IT`);
+      const headers = [
+        `Giocatore`,
+        `Livello`,
+        `Data_Esportazione`,
+        `Tappa_Numero`,
+        `Scenario_Clinico`,
+        `Primo_Tentativo_Stato_Mentale`,
+        `Scelta_Primo_Tentativo`,
+        `Tentativi_Totali`,
+        `Tappa_Completata`,
+        `Riflessione_Giocatore`,
+        `Note_Clinico`,
+        `Punteggio_Flessibilita_1_Tentativo`
+      ];
+
+      const rows = [headers.map(csvEscape).join(`,`)];
+
+      STAGES.forEach((s) => {
+        const rec = appState.stageRecords[s.id] || getDefaultStageRecord();
+        const firstOpt = s.options.find((o) => o.id === rec.firstAttemptChoiceId);
+        const stateLabel = firstOpt ? firstOpt.stateLabel : `Non svolta`;
+        const choiceText = firstOpt ? firstOpt.text : ``;
+
+        const row = [
+          playerName,
+          `Livello 7 - Flessibilità Sociale`,
+          dateStr,
+          s.id,
+          s.title,
+          stateLabel,
+          choiceText,
+          rec.attempts,
+          rec.completed ? `Sì` : `No`,
+          s.id === 1 ? (appState.playerReflection || ``) : ``,
+          s.id === 1 ? (appState.clinicianNotes || ``) : ``,
+          `${stats.firstTryFlex}/${STAGES.length} (${stats.accuracyPct}%)`
+        ];
+        rows.push(row.map(csvEscape).join(`,`));
+      });
+
+      return `\uFEFF${rows.join(`\r\n`)}`;
+    }
+
+    function exportClinicianCSV() {
+      const csvContent = buildCsvContent();
+      const safeName = ((appState.playerName || `giocatore`).trim() || `giocatore`)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, `-`)
+        .replace(/^-|-$/g, ``);
+      const filename = `ro-dbt-livello7-${safeName || `report`}.csv`;
+      const msgEl = document.getElementById(`clinician-status-msg`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        if (msgEl) msgEl.textContent = `File CSV esportato: ${filename}`;
+        return;
+      }
+
+      try {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        if (msgEl) msgEl.textContent = `File CSV scaricato: ${filename}`;
+      } catch (err) {
+        if (msgEl) msgEl.textContent = `Esportazione non riuscita: usa "Copia CSV" qui accanto.`;
+      }
+    }
+
+    async function copyClinicianCSV() {
+      const csvContent = buildCsvContent();
+      const msgEl = document.getElementById(`clinician-status-msg`);
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+          await navigator.clipboard.writeText(csvContent);
+          if (msgEl) msgEl.textContent = `CSV copiato negli appunti: incollalo in Excel o Google Sheets.`;
+        } else {
+          if (msgEl) msgEl.textContent = `Appunti non disponibili in questo ambiente: usa Esporta CSV.`;
+        }
+      } catch (err) {
+        if (msgEl) msgEl.textContent = `Impossibile copiare negli appunti: usa il pulsante Esporta CSV.`;
+      }
+    }
+
+    function resetLevelProgress(btn) {
+      const msgEl = document.getElementById(`clinician-status-msg`);
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clicca di nuovo per confermare`;
+        if (msgEl) msgEl.textContent = `Conferma richiesta: clicca nuovamente per azzerare i progressi del Livello 7.`;
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:18px;height:18px;"></i><span>Azzera progressi Livello 7</span>`;
+
+      const preservedName = appState.playerName || ``;
+      appState = {
+        version: APP_STORAGE_VERSION,
+        level: 7,
+        playerName: preservedName,
+        currentView: `intro`,
+        activeStageIndex: 0,
+        stageRecords: {},
+        playerReflection: ``,
+        clinicianNotes: ``,
+        lastUpdated: new Date().toISOString()
+      };
+      ensureStageRecords();
+      persistState();
+      syncAllViews();
+      if (msgEl) msgEl.textContent = `Progressi del Livello 7 azzerati (nome giocatore mantenuto).`;
+    }
+
+    async function initApp() {
+      ensureStageRecords();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              version: APP_STORAGE_VERSION,
+              level: 7,
+              playerName: typeof saved.playerName === `string` ? saved.playerName : ``,
+              currentView: saved.currentView || `intro`,
+              activeStageIndex: typeof saved.activeStageIndex === `number` ? saved.activeStageIndex : 0,
+              stageRecords: saved.stageRecords && typeof saved.stageRecords === `object` ? saved.stageRecords : {},
+              playerReflection: typeof saved.playerReflection === `string` ? saved.playerReflection : ``,
+              clinicianNotes: typeof saved.clinicianNotes === `string` ? saved.clinicianNotes : ``,
+              lastUpdated: saved.lastUpdated || ``
+            };
+          }
+        } catch (err) {
+          // Proceed with clean defaults if state retrieval fails
+        }
+      }
+
+      ensureStageRecords();
+      if (appState.activeStageIndex < 0 || appState.activeStageIndex >= STAGES.length) {
+        appState.activeStageIndex = 0;
+      }
+      if (appState.currentView === `summary` && countCompletedStages() < STAGES.length) {
+        appState.currentView = `intro`;
+      }
+
+      syncAllViews();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      initApp();
+    });
+  </script>
+</body>
+</html>

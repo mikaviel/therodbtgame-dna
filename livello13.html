@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Livello 13 · Conclusione del Percorso e Apertura Continua — Guida Pratica RO-DBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy palette & surface tokens */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f9e1e0;
+      --on-error-container: #7c1f1d;
+
+      /* Data & illustration tokens */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --comic-paper: #fcf9f3;
+      --comic-skin: #eed2b8;
+      --comic-skin-alt: #dfb999;
+      --comic-hair: #3f3832;
+      --comic-sky: #e3ece7;
+      --comic-bubble: #ffffff;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Radii & Effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* 2. Shared semantic & focus tokens */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 820px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Editorial Opening */
+    .hero-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    h1.display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Canopy Cycle Strip (13 Levels) */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-meta {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--space-xs);
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Cards (Canopy Loam Strata) */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: inherit;
+    }
+    .section-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Player Name Bar */
+    .player-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .player-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge.is-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .form-row-inline {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--comic-paper);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .textarea-input {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft-hover);
+      filter: brightness(1.06);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+
+    /* Core Pillars Summary Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .pillar-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    /* Comic Scenes Section */
+    .scenes-stack {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .scene-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .scene-card.is-solved {
+      box-shadow: var(--shadow-soft), inset 4px 0 0 var(--primary);
+    }
+    @container (max-width: 440px) {
+      .choice-btn {
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+      }
+    }
+    .scene-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .scene-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    /* Comic Illustration Frame */
+    .comic-frame {
+      background: var(--comic-paper);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: grid;
+    }
+    .comic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 250px;
+    }
+    .comic-caption {
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .comic-dialogue {
+      margin: 0;
+      font-style: italic;
+      color: var(--on-surface);
+    }
+
+    /* Multiple Choice Options */
+    .choices-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--comic-paper);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .choice-btn.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .choice-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .choice-btn.is-correct .choice-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-wrong .choice-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .choice-text {
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* Psychoeducational Insight Drawer */
+    .insight-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .insight-box.is-psychoed {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .insight-box.is-success {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .insight-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin: 0;
+    }
+    .insight-body {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Reflection & Workbook Tools Form */
+    .workbook-form {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quick-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--comic-paper);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--surface-container);
+    }
+    .chip-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .two-col-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .slider-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Clinician Area */
+    .clinical-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .clinical-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .clinical-body {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+    .clinical-body[hidden] {
+      display: none;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-box {
+      background: var(--comic-paper);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .kpi-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .kpi-num.is-name {
+      font-size: 1.25rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      background: var(--comic-paper);
+      border: var(--border-soft);
+    }
+    table.clinical-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.clinical-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    table.clinical-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    table.clinical-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .export-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Celebration Finale Card (Single .is-leaf-highlight on page) */
+    .celebration-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .celebration-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .spiral-emblem {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+    .home-confirmation {
+      background: var(--comic-paper);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-long) var(--ease-out);
+    }
+    .home-confirmation[hidden] {
+      display: none;
+    }
+    .master-levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .level-pill {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .level-pill.is-done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .status-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .status-note.is-ok {
+      color: var(--positive);
+      font-weight: 700;
+    }
+
+    .footer-source {
+      padding: var(--space-md) 0 var(--space-xl);
+      border-top: var(--border-soft);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .card, .scene-card, .clinical-card {
+        padding: var(--space-md);
+      }
+      .form-row-inline, .export-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Opening Header -->
+    <header class="hero-header">
+      <p class="kicker">Guida Pratica RO-DBT · Livello 13 di 13</p>
+      <h1 class="display-title">Non è davvero un capitolo, non è davvero una fine</h1>
+      <p class="hero-lede">
+        Concludere il manuale RO-DBT per i disturbi alimentari non significa «aver superato un esame» né raggiungere la perfezione. Significa trasformare apertura radicale, flessibilità e connessione sociale in una pratica viva e continua.
+      </p>
+    </header>
+
+    <!-- 13-Stage Progress Strip -->
+    <section class="season-strip" aria-label="Avanzamento del percorso RO-DBT">
+      <div class="season-meta">
+        <span class="mono-label">Mappa del Percorso (Livelli 1–13)</span>
+        <span id="progress-summary-text" class="field-hint">Scene completate: 0 / 5 · Riflessione finale in attesa</span>
+      </div>
+      <div id="journey-strip-cells" class="season-cells" aria-hidden="true"></div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-bar-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Shared Player Name Card -->
+    <section class="card player-card" aria-labelledby="player-heading">
+      <div class="player-top">
+        <div>
+          <span class="mono-label">Profilo del Partecipante</span>
+          <h2 id="player-heading" class="section-title">Il tuo spazio personale di pratica</h2>
+        </div>
+        <span id="player-greeting-badge" class="badge is-primary">
+          <i data-lucide="sprout" width="14" height="14" aria-hidden="true"></i>
+          <span>Viaggiatore/trice RO-DBT</span>
+        </span>
+      </div>
+      <div class="form-row-inline">
+        <div class="field-group">
+          <label for="player-name-input" class="field-label">Nome del partecipante (condiviso con il percorso e l’Area Clinico)</label>
+          <input id="player-name-input" type="text" class="text-input" maxlength="48" autocomplete="name" placeholder="Es. Giulia, Marco, Alex">
+        </div>
+        <button id="player-name-btn" type="button" class="btn btn-primary" onclick="savePlayerName()">
+          <i data-lucide="check" width="18" height="18" aria-hidden="true"></i>
+          <span>Salva nome</span>
+        </button>
+      </div>
+      <p id="player-name-status" class="status-note" aria-live="polite">Inserisci o aggiorna il tuo nome per personalizzare le scene a fumetto e l’esportazione clinica.</p>
+    </section>
+
+    <!-- Core Triadic Synthesis -->
+    <section aria-labelledby="pillars-heading">
+      <div class="section-header">
+        <p class="kicker">Bussola dell’Apertura Continua</p>
+        <h2 id="pillars-heading" class="section-title">I tre pilastri che porti oltre l’ultima pagina</h2>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar-item">
+          <span class="mono-label">01 · Ricettività</span>
+          <h3 class="pillar-title">Accogliere il dubbio («Edge»)</h3>
+          <p class="field-hint">Quando emerge una difficoltà, non sei tornato indietro: stai incontrando il tuo margine di crescita attraverso la <em>Self-Enquiry</em>.</p>
+        </article>
+        <article class="pillar-item">
+          <span class="mono-label">02 · Flessibilità</span>
+          <h3 class="pillar-title">Lasciare andare la rigidità</h3>
+          <p class="field-hint">Con <strong>VARIEs</strong> e la regola del lasciare che le cose vadano come devono andare, sostituisci le prove compulsive con l’azione sicura.</p>
+        </article>
+        <article class="pillar-item">
+          <span class="mono-label">03 · Connessione</span>
+          <h3 class="pillar-title">Sicurezza sociale e verità</h3>
+          <p class="field-hint">Attivi il sistema di sicurezza sociale nel corpo e offri autenticità con <strong>PROVEs</strong>, <strong>DEEP</strong> e il <em>Gift of Truth</em>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Comic Scenes -->
+    <section aria-labelledby="scenes-heading">
+      <div class="section-header">
+        <p class="kicker">Storie Interattive a Fumetto</p>
+        <h2 id="scenes-heading" class="section-title">Cinque bivi quotidiani dopo la fine del manuale</h2>
+        <p class="section-subtitle">
+          In ogni vignetta scegli la risposta più vicina all’Apertura Radicale. Se esplori una risposta legata all’ipercontrollo, apparirà un approfondimento psicoeducativo per comprenderne il meccanismo senza giudizio.
+        </p>
+      </div>
+      <div id="scenes-container" class="scenes-stack"></div>
+    </section>
+
+    <!-- Personal Reflection & Workbook Integration -->
+    <section class="card is-interactive" aria-labelledby="reflection-heading">
+      <div class="section-header">
+        <p class="kicker">Quaderno Conclusivo Integrato</p>
+        <h2 id="reflection-heading" class="section-title">La tua bussola personale per i prossimi 30 giorni</h2>
+        <p class="section-subtitle">
+          Raccogli qui la tua autoesplorazione (<em>Self-Enquiry Journal</em>), un obiettivo basato sui valori (<em>Table 3.1</em>) e i segnali di sicurezza sociale (<em>Worksheet 5.1 &amp; Handout 6.2</em>). Queste note possono essere esportate nell’Area Clinico.
+        </p>
+      </div>
+
+      <form id="reflection-form" class="workbook-form" onsubmit="return handleReflectionSubmit(event)">
+        <div class="field-group">
+          <label for="se-incident" class="field-label">1. Self-Enquiry Journal — Situazione o «edge» attuale su cui vuoi restare aperto/a</label>
+          <textarea id="se-incident" class="textarea-input" placeholder="Descrivi brevemente un momento recente o previsto in cui senti la spinta al controllo, all’evitamento o al giudizio severo..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="se-question" class="field-label">2. Domanda di Self-Enquiry (scegli uno spunto rapido o scrivi la tua domanda)</label>
+          <div class="quick-prompts" role="group" aria-label="Spunti rapidi di Self-Enquiry">
+            <button type="button" class="chip-btn" onclick="applyEnquiryPrompt(0)">Cosa sto cercando di controllare ora?</button>
+            <button type="button" class="chip-btn" onclick="applyEnquiryPrompt(1)">Il mio segnale sociale invita o allontana?</button>
+            <button type="button" class="chip-btn" onclick="applyEnquiryPrompt(2)">Dove posso praticare riposo e gioco?</button>
+          </div>
+          <input id="se-question" type="text" class="text-input" placeholder="Scrivi la tua domanda aperta di autoesplorazione...">
+        </div>
+
+        <div class="two-col-fields">
+          <div class="field-group">
+            <label for="vg-value" class="field-label">3. Valore guida (Table 3.1)</label>
+            <select id="vg-value" class="select-input">
+              <option value="Connessione sociale autentica">Connessione sociale autentica</option>
+              <option value="Flessibilità e spontaneità">Flessibilità e spontaneità</option>
+              <option value="Cura gentile del corpo e alimentazione">Cura gentile del corpo e alimentazione</option>
+              <option value="Riposo, gioco e leggerezza">Riposo, gioco e leggerezza</option>
+              <option value="Coraggio e verità gentile (Gift of Truth)">Coraggio e verità gentile (Gift of Truth)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="vg-rest-play" class="field-label">Spazio per Riposo e Gioco (Rest &amp; Play)</label>
+            <select id="vg-rest-play" class="select-input">
+              <option value="Sì, ho pianificato momenti di riposo e gioco">Sì, ho previsto momenti di riposo e gioco</option>
+              <option value="In costruzione: voglio introdurli senza sensi di colpa">In costruzione: voglio introdurli senza sensi di colpa</option>
+              <option value="È la mia sfida principale su cui praticare apertura">È la mia sfida principale su cui praticare apertura</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col-fields">
+          <div class="field-group">
+            <label for="vg-goal" class="field-label">4. Obiettivo valoriale concreto (30 giorni)</label>
+            <input id="vg-goal" type="text" class="text-input" placeholder="Es. Condividere un pasto spontaneo con un’amica senza pianificare prima">
+          </div>
+          <div class="field-group">
+            <label for="vg-direction" class="field-label">Direzione attuale rispetto ai valori</label>
+            <select id="vg-direction" class="select-input">
+              <option value="Più vicino ai miei valori">Più vicino ai miei valori</option>
+              <option value="Al mio margine di apprendimento (Edge)">Al mio margine di apprendimento (Edge)</option>
+              <option value="Sto cercando nuove opportunità di pratica">Sto cercando nuove opportunità di pratica</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-header">
+            <label for="tension-slider" class="field-label">5. Tensione corporea percepita in questa fase (Worksheet 9.8: 1 = calma, 5 = molta rigidità)</label>
+            <span id="tension-value-display" class="badge">2 / 5</span>
+          </div>
+          <input id="tension-slider" type="range" min="1" max="5" step="1" value="2" oninput="updateTensionLabel(this.value)">
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">6. Segnali del Sistema di Sicurezza Sociale che ti aiutano di più (Worksheet 5.1)</span>
+          <div id="social-safety-chips" class="quick-prompts" role="group" aria-label="Segnali di sicurezza sociale">
+            <button type="button" class="chip-btn" data-cue="Sopracciglia rilassate" onclick="toggleSafetyCue(this)">Sopracciglia rilassate</button>
+            <button type="button" class="chip-btn" data-cue="Mezzo sorriso gentile" onclick="toggleSafetyCue(this)">Mezzo sorriso gentile</button>
+            <button type="button" class="chip-btn" data-cue="Espirazione lenta" onclick="toggleSafetyCue(this)">Espirazione lenta</button>
+            <button type="button" class="chip-btn" data-cue="Spalle aperte e appoggiate" onclick="toggleSafetyCue(this)">Spalle aperte e appoggiate</button>
+            <button type="button" class="chip-btn" data-cue="Tono di voce caldo" onclick="toggleSafetyCue(this)">Tono di voce caldo</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="varies-plan" class="field-label">7. Un piccolo passo con VARIEs da avviare lasciando andare il controllo (Handout 6.2 &amp; Worksheet 6.8)</label>
+          <input id="varies-plan" type="text" class="text-input" placeholder="Es. Accettare un invito senza controllare il menu prima e valutare senza giudizio">
+        </div>
+
+        <div class="form-row-inline">
+          <p id="reflection-status-msg" class="status-note" aria-live="polite">Compila le riflessioni che senti utili e salva il tuo diario conclusivo.</p>
+          <button id="save-reflection-btn" type="submit" class="btn btn-primary">
+            <i data-lucide="bookmark-check" width="18" height="18" aria-hidden="true"></i>
+            <span>Salva riflessione finale</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Clinician Area with CSV Export -->
+    <section class="clinical-card" aria-labelledby="clinical-heading">
+      <div class="clinical-header">
+        <div>
+          <span class="mono-label">Strumento per il Terapeuta e il Paziente</span>
+          <h2 id="clinical-heading" class="section-title">Area Clinico ed Esportazione CSV</h2>
+        </div>
+        <button id="clinical-toggle-btn" type="button" class="btn btn-secondary" aria-expanded="false" onclick="toggleClinicalArea()">
+          <i data-lucide="clipboard-list" width="18" height="18" aria-hidden="true"></i>
+          <span>Apri Area Clinico</span>
+        </button>
+      </div>
+
+      <div id="clinical-panel" class="clinical-body" hidden>
+        <div id="clinical-summary-body" class="kpi-grid"></div>
+
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>Scena Fumetto</th>
+                <th>Stato</th>
+                <th>Approfondimenti esplorati (Ipercontrollo)</th>
+              </tr>
+            </thead>
+            <tbody id="clinical-scenes-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="export-controls">
+          <div class="field-group">
+            <label for="csv-format-select" class="field-label">Formato CSV per esportazione riflessioni</label>
+            <select id="csv-format-select" class="select-input">
+              <option value="semicolon">Punto e virgola (;) — Consigliato per Excel Italiano</option>
+              <option value="comma">Virgola (,) — Standard per Google Sheets ed Excel Internazionale</option>
+            </select>
+          </div>
+          <button id="export-csv-btn" type="button" class="btn btn-primary" onclick="exportReflectionsCSV()">
+            <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+            <span>Esporta Riflessioni (.csv)</span>
+          </button>
+        </div>
+
+        <div class="player-top">
+          <p id="export-status-msg" class="status-note" aria-live="polite">Il file include codifica UTF-8 con BOM per leggere correttamente tutti gli accenti italiani su Excel e Google Sheets.</p>
+          <button id="reset-progress-btn" type="button" class="btn btn-danger-outline" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            <span>Azzera progressi Livello 13</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Celebratory Finale Card (Single Pale-Leaf Highlight Card on Page) -->
+    <section id="celebration-card" class="card is-leaf-highlight celebration-card" aria-labelledby="celebration-title">
+      <div class="celebration-head">
+        <div>
+          <span id="celebration-status-chip" class="badge">In corso · Completa le 5 scene</span>
+          <h2 id="celebration-title" class="section-title">Traguardo dell’Apertura Continua</h2>
+        </div>
+        <svg class="spiral-emblem" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" stroke="var(--on-primary-container)" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M40 40 C40 34, 48 34, 48 40 C48 49, 32 49, 32 39 C32 26, 54 25, 55 40 C56 57, 25 59, 23 39 C21 17, 62 15, 64 41" stroke="var(--on-primary-container)" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="64" cy="41" r="4" fill="var(--tertiary)"/>
+        </svg>
+      </div>
+
+      <p id="celebration-desc" class="insight-body">
+        Completa tutte e 5 le scene a fumetto del Livello 13 per sbloccare il sigillo conclusivo del percorso RO-DBT e registrare il completamento per il menu principale.
+      </p>
+
+      <div>
+        <button id="btn-home-celebrate" type="button" class="btn btn-primary" disabled onclick="celebrateAndReturnHome()">
+          <i data-lucide="award" width="20" height="20" aria-hidden="true"></i>
+          <span>Celebra la Conclusione e Torna al Menu Principale</span>
+        </button>
+      </div>
+
+      <div id="home-confirmation-box" class="home-confirmation" hidden>
+        <div class="player-top">
+          <h3 class="pillar-title">Percorso RO-DBT Completato (13 / 13)</h3>
+          <span class="badge is-primary">Progresso salvato</span>
+        </div>
+        <p class="status-note">
+          Complimenti! Il completamento del Livello 13 è stato salvato nello stato condiviso per <strong>index.html</strong>. Da qui puoi rivedere tutta la mappa dei 13 livelli completati oppure continuare a usare la tua Area Clinico.
+        </p>
+        <div id="master-levels-grid" class="master-levels-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer-source">
+      <p style="margin:0;">
+        Basato su <em>The Radically Open DBT Workbook for Eating Disorders</em> (Karyn D. Hall, Ellen Astrachan-Fletcher, Mima Simic) e sulle relative schede operative (Table 3.1, Self-Enquiry Journal, Worksheets 5.1, 6.3, 6.7, 6.8, 9.7, 9.8, 12.3 e Handout 6.2).
+      </p>
+      <p style="margin:0;">
+        Strumento psicoeducativo interattivo di supporto: non sostituisce il percorso clinico individuale con il proprio terapeuta.
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const SCENES = [
+      {
+        id: 1,
+        kicker: `Scena 1 · Capitolo 13 — «Not Really an Ending»`,
+        title: `La trappola del diploma perfetto`,
+        speaker: `Pensiero automatico`,
+        dialogue: `«Ho raggiunto l’ultimo capitolo del percorso! Da domani dovrei applicare tutte le schede alla perfezione e non provare mai più ansia davanti al cibo.»`,
+        svgType: `graduation`,
+        choices: [
+          {
+            label: `Creare una tabella rigidissima con tutte le schede da compilare ogni giorno senza mai sgarrare, per dimostrare di essere guarito/a.`,
+            isCorrect: false,
+            feedbackTitle: `Attenzione alla trappola dell’Ipercontrollo Perfezionistico`,
+            feedback: `Trasformare la RO-DBT in un nuovo esame da superare con il 100% ricrea esattamente la rigidità che vogliamo ammorbidire. Nel Capitolo 13 il percorso non termina con la perfezione, ma con la disponibilità a imparare dai propri errori con umiltà e curiosità.`
+          },
+          {
+            label: `Chiudere il manuale in un cassetto e non pensarci più, così da non sentirsi ancora legato/a all’etichetta di «paziente».`,
+            isCorrect: false,
+            feedbackTitle: `Evitamento protettivo vs. Pratica Continua`,
+            feedback: `Allontanare gli strumenti per paura della vulnerabilità ci lascia scoperti nei momenti di stress. L’apertura radicale non è un’etichetta clinica temporanea, ma un insieme di abitudini relazionali che ci accompagnano nella vita quotidiana.`
+          },
+          {
+            label: `Accettare che la fine del manuale è l’inizio di una spirale di pratica continua: usare la Self-Enquiry con gentilezza ogni volta che riaffiora una vecchia rigidità.`,
+            isCorrect: true,
+            feedbackTitle: `Apertura Radicale attivata`,
+            feedback: `Esatto! «Non è davvero una fine» significa proprio sostituire il perfezionismo con la curiosità continua: ogni momento di dubbio o fatica diventa un invito gentile a esplorare il proprio margine di apprendimento (edge).`
+          }
+        ]
+      },
+      {
+        id: 2,
+        kicker: `Scena 2 · Handout 6.2 (VARIEs) & Worksheet 5.1`,
+        title: `Un invito improvviso senza menu`,
+        speaker: `Messaggio di un’amica`,
+        dialogue: `«Ehi {NAME}, siamo qui vicino al nuovo bistrot! Ti va di raggiungerci per un brunch tra venti minuti? Non c’è il menu online, ci lasciamo sorprendere!»`,
+        svgType: `brunch`,
+        choices: [
+          {
+            label: `Passare i venti minuti a cercare foto dei piatti online, fare calcoli mentali e provare ogni frase da dire al cameriere prima di uscire.`,
+            isCorrect: false,
+            feedbackTitle: `Pianificazione e Prove Compulsive (Compulsive Rehearsal)`,
+            feedback: `Cercare di prevedere ogni micro-dettaglio mantiene attivo il sistema di minaccia. In Handout 6.2 (VARIEs), la lettera R («Relinquish») ci invita proprio a lasciare andare la preparazione compulsiva per lasciare spazio alla spontaneità.`
+          },
+          {
+            label: `Attivare il Sistema di Sicurezza Sociale (espirazione lenta, spalle rilassate, mezzo sorriso), lasciare andare le prove mentali e avviare il passo nuovo con VARIEs.`,
+            isCorrect: true,
+            feedbackTitle: `Flessibilità con VARIEs + Sicurezza Sociale`,
+            feedback: `Ottima scelta! Attivando prima la sicurezza sociale nel corpo (Worksheet 5.1), verifichi l’accuratezza dell’esitazione (A), lasci andare il controllo preventivo (R), ti unisci agli amici (I) e valuti l’esperienza senza giudizio (E).`
+          },
+          {
+            label: `Inventare un impegno urgente e rimanere a casa a preparare il solito pasto sicuro, evitando il disagio dell’imprevisto.`,
+            isCorrect: false,
+            feedbackTitle: `Esitazione ed Evitamento Sociale`,
+            feedback: `L’evitamento riduce l’ansia per pochi minuti, ma conferma al cervello che l’imprevisto è pericoloso e riduce la connessione sociale. Verifica l’Accuracy (A di VARIEs): è un pericolo reale o solo una vecchia abitudine protettiva?`
+          }
+        ]
+      },
+      {
+        id: 3,
+        kicker: `Scena 3 · Worksheet 9.8 (Harsh Judgments) & 9.7`,
+        title: `Quando torna il giudizio severo`,
+        speaker: `Voce critica interna`,
+        dialogue: `«Questa settimana ho saltato le pause e mi sento rigido/a. Sono un fallimento, gli altri riescono a essere spontanei mentre io torno sempre indietro.»`,
+        svgType: `judgment`,
+        choices: [
+          {
+            label: `Nascondere la fatica con una maschera sorridente e lavorare il doppio per «compensare» e dimostrare a tutti di essere all’altezza.`,
+            isCorrect: false,
+            feedbackTitle: `Maschera Sociale (Social Masking) e Iper-compensazione`,
+            feedback: `Coprire la fatica con una maschera di efficienza spezza l’autenticità. Il Worksheet 9.8 ci chiede invece di notare la tensione corporea (1–5) e allineare la segnalazione sociale ai nostri valori autentici, non alla vergogna.`
+          },
+          {
+            label: `Analizzare per ore ogni sbaglio della settimana e punirsi eliminando ogni momento di svago finché non si è «rimessi in riga».`,
+            isCorrect: false,
+            feedbackTitle: `Punizione e Privazione di Riposo e Gioco`,
+            feedback: `Eliminare «Rest and Play» (Table 3.1) aggrava l’ipercontrollo biologico e alimenta ulteriore rigidità. Il riposo e il gioco non sono premi da meritare dopo la perfezione, ma bisogni fondamentali per mantenere flessibile la mente.`
+          },
+          {
+            label: `Notare la tensione corporea, riconoscere il giudizio senza obbedirgli e ricordare che fatica e imperfezione accomunano tutti gli esseri umani.`,
+            isCorrect: true,
+            feedbackTitle: `Compassione e Comunanze (Worksheet 9.7 & 9.8)`,
+            feedback: `Bravissimo/a! Accorgersi della tensione nel corpo spezza l’automatismo del giudizio severo. Ripetere lo script delle comunanze («Anch’io, come tutti, imparo passo dopo passo») trasforma la vergogna in apertura e auto-compassione.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        kicker: `Scena 4 · Worksheets 6.3 (PROVEs), 6.7 (DEEP) & 12.3`,
+        title: `Il Dono della Verità in un’amicizia`,
+        speaker: `Dialogo a tavola`,
+        dialogue: `Un’amica cara fa spesso commenti giudicanti su ciò che mangiano gli altri al tavolo. {NAME} sente lo stomaco chiudersi e il desiderio di chiudersi in silenzio.`,
+        svgType: `friendship`,
+        choices: [
+          {
+            label: `Usare PROVEs e DEEP con tono calmo: descrivere cosa succede, condividere la propria emozione senza colpevolizzare e lasciare andare l’esito della risposta.`,
+            isCorrect: true,
+            feedbackTitle: `Gift of Truth + PROVEs + Let the chips fall`,
+            feedback: `Eccellente! Condividere una verità gentile (Worksheet 12.3) esprimendo i propri sentimenti senza attaccare l’altro (PROVEs) e lasciando andare il controllo sulla reazione altrui (Worksheet 6.8) nutre relazioni profonde e sicure.`
+          },
+          {
+            label: `Annuire freddamente sul momento, ma poi diradare i messaggi per settimane per evitare qualsiasi confronto scomodo.`,
+            isCorrect: false,
+            feedbackTitle: `Ritiro Silenzioso e Distacco (Aloofness)`,
+            feedback: `L’evitamento silenzioso sembra educato ma crea distanza e solitudine. Nel Worksheet 12.3, il «Gift of Truth» ci insegna che un legame autentico merita un feedback onesto e rispettoso anziché una chiusura silenziosa.`
+          },
+          {
+            label: `Interromperla bruscamente elencando tutte le volte che è stata insensibile, per farle capire quanto sta sbagliando.`,
+            isCorrect: false,
+            feedbackTitle: `Segnalazione Difensiva e Colpevolizzazione`,
+            feedback: `Quando prevale il sistema di minaccia, attacchiamo per difenderci. La R di PROVEs («Reveal without blaming») e DEEP ci ricordano di allineare voce, postura aperta e parole ai nostri valori di cura e rispetto reciproco.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        kicker: `Scena 5 · Table 3.1 & Self-Enquiry Journal`,
+        title: `La bussola dei prossimi mesi`,
+        speaker: `Riflessione di {NAME}`,
+        dialogue: `Sono passati sei mesi dalla fine del percorso guidato. Come tenere vivo il senso della RO-DBT tra lavoro, pasti condivisi e vita quotidiana?`,
+        svgType: `compass`,
+        choices: [
+          {
+            label: `Impostare un allarme rigido ogni sera alle 22:00 per compilare dieci moduli; se ne salta uno, ricominciare il conteggio da zero.`,
+            isCorrect: false,
+            feedbackTitle: `Quando gli strumenti diventano nuove regole`,
+            feedback: `I moduli del manuale sono bussole, non catene. Nel Table 3.1 (Tracking Valued Goals) non contano i punteggi perfetti, ma osservare se le azioni quotidiane ci avvicinano ai nostri valori — inclusa la domanda «Oggi ho riposato e giocato?»`
+          },
+          {
+            label: `Smettere del tutto di osservare valori ed emozioni, convinto/a che senza un terapeuta o un capitolo successivo non abbia più senso.`,
+            isCorrect: false,
+            feedbackTitle: `Rinuncia alla propria Autonomia Aperta`,
+            feedback: `La vera eredità del Capitolo 13 è proprio scoprire che la guida ora vive dentro di te: la Self-Enquiry non serve ad avere risposte definitive, ma a restare curiosi e flessibili davanti alle stagioni della vita.`
+          },
+          {
+            label: `Coltivare piccoli rituali sostenibili: controllare i Valued Goals e il Riposo/Gioco, annotare una domanda di Self-Enquiry quando serve e nutrire i legami.`,
+            isCorrect: true,
+            feedbackTitle: `Apertura Continua nel Quotidiano`,
+            feedback: `Meraviglioso! Così la RO-DBT diventa uno stile di vita leggero e vivo: valori chiari, spazio intenzionale per riposo e gioco, domande aperte nei momenti di chiusura e connessioni umane autentiche.`
+          }
+        ]
+      }
+    ];
+
+    const ENQUIRY_PROMPTS = [
+      `Che cosa sto cercando di proteggere o controllare in questa situazione, e quale piccolo passo di apertura potrei provare?`,
+      `In questo momento i miei segnali sociali (postura, sguardo, tono) stanno invitando la connessione o creando distanza?`,
+      `Dove sto dimenticando di concedermi Riposo e Gioco senza doverli prima «meritare» con la produttività?`
+    ];
+
+    const LEVEL_TITLES = [
+      `L1 · Benvenuti nella RO-DBT`,
+      `L2 · Ipercontrollo e Temperamento`,
+      `L3 · Valori, Riposo e Gioco`,
+      `L4 · Apertura Radicale e Edge`,
+      `L5 · Sistema di Sicurezza Sociale`,
+      `L6 · Segnalazione Sociale e VARIEs`,
+      `L7 · Flessibilità e PROVEs / DEEP`,
+      `L8 · Mente Flessibile e Regole`,
+      `L9 · Compassione e Giudizi Severi`,
+      `L10 · Invidia, Confronto e Umiltà`,
+      `L11 · Perfezionismo e Vulnerabilità`,
+      `L12 · Amicizie e Gift of Truth`,
+      `L13 · Apertura Continua (Finale)`
+    ];
+
+    const STORAGE_SCHEMA_VERSION = 1;
+
+    let appState = {
+      schemaVersion: STORAGE_SCHEMA_VERSION,
+      playerName: ``,
+      scenes: {},
+      reflection: {
+        incident: ``,
+        question: ``,
+        value: `Connessione sociale autentica`,
+        restPlay: `Sì, ho pianificato momenti di riposo e gioco`,
+        goal: ``,
+        direction: `Più vicino ai miei valori`,
+        tension: 2,
+        safetyCues: [],
+        variesPlan: ``,
+        savedAt: ``
+      },
+      level13Completed: false,
+      completedAt: ``,
+      celebrationViewed: false
+    };
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function getDisplayName() {
+      const clean = (appState.playerName || ``).trim();
+      return clean ? clean : `Giocatore/trice`;
+    }
+
+    function personalizeText(text) {
+      return String(text || ``).replace(/\{NAME\}/g, getDisplayName());
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful handling if host rejects transient writes
+        }
+      }
+    }
+
+    function buildSceneSvg(svgType) {
+      if (svgType === `graduation`) {
+        return `<svg class="comic-svg" viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="210" fill="var(--comic-sky)"/>
+          <path d="M0 165 Q180 148 360 164 T600 158 L600 210 L0 210 Z" fill="var(--surface-container)"/>
+          <rect x="65" y="112" width="130" height="58" rx="8" fill="var(--comic-paper)" stroke="var(--outline)" stroke-width="2"/>
+          <path d="M130 112 L130 170" stroke="var(--outline-variant)" stroke-width="2"/>
+          <path d="M80 128 L116 128 M80 140 L112 140 M144 128 L180 128 M144 140 L174 140" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="295" cy="92" r="24" fill="var(--comic-skin)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M273 84 Q295 62 318 85" fill="var(--comic-hair)"/>
+          <path d="M286 91 Q290 88 294 91 M301 91 Q305 88 309 91" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M290 103 Q297 106 304 102" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M262 170 C264 130, 326 130, 328 170 Z" fill="var(--primary)"/>
+          <rect x="360" y="34" width="198" height="62" rx="14" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="2"/>
+          <path d="M360 76 L340 86 L365 62" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="380" y="60" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">«Cap. 13... e adesso?»</text>
+          <text x="380" y="80" font-family="Nunito Sans, sans-serif" font-size="12" fill="var(--tertiary)">La spirale continua.</text>
+          <path d="M495 140 C495 130, 512 130, 512 142 C512 156, 484 156, 484 140 C484 120, 524 120, 526 144" stroke="var(--primary)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (svgType === `brunch`) {
+        return `<svg class="comic-svg" viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="210" fill="var(--surface-container-low)"/>
+          <rect x="42" y="34" width="142" height="130" rx="10" fill="var(--comic-sky)" stroke="var(--outline-variant)" stroke-width="2"/>
+          <circle cx="92" cy="72" r="14" fill="var(--tertiary-container)"/>
+          <path d="M42 132 Q95 110 184 138 L184 164 L42 164 Z" fill="var(--primary-container)"/>
+          <ellipse cx="420" cy="158" rx="115" ry="20" fill="var(--surface-container-high)"/>
+          <rect x="340" y="138" width="160" height="22" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <circle cx="385" cy="126" r="14" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="450" cy="126" r="16" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="255" cy="88" r="22" fill="var(--comic-skin)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M236 82 Q255 62 276 82" fill="var(--comic-hair)"/>
+          <path d="M247 96 Q255 102 263 96" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M228 164 C230 124, 280 124, 282 164 Z" fill="var(--data-4)"/>
+          <rect x="330" y="24" width="224" height="62" rx="14" fill="var(--comic-bubble)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="348" y="50" font-family="Nunito Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">«Nessun menu online!»</text>
+          <text x="348" y="70" font-family="Geist Mono, monospace" font-size="11" fill="var(--primary)">Respira · VARIEs · Sicurezza</text>
+        </svg>`;
+      }
+      if (svgType === `judgment`) {
+        return `<svg class="comic-svg" viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="210" fill="var(--comic-paper)"/>
+          <path d="M70 50 Q130 22 195 50 Q222 72 195 96 Q135 112 75 94 Q48 74 70 50 Z" fill="var(--error-container)" stroke="var(--error)" stroke-width="1.8"/>
+          <text x="86" y="76" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-error-container)">«Devo fare di più...»</text>
+          <circle cx="300" cy="96" r="24" fill="var(--comic-skin-alt)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M278 88 Q300 66 322 88" fill="var(--comic-hair)"/>
+          <path d="M291 92 L297 94 M303 94 L309 92" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M294 106 Q300 103 306 106" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M266 174 C268 134, 332 134, 334 174 Z" fill="var(--tertiary)"/>
+          <path d="M385 52 Q455 24 530 52 Q558 76 530 102 Q455 120 385 100 Q358 78 385 52 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="400" y="75" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary-container)">Tensione 4/5 →</text>
+          <text x="400" y="93" font-family="Nunito Sans, sans-serif" font-size="12" fill="var(--on-primary-container)">Comunanze umane</text>
+          <path d="M40 174 L560 174" stroke="var(--outline-variant)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (svgType === `friendship`) {
+        return `<svg class="comic-svg" viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="600" height="210" fill="var(--comic-sky)"/>
+          <rect x="115" y="136" width="370" height="18" rx="6" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+          <circle cx="205" cy="84" r="22" fill="var(--comic-skin)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M185 78 Q205 58 225 78" fill="var(--comic-hair)"/>
+          <path d="M178 136 C180 106, 230 106, 232 136 Z" fill="var(--primary)"/>
+          <circle cx="395" cy="84" r="22" fill="var(--comic-skin-alt)" stroke="var(--on-surface)" stroke-width="2"/>
+          <path d="M375 78 Q395 56 415 78" fill="var(--tertiary)"/>
+          <path d="M368 136 C370 106, 420 106, 422 136 Z" fill="var(--data-4)"/>
+          <path d="M242 74 Q300 50 358 74" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+          <rect x="230" y="20" width="144" height="34" rx="12" fill="var(--comic-bubble)" stroke="var(--primary)" stroke-width="1.8"/>
+          <text x="246" y="42" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--primary)">PROVEs · Gift of Truth</text>
+        </svg>`;
+      }
+      return `<svg class="comic-svg" viewBox="0 0 600 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="600" height="210" fill="var(--surface-container-low)"/>
+        <circle cx="300" cy="105" r="68" fill="var(--comic-paper)" stroke="var(--primary)" stroke-width="2.5"/>
+        <circle cx="300" cy="105" r="52" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <polygon points="300,52 311,105 300,96 289,105" fill="var(--primary)"/>
+        <polygon points="300,158 311,105 300,114 289,105" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1"/>
+        <circle cx="300" cy="105" r="6" fill="var(--tertiary)"/>
+        <text x="64" y="82" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--primary)">Valori &amp; Gioco</text>
+        <text x="64" y="102" font-family="Nunito Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Table 3.1</text>
+        <text x="415" y="82" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--tertiary)">Self-Enquiry</text>
+        <text x="415" y="102" font-family="Nunito Sans, sans-serif" font-size="12" fill="var(--on-surface-variant)">Apertura Continua</text>
+      </svg>`;
+    }
+
+    function renderJourneyStrip() {
+      const strip = document.getElementById(`journey-strip-cells`);
+      if (strip) {
+        let cellsHtml = ``;
+        for (let i = 1; i <= 13; i++) {
+          const isThirteen = i === 13;
+          const cls = isThirteen
+            ? (appState.level13Completed ? `season-cell is-peak` : `season-cell is-prep`)
+            : `season-cell is-prep`;
+          cellsHtml += `<span class="${cls}" title="${escapeHtml(LEVEL_TITLES[i - 1])}">${i < 10 ? `0` + i : i}</span>`;
+        }
+        strip.innerHTML = cellsHtml;
+      }
+
+      const solvedCount = getSolvedCount();
+      const hasReflection = Boolean(appState.reflection && appState.reflection.savedAt);
+      const summaryEl = document.getElementById(`progress-summary-text`);
+      if (summaryEl) {
+        summaryEl.textContent = `Scene completate: ${solvedCount} / ${SCENES.length} · ${hasReflection ? `Riflessione salvata` : `Riflessione finale in attesa`}`;
+      }
+
+      const pct = Math.round(((solvedCount + (hasReflection ? 1 : 0)) / (SCENES.length + 1)) * 100);
+      const barEl = document.getElementById(`progress-bar-fill`);
+      if (barEl) {
+        barEl.style.width = `${pct}%`;
+      }
+    }
+
+    function getSolvedCount() {
+      let count = 0;
+      for (let i = 0; i < SCENES.length; i++) {
+        const sc = appState.scenes[String(SCENES[i].id)];
+        if (sc && sc.solved) count++;
+      }
+      return count;
+    }
+
+    function renderPlayerBadge() {
+      const badge = document.getElementById(`player-greeting-badge`);
+      const nameInput = document.getElementById(`player-name-input`);
+      const clean = (appState.playerName || ``).trim();
+      if (nameInput && document.activeElement !== nameInput) {
+        nameInput.value = clean;
+      }
+      if (badge) {
+        badge.innerHTML = `<i data-lucide="sprout" width="14" height="14" aria-hidden="true"></i><span>${clean ? `Ciao, ` + escapeHtml(clean) : `Viaggiatore/trice RO-DBT`}</span>`;
+      }
+    }
+
+    function renderScenes() {
+      const container = document.getElementById(`scenes-container`);
+      if (!container) return;
+
+      let html = ``;
+      const letters = [`A`, `B`, `C`];
+
+      for (let i = 0; i < SCENES.length; i++) {
+        const scene = SCENES[i];
+        const stateEntry = appState.scenes[String(scene.id)] || { selectedIdx: null, wrongVisited: [], solved: false };
+        const isSolved = Boolean(stateEntry.solved);
+        const selectedIdx = stateEntry.selectedIdx;
+        const wrongVisited = Array.isArray(stateEntry.wrongVisited) ? stateEntry.wrongVisited : [];
+
+        let choicesHtml = ``;
+        for (let c = 0; c < scene.choices.length; c++) {
+          const ch = scene.choices[c];
+          const isSelected = selectedIdx === c;
+          const wasWrong = wrongVisited.indexOf(c) !== -1;
+          let btnCls = `choice-btn`;
+          if (isSelected && ch.isCorrect) btnCls += ` is-correct`;
+          else if (isSelected && !ch.isCorrect) btnCls += ` is-wrong`;
+          else if (wasWrong && !ch.isCorrect) btnCls += ` is-wrong`;
+
+          choicesHtml += `
+            <button type="button" class="${btnCls}" onclick="selectChoice(${i}, ${c})">
+              <span class="choice-letter">${letters[c]}</span>
+              <span class="choice-text">${escapeHtml(personalizeText(ch.label))}</span>
+            </button>
+          `;
+        }
+
+        let insightHtml = ``;
+        if (selectedIdx !== null && scene.choices[selectedIdx]) {
+          const chosen = scene.choices[selectedIdx];
+          const boxCls = chosen.isCorrect ? `insight-box is-success` : `insight-box is-psychoed`;
+          const iconName = chosen.isCorrect ? `check-circle-2` : `lightbulb`;
+          insightHtml = `
+            <div class="${boxCls}" role="status">
+              <p class="insight-heading">
+                <i data-lucide="${iconName}" width="16" height="16" aria-hidden="true"></i>
+                <span>${escapeHtml(chosen.feedbackTitle)}</span>
+              </p>
+              <p class="insight-body">${escapeHtml(chosen.feedback)}</p>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="scene-card ${isSolved ? `is-solved` : ``}" data-scene-id="${scene.id}">
+            <div class="scene-top">
+              <div>
+                <p class="kicker">${escapeHtml(scene.kicker)}</p>
+                <h3 class="scene-title">${escapeHtml(scene.title)}</h3>
+              </div>
+              <span class="badge ${isSolved ? `is-primary` : ``}">
+                ${isSolved ? `Completata` : `Scena ${i + 1} di ${SCENES.length}`}
+              </span>
+            </div>
+
+            <div class="comic-frame">
+              ${buildSceneSvg(scene.svgType)}
+              <div class="comic-caption">
+                <span class="mono-label">${escapeHtml(personalizeText(scene.speaker))}</span>
+                <p class="comic-dialogue">${escapeHtml(personalizeText(scene.dialogue))}</p>
+              </div>
+            </div>
+
+            <div class="choices-list" role="group" aria-label="Scelte per ${escapeHtml(scene.title)}">
+              ${choicesHtml}
+            </div>
+
+            ${insightHtml}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+      refreshIcons();
+    }
+
+    function renderReflectionForm() {
+      const r = appState.reflection || {};
+      const incidentEl = document.getElementById(`se-incident`);
+      const questionEl = document.getElementById(`se-question`);
+      const valueEl = document.getElementById(`vg-value`);
+      const restEl = document.getElementById(`vg-rest-play`);
+      const goalEl = document.getElementById(`vg-goal`);
+      const dirEl = document.getElementById(`vg-direction`);
+      const sliderEl = document.getElementById(`tension-slider`);
+      const variesEl = document.getElementById(`varies-plan`);
+
+      if (incidentEl) incidentEl.value = r.incident || ``;
+      if (questionEl) questionEl.value = r.question || ``;
+      if (valueEl && r.value) valueEl.value = r.value;
+      if (restEl && r.restPlay) restEl.value = r.restPlay;
+      if (goalEl) goalEl.value = r.goal || ``;
+      if (dirEl && r.direction) dirEl.value = r.direction;
+      if (sliderEl) {
+        sliderEl.value = String(r.tension || 2);
+        updateTensionLabel(sliderEl.value);
+      }
+      if (variesEl) variesEl.value = r.variesPlan || ``;
+
+      const cues = Array.isArray(r.safetyCues) ? r.safetyCues : [];
+      const chipsContainer = document.getElementById(`social-safety-chips`);
+      if (chipsContainer) {
+        const buttons = chipsContainer.querySelectorAll(`.chip-btn`);
+        for (let i = 0; i < buttons.length; i++) {
+          const btn = buttons[i];
+          const cue = btn.getAttribute(`data-cue`) || ``;
+          if (cues.indexOf(cue) !== -1) btn.classList.add(`is-active`);
+          else btn.classList.remove(`is-active`);
+        }
+      }
+
+      const statusEl = document.getElementById(`reflection-status-msg`);
+      if (statusEl) {
+        if (r.savedAt) {
+          statusEl.textContent = `Riflessione finale salvata (${r.savedAt}). Puoi aggiornarla o esportarla nell’Area Clinico.`;
+          statusEl.className = `status-note is-ok`;
+        } else {
+          statusEl.textContent = `Compila le riflessioni che senti utili e salva il tuo diario conclusivo.`;
+          statusEl.className = `status-note`;
+        }
+      }
+    }
+
+    function renderClinicalArea() {
+      const kpiContainer = document.getElementById(`clinical-summary-body`);
+      const tbody = document.getElementById(`clinical-scenes-tbody`);
+      const solvedCount = getSolvedCount();
+      const totalWrongExplored = countWrongExplored();
+      const tensionVal = (appState.reflection && appState.reflection.tension) ? appState.reflection.tension : 2;
+      const hasReflection = Boolean(appState.reflection && appState.reflection.savedAt);
+
+      if (kpiContainer) {
+        kpiContainer.innerHTML = `
+          <div class="kpi-box">
+            <span class="mono-label">Partecipante</span>
+            <span class="kpi-num is-name">${escapeHtml(getDisplayName())}</span>
+            <span class="field-hint">Livello 13: ${appState.level13Completed ? `Completato` : `In corso`}</span>
+          </div>
+          <div class="kpi-box">
+            <span class="mono-label">Scene Risolte</span>
+            <span class="kpi-num">${solvedCount} / ${SCENES.length}</span>
+            <span class="field-hint">Approfondimenti esplorati: ${totalWrongExplored}</span>
+          </div>
+          <div class="kpi-box">
+            <span class="mono-label">Tensione (1–5)</span>
+            <span class="kpi-num">${tensionVal} / 5</span>
+            <span class="field-hint">${hasReflection ? `Diario salvato` : `Diario non ancora salvato`}</span>
+          </div>
+        `;
+      }
+
+      if (tbody) {
+        let rowsHtml = ``;
+        for (let i = 0; i < SCENES.length; i++) {
+          const sc = SCENES[i];
+          const entry = appState.scenes[String(sc.id)] || { solved: false, wrongVisited: [] };
+          const wrongArr = Array.isArray(entry.wrongVisited) ? entry.wrongVisited : [];
+          let wrongLabels = [];
+          for (let w = 0; w < wrongArr.length; w++) {
+            const idx = wrongArr[w];
+            if (sc.choices[idx]) wrongLabels.push(sc.choices[idx].feedbackTitle);
+          }
+          rowsHtml += `
+            <tr>
+              <td><strong>${escapeHtml(sc.title)}</strong></td>
+              <td>${entry.solved ? `<span class="badge is-primary">Completata</span>` : `<span class="badge">In attesa</span>`}</td>
+              <td>${wrongLabels.length ? escapeHtml(wrongLabels.join(` · `)) : `Nessuna risposta errata esplorata`}</td>
+            </tr>
+          `;
+        }
+        tbody.innerHTML = rowsHtml;
+      }
+    }
+
+    function countWrongExplored() {
+      let total = 0;
+      for (let i = 0; i < SCENES.length; i++) {
+        const entry = appState.scenes[String(SCENES[i].id)];
+        if (entry && Array.isArray(entry.wrongVisited)) {
+          total += entry.wrongVisited.length;
+        }
+      }
+      return total;
+    }
+
+    function renderCelebrationCard() {
+      const solvedCount = getSolvedCount();
+      const allDone = solvedCount === SCENES.length;
+      const chip = document.getElementById(`celebration-status-chip`);
+      const desc = document.getElementById(`celebration-desc`);
+      const btn = document.getElementById(`btn-home-celebrate`);
+      const confirmBox = document.getElementById(`home-confirmation-box`);
+      const masterGrid = document.getElementById(`master-levels-grid`);
+
+      if (allDone && !appState.level13Completed) {
+        appState.level13Completed = true;
+        appState.completedAt = new Date().toLocaleString(`it-IT`);
+      }
+
+      if (chip) {
+        chip.textContent = allDone ? `Livello 13 Completato · 5 / 5 Scene` : `In corso · ${solvedCount} / ${SCENES.length} Scene`;
+        chip.className = allDone ? `badge is-primary` : `badge`;
+      }
+      if (desc) {
+        desc.textContent = allDone
+          ? `Hai completato tutte le scene del Livello 13, ${getDisplayName()}! L’Apertura Continua è ora attiva: puoi celebrare la conclusione del percorso RO-DBT e salvare lo stato per il menu principale.`
+          : `Completa tutte e 5 le scene a fumetto del Livello 13 per sbloccare il sigillo conclusivo del percorso RO-DBT e registrare il completamento per il menu principale.`;
+      }
+      if (btn) {
+        btn.disabled = !allDone;
+      }
+
+      if (confirmBox) {
+        confirmBox.hidden = !appState.celebrationViewed;
+      }
+      if (masterGrid && appState.celebrationViewed) {
+        let pills = ``;
+        for (let i = 0; i < LEVEL_TITLES.length; i++) {
+          pills += `<div class="level-pill is-done"><i data-lucide="check" width="14" height="14" aria-hidden="true"></i><span>${escapeHtml(LEVEL_TITLES[i])}</span></div>`;
+        }
+        masterGrid.innerHTML = pills;
+        refreshIcons();
+      }
+    }
+
+    async function savePlayerName() {
+      const input = document.getElementById(`player-name-input`);
+      const statusEl = document.getElementById(`player-name-status`);
+      if (!input) return;
+      const clean = input.value.trim();
+      appState.playerName = clean;
+      await persistState();
+      renderPlayerBadge();
+      renderScenes();
+      renderClinicalArea();
+      renderCelebrationCard();
+      if (statusEl) {
+        statusEl.textContent = clean
+          ? `Nome «${clean}» salvato e sincronizzato con tutte le scene e l’Area Clinico.`
+          : `Nome rimosso: viene utilizzato l’appellativo predefinito.`;
+        statusEl.className = `status-note is-ok`;
+      }
+    }
+
+    async function selectChoice(sceneIdx, choiceIdx) {
+      const scene = SCENES[sceneIdx];
+      if (!scene) return;
+      const key = String(scene.id);
+      if (!appState.scenes[key]) {
+        appState.scenes[key] = { selectedIdx: null, wrongVisited: [], solved: false };
+      }
+      const entry = appState.scenes[key];
+      entry.selectedIdx = choiceIdx;
+
+      const choice = scene.choices[choiceIdx];
+      if (choice && choice.isCorrect) {
+        entry.solved = true;
+      } else if (choice && !choice.isCorrect) {
+        if (!Array.isArray(entry.wrongVisited)) entry.wrongVisited = [];
+        if (entry.wrongVisited.indexOf(choiceIdx) === -1) {
+          entry.wrongVisited.push(choiceIdx);
+        }
+      }
+
+      renderScenes();
+      renderJourneyStrip();
+      renderClinicalArea();
+      renderCelebrationCard();
+      await persistState();
+    }
+
+    function applyEnquiryPrompt(idx) {
+      const qEl = document.getElementById(`se-question`);
+      if (qEl && ENQUIRY_PROMPTS[idx]) {
+        qEl.value = ENQUIRY_PROMPTS[idx];
+        qEl.focus();
+      }
+    }
+
+    function updateTensionLabel(val) {
+      const disp = document.getElementById(`tension-value-display`);
+      if (disp) {
+        disp.textContent = `${val} / 5`;
+      }
+    }
+
+    function toggleSafetyCue(btn) {
+      if (!btn) return;
+      btn.classList.toggle(`is-active`);
+    }
+
+    async function handleReflectionSubmit(evt) {
+      if (evt && typeof evt.preventDefault === `function`) evt.preventDefault();
+
+      const incidentEl = document.getElementById(`se-incident`);
+      const questionEl = document.getElementById(`se-question`);
+      const valueEl = document.getElementById(`vg-value`);
+      const restEl = document.getElementById(`vg-rest-play`);
+      const goalEl = document.getElementById(`vg-goal`);
+      const dirEl = document.getElementById(`vg-direction`);
+      const sliderEl = document.getElementById(`tension-slider`);
+      const variesEl = document.getElementById(`varies-plan`);
+      const chipsContainer = document.getElementById(`social-safety-chips`);
+
+      const selectedCues = [];
+      if (chipsContainer) {
+        const activeBtns = chipsContainer.querySelectorAll(`.chip-btn.is-active`);
+        for (let i = 0; i < activeBtns.length; i++) {
+          const c = activeBtns[i].getAttribute(`data-cue`);
+          if (c) selectedCues.push(c);
+        }
+      }
+
+      appState.reflection = {
+        incident: incidentEl ? incidentEl.value.trim() : ``,
+        question: questionEl ? questionEl.value.trim() : ``,
+        value: valueEl ? valueEl.value : ``,
+        restPlay: restEl ? restEl.value : ``,
+        goal: goalEl ? goalEl.value.trim() : ``,
+        direction: dirEl ? dirEl.value : ``,
+        tension: sliderEl ? Number(sliderEl.value) : 2,
+        safetyCues: selectedCues,
+        variesPlan: variesEl ? variesEl.value.trim() : ``,
+        savedAt: new Date().toLocaleString(`it-IT`)
+      };
+
+      await persistState();
+      renderJourneyStrip();
+      renderReflectionForm();
+      renderClinicalArea();
+      return false;
+    }
+
+    function toggleClinicalArea() {
+      const panel = document.getElementById(`clinical-panel`);
+      const btn = document.getElementById(`clinical-toggle-btn`);
+      if (!panel || !btn) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      btn.setAttribute(`aria-expanded`, isHidden ? `true` : `false`);
+      btn.innerHTML = isHidden
+        ? `<i data-lucide="chevron-up" width="18" height="18" aria-hidden="true"></i><span>Chiudi Area Clinico</span>`
+        : `<i data-lucide="clipboard-list" width="18" height="18" aria-hidden="true"></i><span>Apri Area Clinico</span>`;
+      refreshIcons();
+    }
+
+    function csvEscape(val) {
+      const str = String(val === null || val === undefined ? `` : val);
+      return `"` + str.replace(/"/g, `""`) + `"`;
+    }
+
+    function exportReflectionsCSV() {
+      const formatEl = document.getElementById(`csv-format-select`);
+      const statusEl = document.getElementById(`export-status-msg`);
+      const sep = (formatEl && formatEl.value === `comma`) ? `,` : `;`;
+
+      const headers = [
+        `Data Esportazione`,
+        `Partecipante`,
+        `Livello`,
+        `Completamento Livello 13`,
+        `Scene Completate`,
+        `Approfondimenti Ipercontrollo Esplorati`,
+        `Self-Enquiry Situazione (Edge)`,
+        `Self-Enquiry Domanda`,
+        `Valore Guida (Table 3.1)`,
+        `Riposo e Gioco (Rest & Play)`,
+        `Obiettivo Valoriale 30gg`,
+        `Direzione Valori`,
+        `Tensione Corporea (1-5)`,
+        `Segnali Sicurezza Sociale (W5.1)`,
+        `Piano VARIEs (H6.2)`
+      ];
+
+      const wrongNotes = [];
+      for (let i = 0; i < SCENES.length; i++) {
+        const sc = SCENES[i];
+        const entry = appState.scenes[String(sc.id)];
+        if (entry && Array.isArray(entry.wrongVisited) && entry.wrongVisited.length) {
+          const titles = [];
+          for (let j = 0; j < entry.wrongVisited.length; j++) {
+            const cIdx = entry.wrongVisited[j];
+            if (sc.choices[cIdx]) titles.push(sc.choices[cIdx].feedbackTitle);
+          }
+          wrongNotes.push(`Scena ${sc.id}: ${titles.join(` / `)}`);
+        }
+      }
+
+      const r = appState.reflection || {};
+      const row = [
+        new Date().toLocaleString(`it-IT`),
+        getDisplayName(),
+        `Livello 13 - Conclusione e Apertura Continua`,
+        appState.level13Completed ? `Completato` : `In corso`,
+        `${getSolvedCount()} / ${SCENES.length}`,
+        wrongNotes.length ? wrongNotes.join(` | `) : `Nessuno`,
+        r.incident || ``,
+        r.question || ``,
+        r.value || ``,
+        r.restPlay || ``,
+        r.goal || ``,
+        r.direction || ``,
+        r.tension || 2,
+        Array.isArray(r.safetyCues) ? r.safetyCues.join(` | `) : ``,
+        r.variesPlan || ``
+      ];
+
+      const csvBody =
+        `\uFEFF` +
+        headers.map(csvEscape).join(sep) +
+        `\r\n` +
+        row.map(csvEscape).join(sep) +
+        `\r\n`;
+
+      const safeSlug = getDisplayName().toLowerCase().replace(/[^a-z0-9]+/g, `_`).replace(/^_|_$/g, ``) || `paziente`;
+      const filename = `ro_dbt_livello13_${safeSlug}.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvBody,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([csvBody], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      if (statusEl) {
+        statusEl.textContent = `Esportato file «${filename}» (${sep === `;` ? `separatore ;` : `separatore ,`}). Pronto per Excel e Google Sheets.`;
+        statusEl.className = `status-note is-ok`;
+      }
+    }
+
+    async function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i><span>Conferma azzeramento</span>`;
+        refreshIcons();
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Azzera progressi Livello 13</span>`;
+
+      appState.scenes = {};
+      appState.level13Completed = false;
+      appState.completedAt = ``;
+      appState.celebrationViewed = false;
+      appState.reflection = {
+        incident: ``,
+        question: ``,
+        value: `Connessione sociale autentica`,
+        restPlay: `Sì, ho pianificato momenti di riposo e gioco`,
+        goal: ``,
+        direction: `Più vicino ai miei valori`,
+        tension: 2,
+        safetyCues: [],
+        variesPlan: ``,
+        savedAt: ``
+      };
+
+      await persistState();
+      renderJourneyStrip();
+      renderScenes();
+      renderReflectionForm();
+      renderClinicalArea();
+      renderCelebrationCard();
+      refreshIcons();
+
+      const statusEl = document.getElementById(`export-status-msg`);
+      if (statusEl) {
+        statusEl.textContent = `Progressi del Livello 13 azzerati. Il nome partecipante è stato mantenuto.`;
+        statusEl.className = `status-note`;
+      }
+    }
+
+    async function celebrateAndReturnHome() {
+      appState.level13Completed = true;
+      appState.celebrationViewed = true;
+      if (!appState.completedAt) {
+        appState.completedAt = new Date().toLocaleString(`it-IT`);
+      }
+      await persistState();
+      renderJourneyStrip();
+      renderClinicalArea();
+      renderCelebrationCard();
+
+      const confirmBox = document.getElementById(`home-confirmation-box`);
+      if (confirmBox && typeof confirmBox.scrollIntoView === `function`) {
+        confirmBox.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              scenes: saved.scenes && typeof saved.scenes === `object` ? saved.scenes : {},
+              reflection: saved.reflection && typeof saved.reflection === `object`
+                ? { ...appState.reflection, ...saved.reflection }
+                : appState.reflection
+            };
+          }
+        } catch (err) {
+          // Proceed cleanly with default state
+        }
+      }
+
+      renderPlayerBadge();
+      renderJourneyStrip();
+      renderScenes();
+      renderReflectionForm();
+      renderClinicalArea();
+      renderCelebrationCard();
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

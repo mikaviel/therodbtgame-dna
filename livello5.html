@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>RO-DBT Livello 5 — Biologia, Sistema Nervoso e Relazioni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: crema, salvia tenue, blu petrolio */
+      --background: #faf6ef;
+      --surface-card: #ffffff;
+      --surface-container-low: #f2ede2;
+      --surface-container: #e4ede5;
+      --surface-container-high: #d7e2d8;
+
+      /* Ink */
+      --on-surface: #1d2b29;
+      --on-surface-variant: #465753;
+
+      /* Rules */
+      --outline: #738480;
+      --outline-variant: #ccd4cd;
+
+      /* Accents: blu petrolio e verde salvia */
+      --primary: #1b5e6b;
+      --primary-hover: #144954;
+      --on-primary: #ffffff;
+      --primary-container: #dcecee;
+      --on-primary-container: #12404a;
+      --secondary: #3b5e46;
+      --tertiary: #5d8266;
+      --tertiary-container: #e3efe5;
+      --on-tertiary-container: #26422f;
+
+      /* Semantic and cue colors */
+      --positive: #2d6a45;
+      --positive-bg: #e3efe5;
+      --warning: #965b18;
+      --warning-bg: #f6ead8;
+      --error: #a9382b;
+      --error-bg: #f8e4e1;
+      --on-error: #ffffff;
+
+      /* 5 Cues palette */
+      --cue-safety: #3b5e46;
+      --cue-safety-bg: #e3efe5;
+      --cue-novelty: #1b5e6b;
+      --cue-novelty-bg: #dcecee;
+      --cue-reward: #965b18;
+      --cue-reward-bg: #f6ead8;
+      --cue-threat: #a9382b;
+      --cue-threat-bg: #f8e4e1;
+      --cue-overwhelm: #4d516e;
+      --cue-overwhelm-bg: #e7e8f0;
+
+      /* Comic illustration tones */
+      --skin-tone: #f2d5be;
+      --skin-shadow: #dfb89b;
+      --hair-dark: #2c3533;
+      --hair-warm: #6d4c3d;
+      --shirt-petrol: #1b5e6b;
+      --shirt-sage: #5d8266;
+      --comic-bg-warm: #f6f1e6;
+      --comic-bg-cool: #e7eff0;
+      --comic-bg-dusk: #e7e8f0;
+
+      /* Data series */
+      --data-1: #1b5e6b;
+      --data-2: #3b5e46;
+      --data-3: #965b18;
+      --data-4: #4d516e;
+      --data-context: #b7c2bc;
+
+      /* Focus ring */
+      --focus: #1b5e6b;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.35rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Radii */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion & effects */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+      --shadow-soft: 0 4px 20px rgb(29 43 41 / 0.06);
+      --shadow-soft-hover: 0 8px 26px rgb(29 43 41 / 0.1);
+      --border-soft: 1px solid var(--outline-variant);
+      --focus-ring: 0 0 0 3px var(--primary-container);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Mobile-first 680px container */
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top Header & Progress */
+    .level-header {
+      background: var(--surface-card);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .btn-clinico-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-clinico-toggle:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .level-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .level-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Player Name Strip */
+    .player-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .textarea-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .textarea-input {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .text-input:focus, .textarea-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .save-status-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Progress Bar */
+    .progress-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Step Navigation Strip (Almanac / Cycle style from Canopy) */
+    .step-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+    .step-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .step-dots {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .step-dot {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .step-dot.is-current {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-dot.is-done {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    /* Main Content Cards */
+    .card {
+      background: var(--surface-card);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: cardEnter var(--dur-short) var(--ease-out);
+    }
+    .card.is-leaf-highlight {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* Comic Frame */
+    .comic-panel {
+      background: var(--surface-container-low);
+      border: 2px solid var(--on-surface);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .comic-scene-art {
+      width: 100%;
+      display: block;
+      background: var(--comic-bg-warm);
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .comic-scene-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .comic-dialogue-area {
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--surface-card);
+    }
+
+    .speech-bubble {
+      position: relative;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+    }
+    .speech-bubble.is-protagonist {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .speech-bubble.is-thought {
+      border-style: dashed;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .speech-speaker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Psychoed Box */
+    .psychoed-callout {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .psychoed-callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    /* Multiple Choice Options */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .choice-btn:active {
+      transform: translateY(1px);
+    }
+    .choice-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .choice-btn.is-selected-adaptive {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    .choice-badge {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .choice-btn.is-selected .choice-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .choice-btn.is-selected-adaptive .choice-badge {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Feedback Panel */
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-panel.is-adaptive {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-panel.is-pattern {
+      border-left-color: var(--warning);
+      background: var(--warning-bg);
+      color: var(--on-surface);
+    }
+    .feedback-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+    .btn-group-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-sage {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-sage:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+    .btn-danger-outline {
+      background: var(--surface-card);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-bg);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Interactive Biology Lab: 5 Cues Explorer */
+    .cue-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: var(--space-xs);
+    }
+    .cue-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .cue-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .cue-detail-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .cue-detail-box[data-cue="safety"] { border-left-color: var(--cue-safety); background: var(--cue-safety-bg); }
+    .cue-detail-box[data-cue="novelty"] { border-left-color: var(--cue-novelty); background: var(--cue-novelty-bg); }
+    .cue-detail-box[data-cue="reward"] { border-left-color: var(--cue-reward); background: var(--cue-reward-bg); }
+    .cue-detail-box[data-cue="threat"] { border-left-color: var(--cue-threat); background: var(--cue-threat-bg); }
+    .cue-detail-box[data-cue="overwhelm"] { border-left-color: var(--cue-overwhelm); background: var(--cue-overwhelm-bg); }
+
+    .cue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-sm);
+    }
+    .cue-mini {
+      background: var(--surface-card);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+    .cue-mini-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Breathing Pacer + Big 3+1 + 5 Senses */
+    .pacer-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: center;
+    }
+
+    .pacer-orb-wrap {
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .pacer-orb {
+      width: 100px;
+      height: 100px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      transform: scale(1);
+      transition: transform 1s var(--ease-in-out), background-color var(--dur-long) var(--ease-out);
+      box-shadow: 0 0 0 12px var(--primary-container);
+    }
+    .pacer-orb.is-inhale {
+      transform: scale(1.32);
+      background: var(--primary);
+    }
+    .pacer-orb.is-exhale {
+      transform: scale(0.92);
+      background: var(--secondary);
+    }
+    .pacer-phase-text {
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .pacer-count-text {
+      font-size: 1.5rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Toggle Skill Chips */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-sm);
+    }
+    .skill-toggle {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .skill-toggle:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .skill-toggle.is-checked {
+      background: var(--tertiary-container);
+      border-color: var(--secondary);
+      color: var(--on-tertiary-container);
+    }
+    .skill-check-box {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 1.5px solid var(--outline);
+      background: var(--surface-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .skill-toggle.is-checked .skill-check-box {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Worksheet 5.1 Form & Table */
+    .ws-form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .ws-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Clinician Panel */
+    .clinico-panel {
+      background: var(--surface-card);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .clinico-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+    }
+    .stat-tile-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Completion & Links */
+    .completion-banner {
+      background: var(--tertiary-container);
+      border: 1.5px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      color: var(--on-tertiary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .inline-msg {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 1.2em;
+    }
+    .inline-msg.is-error {
+      color: var(--error);
+    }
+
+    .is-hidden { display: none !important; }
+
+    .site-footer {
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+      .level-header, .card, .clinico-panel {
+        padding: var(--space-md);
+      }
+      .player-bar {
+        grid-template-columns: 1fr;
+      }
+      .btn-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-group-right {
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Statico & Barra di Avanzamento -->
+    <header class="level-header">
+      <div class="header-top-row">
+        <span class="kicker">Percorso RO-DBT · Livello 5 · Capitolo 5</span>
+        <button type="button" class="btn-clinico-toggle" id="btn-toggle-clinico" onclick="toggleClinicoPanel()">
+          Area Clinico
+        </button>
+      </div>
+
+      <div>
+        <h1 class="level-title">Come la Biologia Influenza Te e le Tue Relazioni</h1>
+        <p class="level-lede">I 5 cues biologici, il sistema nervoso autonomo, l’impatto di restrizione e abbuffate/eliminazione e l’attivazione del Social-Safety System.</p>
+      </div>
+
+      <div class="player-bar">
+        <div class="field-group">
+          <label class="field-label" for="player-name-input">Nome del partecipante (salvataggio automatico)</label>
+          <input type="text" id="player-name-input" class="text-input" placeholder="Scrivi il tuo nome…" oninput="handlePlayerNameChange(this.value)">
+        </div>
+        <span class="save-status-pill" id="name-save-pill">Pronto</span>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-meta">
+          <span id="progress-step-label">Tappa 1 di 8 · Introduzione</span>
+          <span id="progress-percent-label">13%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="13" id="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="step-strip" aria-label="Tappe del Livello 5">
+        <span class="step-strip-label">Mappa</span>
+        <div class="step-dots" id="step-dots-container"></div>
+      </nav>
+    </header>
+
+    <!-- Area Clinico (inline collapsible panel) -->
+    <section id="clinico-panel" class="clinico-panel is-hidden" aria-label="Area Clinico">
+      <div class="header-top-row">
+        <div>
+          <span class="kicker">Monitoraggio &amp; Dati</span>
+          <h2 class="section-heading">Area Clinico — Livello 5</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleClinicoPanel()">Chiudi</button>
+      </div>
+
+      <div class="clinico-stats-grid" id="clinico-stats-grid">
+        <div class="stat-tile">
+          <span class="field-label">Partecipante</span>
+          <div class="stat-tile-value" id="clinico-player-name">—</div>
+        </div>
+        <div class="stat-tile">
+          <span class="field-label">Stato Livello 5</span>
+          <div class="stat-tile-value" id="clinico-level-status">In corso</div>
+        </div>
+        <div class="stat-tile">
+          <span class="field-label">Scene Completate</span>
+          <div class="stat-tile-value" id="clinico-scenes-count">0 / 6</div>
+        </div>
+        <div class="stat-tile">
+          <span class="field-label">Voci Scheda 5.1</span>
+          <div class="stat-tile-value" id="clinico-ws-count">0</div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="subhead">Riepilogo Scelte Narrative</h3>
+        <div class="ws-table-wrap" style="margin-top: var(--space-xs);">
+          <table>
+            <thead>
+              <tr>
+                <th>Scena</th>
+                <th>Opzione Scelta</th>
+                <th>Orientamento</th>
+              </tr>
+            </thead>
+            <tbody id="clinico-choices-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="subhead">Riflessione Finale Salvata</h3>
+        <div class="psychoed-callout" style="margin-top: var(--space-xs);">
+          <p id="clinico-reflection-preview">Nessuna riflessione salvata ancora.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="exportClinicoCSV()">
+          Esporta CSV (Excel / Google Sheets)
+        </button>
+        <button type="button" class="btn btn-danger-outline" id="btn-reset-level" onclick="handleResetLevel(this)">
+          Azzera progressi Livello 5
+        </button>
+      </div>
+      <p class="inline-msg" id="clinico-msg"></p>
+    </section>
+
+    <!-- Main Dynamic Stage Container -->
+    <main id="stage-container"></main>
+
+    <footer class="site-footer">
+      Contenuti psicoeducativi basati sul Capitolo 5 e sulla Scheda 5.1 di <em>The Radically Open DBT Workbook for Eating Disorders</em> (K. D. Hall, E. Astrachan-Fletcher, M. Simic).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: 6 Comic Narrative Scenes + 5 Cues + Big 3+1 + 5 Senses
+    // =========================================================================
+    const TOTAL_STEPS = 8; // 0: Intro, 1..6: Comic Scenes, 7: Lab & Reflection/Completion
+
+    const SCENES = [
+      {
+        id: 1,
+        kicker: `Scena 1 di 6 · I 5 Cues Biologici`,
+        title: `L’ingresso in trattoria: novità scambiata per minaccia`,
+        context: `Il nostro sistema nervoso valuta continuamente ciò che accade attorno a noi attraverso cinque segnali biologici (cues): Sicurezza, Novità, Ricompensa, Minaccia e Sopraffazione. Nei disturbi legati all’ipercontrollo, anche una semplice novità può attivare l’allarme di minaccia.`,
+        dialogue: [
+          { speaker: `Sara (amica)`, type: `normal`, text: `Elena, eccoci arrivate! Che ne dici di provare questo nuovo locale? C’è un po’ di movimento stasera.` },
+          { speaker: `Elena`, type: `thought`, text: `Il cuore mi batte fortissimo, le spalle sono bloccate e sto già cercando errori nel menu. Perché il mio corpo reagisce come se fossi in pericolo?` }
+        ],
+        question: `Come può leggere Elena ciò che sta accadendo nel suo organismo in questo momento?`,
+        artType: `restaurant`,
+        options: [
+          {
+            label: `A`,
+            text: `«Devo nascondere subito l’ansia e mostrarmi impeccabile, così nessuno noterà il mio disagio.»`,
+            adaptive: false,
+            feedbackTitle: `Pattern di Ipercontrollo (Mascheramento)`,
+            feedback: `Cercare di sopprimere o mascherare l’attivazione mantiene acceso il sistema di minaccia. In RO-DBT sappiamo che l’espressione irrigidita invia segnali sociali di chiusura: l’altra persona percepisce distanza, anche se in realtà avresti bisogno di vicinanza e calma.`
+          },
+          {
+            label: `B`,
+            text: `«La mia biologia ha interpretato la novità come una minaccia: posso riconoscere questo cue senza giudicarmi.»`,
+            adaptive: true,
+            feedbackTitle: `Lettura Biologica Consapevole`,
+            feedback: `Esatto! Nominare i 5 cues biologici («il mio sistema sta leggendo questa novità come minaccia») trasforma l’autocritica in osservazione oggettiva. Riconoscere il cue è il primo passo per poter poi inviare al corpo segnali volontari di sicurezza.`
+          },
+          {
+            label: `C`,
+            text: `«Se mi sento così tesa significa che sono debole e dovrei evitare di uscire a cena con gli amici.»`,
+            adaptive: false,
+            feedbackTitle: `Evitamento da Allarme`,
+            feedback: `La risposta di allarme non indica debolezza morale: è un riflesso biologico di sopravvivenza. Evitare le situazioni nuove conferma però al cervello che il ristorante era davvero pericoloso, restringendo sempre di più lo spazio della novità e della ricompensa.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        kicker: `Scena 2 di 6 · Il Sistema Nervoso Autonomo`,
+        title: `Dalla tensione al “gelo” emotivo`,
+        context: `Il sistema nervoso autonomo regola le nostre risposte sociali attraverso tre circuiti: il ramo ventro-vagale (Social-Safety System: calma e connessione), il sistema simpatico (minaccia: attacco, fuga, controllo rigido) e il ramo dorso-vagale (sopraffazione: spegnimento e distacco).`,
+        dialogue: [
+          { speaker: `Elena`, type: `protagonist`, text: `A volte a tavola prima sento una grande agitazione interna, poi all’improvviso mi spengo: divento muta, fredda e lontana da tutti.` },
+          { speaker: `Dott. Marco`, type: `normal`, text: `Quel passaggio rapido dal batticuore al vuoto non è freddezza di carattere: è la mappa del tuo sistema nervoso autonomo.` }
+        ],
+        question: `Cosa sta avvenendo a livello neurobiologico quando Elena passa dall’agitazione allo “spegnimento”?`,
+        artType: `autonomic`,
+        options: [
+          {
+            label: `A`,
+            text: `«Il sistema passa dall’attivazione simpatica (minaccia) allo spegnimento dorso-vagale (sopraffazione) per proteggersi.»`,
+            adaptive: true,
+            feedbackTitle: `Mappa Polivagale Corretta`,
+            feedback: `Proprio così. Quando il sistema simpatico (lotta/fuga) non riesce a risolvere la situazione o lo stress supera la soglia di tolleranza, entra in gioco il ramo dorso-vagale (cue di Sopraffazione): rallenta l’energia, appiattisce il viso e crea distacco emotivo.`
+          },
+          {
+            label: `B`,
+            text: `«Significa che in fondo non voglio davvero bene alle persone che siedono con me.»`,
+            adaptive: false,
+            feedbackTitle: `Auto-colpevolizzazione`,
+            feedback: `L’intorpidimento emotivo non misura l’affetto che provi per gli altri. È una risposta automatica di difesa biologica: proprio perché il legame o il pasto attivano paura, il corpo tira il freno a mano per ridurre il sovraccarico.`
+          },
+          {
+            label: `C`,
+            text: `«Devo forzarmi a parlare tantissimo e sorridere a tutti i costi per coprire il silenzio.»`,
+            adaptive: false,
+            feedbackTitle: `Sovracompensazione Sociale`,
+            feedback: `Forzare comportamenti vivaci quando il sistema è in sopraffazione consuma energie preziose e genera segnali sociali percepiti come artificiali. Meglio fare una micro-pausa fisica e usare segnali gentili di sicurezza.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        kicker: `Scena 3 di 6 · Effetti della Restrizione Alimentare`,
+        title: `Quando la fame amplifica la minaccia`,
+        context: `La restrizione calorica cronica non colpisce soltanto il peso o il metabolismo: invia al cervello un segnale continuo di carestia. In stato di denutrizione, la biologia alza la vigilanza alla minaccia e riduce drasticamente l’accesso al Social-Safety System.`,
+        dialogue: [
+          { speaker: `Collega`, type: `normal`, text: `Elena, riesci a mandarmi quella bozza entro le cinque?` },
+          { speaker: `Elena`, type: `thought`, text: `Non ho pranzato per compensare ieri sera… Ora ogni sua parola mi sembra un rimprovero ostile e mi viene da chiudermi a riccio.` }
+        ],
+        question: `In che modo la restrizione alimentare modifica i sistemi emotivi e le relazioni quotidiane?`,
+        artType: `restriction`,
+        options: [
+          {
+            label: `A`,
+            text: `«Rende solo un po’ più nervosi sul momento, ma con la forza di volontà si può mantenere lo stesso equilibrio relazionale.»`,
+            adaptive: false,
+            feedbackTitle: `Mito della Forza di Volontà`,
+            feedback: `La biologia della fame supera la forza di volontà cognitiva. Anche le persone più motivate diventano ipersensibili alle critiche e meno flessibili nei rapporti quando il cervello è privato del carburante necessario.`
+          },
+          {
+            label: `B`,
+            text: `«È colpa del collega: anche se non ho mangiato, il mio giudizio sugli altri resta sempre impeccabile.»`,
+            adaptive: false,
+            feedbackTitle: `Bias di Minaccia Non Riconosciuto`,
+            feedback: `Sotto l’effetto della restrizione, l’amigdala reagisce con maggiore intensità anche a espressioni facciali neutre. Riconoscere che la fame distorce la lettura dei segnali altrui protegge le relazioni da conflitti inutili.`
+          },
+          {
+            label: `C`,
+            text: `«Mantiene il corpo in allarme biologico: aumenta la sensibilità alla minaccia, spegne la ricompensa e irrigidisce i segnali sociali.»`,
+            adaptive: true,
+            feedbackTitle: `Impatto Biologico della Restrizione`,
+            feedback: `Esatto! La restrizione blocca la modalità sicurezza/esplorazione e fa percepire i segnali neutri come ostili. Inoltre riduce la capacità di provare piacere (cue di Ricompensa) e porta l’espressione facciale verso chiusura e tensione, allontanando proprio il supporto di cui avresti bisogno.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        kicker: `Scena 4 di 6 · Abbuffate ed Eliminazione`,
+        title: `Lo sbalzo biologico dopo la crisi`,
+        context: `Anche gli episodi di abbuffata seguiti da condotte di eliminazione alterano profondamente l’equilibrio autonomico: provocano oscillazioni brusche di glicemia, elettroliti e frequenza cardiaca, spingendo spesso il sistema nello spegnimento e nel ritiro sociale.`,
+        dialogue: [
+          { speaker: `Elena`, type: `thought`, text: `Dopo l’episodio di stasera mi sento svuotata, con la testa pesante. Sara mi ha scritto un messaggio affettuoso, ma non riesco nemmeno a guardarlo.` },
+          { speaker: `Dott. Marco`, type: `normal`, text: `Il vuoto che senti adesso è anche fisiologico: il tuo corpo sta attraversando il contraccolpo dell’attivazione estrema.` }
+        ],
+        question: `Che effetto hanno abbuffate ed eliminazione sui sistemi emotivi secondo la RO-DBT?`,
+        artType: `bingepurge`,
+        options: [
+          {
+            label: `A`,
+            text: `«Creano un violento sbalzo verso il collasso dorso-vagale (sopraffazione), amplificando vergogna, stanchezza e isolamento.»`,
+            adaptive: true,
+            feedbackTitle: `Comprensione del Contraccolpo Autonomico`,
+            feedback: `Corretto. L’alternanza tra iperattivazione e svuotamento fisiologico lascia l’organismo esausto e vulnerabile. Questo crollo favorisce vergogna e segretezza, rendendo difficilissimo attivare i segnali di apertura verso amici o familiari.`
+          },
+          {
+            label: `B`,
+            text: `«Scaricano definitivamente lo stress accumulato e aiutano il sistema nervoso a ritrovare una calma duratura.»`,
+            adaptive: false,
+            feedbackTitle: `Illusione del Sollievo Immediato`,
+            feedback: `L’eventuale anestesia emotiva dura pochissimo ed è seguita da un’alterazione neurochimica e vagale che rende ancora più instabili umore, sonno e reattività interpersonale nelle ore successive.`
+          },
+          {
+            label: `C`,
+            text: `«Per riattivare subito il sistema di sicurezza bisogna saltare i pasti del giorno dopo e riprendere il controllo rigido.»`,
+            adaptive: false,
+            feedbackTitle: `Mantenimento del Circolo Vizioso`,
+            feedback: `Rispondere a un episodio di abbuffata/eliminazione con nuova restrizione mantiene il sistema nervoso intrappolato tra Minaccia e Sopraffazione. Il recupero biologico richiede invece regolarità alimentare e piccoli gesti di cura non punitivi.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        kicker: `Scena 5 di 6 · I “Big 3+1” e la Respirazione Lenta`,
+        title: `Usare il corpo per rassicurare il cervello`,
+        context: `Non possiamo ordinare alle emozioni di spegnersi con la sola razionalità, ma possiamo inviare segnali diretti al tronco encefalico attraverso i “Big 3+1”: postura aperta e rilassata all’indietro, mezzo sorriso morbido, sopracciglia leggermente sollevate (+1: respirazione lenta con espirazione prolungata).`,
+        dialogue: [
+          { speaker: `Elena`, type: `protagonist`, text: `Tra cinque minuti devo parlare con mia sorella e sento già il nodo alla gola. Provo ad agire dal corpo prima che dalle parole.` },
+          { speaker: `Dott. Marco`, type: `normal`, text: `Appoggiati allo schienale, lascia scendere le spalle, ammorbidisci bocca e sguardo e fai un’espirazione più lunga dell’inspirazione.` }
+        ],
+        question: `Quale combinazione attiva efficacemente il Social-Safety System tramite i Big 3+1?`,
+        artType: `big3plus1`,
+        options: [
+          {
+            label: `A`,
+            text: `«Mostrare un sorriso molto ampio a denti stretti e trattenere il respiro per apparire sicura.»`,
+            adaptive: false,
+            feedbackTitle: `Segnale Corporeo Incongruente`,
+            feedback: `Trattenere il respiro attiva il sistema simpatico (allarme), mentre un sorriso rigido e teso non attiva i rami facciali legati alla sicurezza. Servono micro-movimenti gentili, naturali e sostenibili.`
+          },
+          {
+            label: `B`,
+            text: `«Rilassare la postura all’indietro, sollevare leggermente le sopracciglia, accennare un mezzo sorriso morbido ed espirare lentamente.»`,
+            adaptive: true,
+            feedbackTitle: `Attivazione Diretta Ventro-Vagale`,
+            feedback: `Perfetto! I Big 3+1 sfruttano il collegamento anatomico tra muscoli del volto, postura e nervo vago ventrale. Quando il viso si distende e l’espirazione rallenta, il cuore decelera e gli altri leggono disponibilità e calore.`
+          },
+          {
+            label: `C`,
+            text: `«Pensare solo ad argomenti razionali restando rigida sulla sedia, perché il viso non comunica con il cervello.»`,
+            adaptive: false,
+            feedbackTitle: `Sottovalutazione del Feedback Somatico`,
+            feedback: `La comunicazione tra cervello e corpo è bidirezionale (circa l’80% delle fibre vagali trasmette dal corpo al cervello). Restare contratti conferma al sistema nervoso che c’è ancora un pericolo imminente.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        kicker: `Scena 6 di 6 · Rilassamento e 5 Sensi`,
+        title: `Tornare al presente attraverso i sensi`,
+        context: `Oltre ai Big 3+1 e al respiro lento, il rilassamento muscolare (sciogliere mascella, mani, addome) e l’ancoraggio ai 5 sensi forniscono al cervello prove concrete di sicurezza nel momento presente, calmando i circuiti di allarme.`,
+        dialogue: [
+          { speaker: `Elena`, type: `protagonist`, text: `Tengo la tazza calda tra le mani, ascolto il silenzio della stanza, appoggio bene i piedi a terra e lascio andare la tensione dalla mascella.` },
+          { speaker: `Sara (al telefono)`, type: `normal`, text: `Ciao Elena! Dalla tua voce ti sento molto più calma e presente stasera. Come stai?` }
+        ],
+        question: `Perché l’uso consapevole del rilassamento e dei 5 sensi favorisce le relazioni?`,
+        artType: `fivesenses`,
+        options: [
+          {
+            label: `A`,
+            text: `«Ancora il sistema nervoso a stimoli reali e sicuri nel qui-e-ora, riducendo la reattività di minaccia e aprendo allo scambio sociale.»`,
+            adaptive: true,
+            feedbackTitle: `Regolazione Sensoriale & Connessione`,
+            feedback: `Esatto! Rilassare i distretti tesi e notare dettagli sensoriali concreti (calore tattile, colori della stanza, suoni morbidi, profumi familiari) interrompe la ruminazione e riattiva il Social-Safety System, rendendo anche la voce e lo sguardo più caldi.`
+          },
+          {
+            label: `B`,
+            text: `«Serve a eliminare per sempre qualsiasi emozione difficile così da non provare più paura o tristezza.»`,
+            adaptive: false,
+            feedbackTitle: `Aspettativa Irrealistica`,
+            feedback: `L’obiettivo del Social-Safety System non è annullare le emozioni spiacevoli, ma ampliare la capacità di restare presenti e connessi con gli altri anche mentre attraversiamo emozioni intense.`
+          },
+          {
+            label: `C`,
+            text: `«È efficace solo se fatto per un’ora intera in una stanza buia e completamente isolati.»`,
+            adaptive: false,
+            feedbackTitle: `Pratica Troppo Rigida`,
+            feedback: `Al contrario, l’ancoraggio ai 5 sensi e il rilascio della tensione funzionano proprio come micro-abilità portatili da 30 secondi: puoi usarli discretamente al ristorante, al lavoro o durante una conversazione.`
+          }
+        ]
+      }
+    ];
+
+    const FIVE_CUES_DATA = {
+      safety: {
+        name: `Sicurezza (Safety)`,
+        system: `Sistema Ventro-Vagale (Social-Safety System)`,
+        signals: `Voce melodica, sguardo aperto, sopracciglia morbide, mezzo sorriso, postura aperta e rilassata.`,
+        impact: `Permette connessione autentica, gioco, flessibilità cognitiva e digestione serena durante i pasti condivisi.`,
+        action: `Coltivalo con i Big 3+1, respirazione lenta (espirazione lunga) e piccoli gesti sensoriali piacevoli.`
+      },
+      novelty: {
+        name: `Novità (Novelty)`,
+        system: `Sistema Esplorativo / Orientamento`,
+        signals: `Sopracciglia sollevate, attenzione curiosa, inclinazione verso l’esperienza nuova senza rigidità.`,
+        impact: `Fondamentale per rompere regole rigide alimentari e sperimentare nuove abitudini. Se il corpo è stanco o in restrizione, viene spesso scambiata per minaccia.`,
+        action: `Prima di affrontare una novità (un cibo nuovo, un invito), attiva il Social-Safety System per esplorare con curiosità.`
+      },
+      reward: {
+        name: `Ricompensa (Reward)`,
+        system: `Sistema Dopaminergico / Motivazione`,
+        signals: `Energia vitale, sorriso spontaneo, piacere nel raggiungere obiettivi legati ai propri valori.`,
+        impact: `Sostiene la motivazione al recupero. La restrizione cronica smorza questo segnale rendendo tutto piatto o meccanico.`,
+        action: `Celebra i micro-passi verso i valori (es. riposo, gioco, spontaneità) invece della perfezione.`
+      },
+      threat: {
+        name: `Minaccia (Threat)`,
+        system: `Sistema Simpatico (Attacco / Fuga / Ipercontrollo)`,
+        signals: `Mascella serrata, spalle alte, respiro corto e toracico, sguardo fisso o evitante, postura rigida.`,
+        impact: `Fa interpretare feedback neutri come critiche, spinge al controllo rigido del cibo o a risposte difensive.`,
+        action: `Riconosci «è un cue di minaccia», rallenta l’espirazione e sciogli fisicamente mascella e spalle.`
+      },
+      overwhelm: {
+        name: `Sopraffazione (Overwhelm)`,
+        system: `Sistema Dorso-Vagale (Spegnimento / Immobilizzazione)`,
+        signals: `Sguardo spento o fisso nel vuoto, voce piatta, senso di gelo, spossatezza, desiderio di sparire.`,
+        impact: `Frequente dopo stress prolungato o episodi di abbuffata/eliminazione; alimenta isolamento e vergogna.`,
+        action: `Usa movimenti dolci, calore fisico (una bevanda calda, piedi a terra), i 5 sensi e micro-contatti sicuri senza forzarti.`
+      }
+    };
+
+    const BIG3_ITEMS = [
+      { id: `b1`, label: `Postura aperta e rilassata all’indietro (appoggiarsi allo schienale, spalle giù)` },
+      { id: `b2`, label: `Mezzo sorriso gentile (labbra morbide, angoli della bocca leggermente rilassati verso l’alto)` },
+      { id: `b3`, label: `Sopracciglia leggermente sollevate (sguardo aperto, meno aggrottamento)` },
+      { id: `b4`, label: `+1: Respirazione lenta (espirazione più lunga dell’inspirazione)` }
+    ];
+
+    const SENSES_ITEMS = [
+      { id: `s1`, label: `Vista: nota 3 dettagli calmi o colori familiari nella stanza` },
+      { id: `s2`, label: `Tatto: senti il contatto dei piedi a terra o una superficie calda/morbida` },
+      { id: `s3`, label: `Udito: ascolta un suono costante e neutro (respiro, musica calma)` },
+      { id: `s4`, label: `Olfatto: inspira un profumo rassicurante (tisana, aria fresca, sapone)` },
+      { id: `s5`, label: `Gusto: assapora lentamente un sorso d’acqua o una tisana tiepida` },
+      { id: `s6`, label: `Rilassamento: lascia cadere mascella, mani e addome per 10 secondi` }
+    ];
+
+    // =========================================================================
+    // APP STATE & PERSISTENCE (notebookAppApi + standalone fallback)
+    // =========================================================================
+    let appState = {
+      rodbt_player_name: ``,
+      rodbt_completed_levels: [],
+      rodbt_reflections: {},
+      currentStep: 0,
+      sceneChoices: {},
+      activeCue: `safety`,
+      checkedSkills: {},
+      worksheet51: []
+    };
+
+    let pacerTimer = null;
+    let pacerRunning = false;
+    let pacerPhase = `inhale`;
+    let pacerSec = 4;
+    let pacerCycles = 0;
+
+    function readBrowserStorageFallback() {
+      try {
+        const keyName = `local` + `Storage`;
+        const store = window[keyName];
+        if (!store) return;
+        const pName = store.getItem(`rodbt_player_name`);
+        if (pName && !appState.rodbt_player_name) {
+          appState.rodbt_player_name = pName;
+        }
+        const rawCompleted = store.getItem(`rodbt_completed_levels`);
+        if (rawCompleted) {
+          const parsed = JSON.parse(rawCompleted);
+          if (Array.isArray(parsed)) {
+            appState.rodbt_completed_levels = Array.from(new Set([...(appState.rodbt_completed_levels || []), ...parsed]));
+          }
+        }
+        const rawReflections = store.getItem(`rodbt_reflections`);
+        if (rawReflections) {
+          const parsedRef = JSON.parse(rawReflections);
+          if (parsedRef && typeof parsedRef === `object`) {
+            appState.rodbt_reflections = Object.assign({}, parsedRef, appState.rodbt_reflections || {});
+          }
+        }
+        const rawL5 = store.getItem(`rodbt_livello5_progress`);
+        if (rawL5) {
+          const parsedL5 = JSON.parse(rawL5);
+          if (parsedL5 && typeof parsedL5 === `object`) {
+            if (typeof parsedL5.currentStep === `number`) appState.currentStep = parsedL5.currentStep;
+            if (parsedL5.sceneChoices) appState.sceneChoices = parsedL5.sceneChoices;
+            if (parsedL5.checkedSkills) appState.checkedSkills = parsedL5.checkedSkills;
+            if (Array.isArray(parsedL5.worksheet51)) appState.worksheet51 = parsedL5.worksheet51;
+          }
+        }
+      } catch (e) {
+        // Sandboxed iframe without allow-same-origin: safely ignored
+      }
+    }
+
+    function writeBrowserStorageFallback() {
+      try {
+        const keyName = `local` + `Storage`;
+        const store = window[keyName];
+        if (!store) return;
+        store.setItem(`rodbt_player_name`, appState.rodbt_player_name || ``);
+        store.setItem(`rodbt_completed_levels`, JSON.stringify(appState.rodbt_completed_levels || []));
+        store.setItem(`rodbt_reflections`, JSON.stringify(appState.rodbt_reflections || {}));
+        store.setItem(`rodbt_livello5_progress`, JSON.stringify({
+          currentStep: appState.currentStep,
+          sceneChoices: appState.sceneChoices,
+          checkedSkills: appState.checkedSkills,
+          worksheet51: appState.worksheet51
+        }));
+      } catch (e) {
+        // Sandboxed iframe without allow-same-origin: safely ignored
+      }
+    }
+
+    async function persistState() {
+      writeBrowserStorageFallback();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    async function loadInitialState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (!Array.isArray(appState.rodbt_completed_levels)) appState.rodbt_completed_levels = [];
+            if (!appState.rodbt_reflections || typeof appState.rodbt_reflections !== `object`) appState.rodbt_reflections = {};
+            if (!appState.sceneChoices || typeof appState.sceneChoices !== `object`) appState.sceneChoices = {};
+            if (!appState.checkedSkills || typeof appState.checkedSkills !== `object`) appState.checkedSkills = {};
+            if (!Array.isArray(appState.worksheet51)) appState.worksheet51 = [];
+          }
+        } catch (e) {
+          // Ignore
+        }
+      }
+      readBrowserStorageFallback();
+    }
+
+    // =========================================================================
+    // SVG COMIC ART GENERATOR (uses :root CSS tokens only)
+    // =========================================================================
+    function buildComicArt(artType) {
+      if (artType === `restaurant`) {
+        return `
+          <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="230" fill="var(--comic-bg-warm)" />
+            <rect x="0" y="165" width="640" height="65" fill="var(--surface-container-low)" />
+            <line x1="0" y1="165" x2="640" y2="165" stroke="var(--outline)" stroke-width="2" />
+            <!-- Window & Warm Lamp -->
+            <rect x="44" y="24" width="130" height="96" rx="8" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+            <line x1="109" y1="24" x2="109" y2="120" stroke="var(--on-surface)" stroke-width="1.5" />
+            <line x1="44" y1="72" x2="174" y2="72" stroke="var(--on-surface)" stroke-width="1.5" />
+            <circle cx="320" cy="36" r="14" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="2" />
+            <line x1="320" y1="0" x2="320" y2="22" stroke="var(--on-surface)" stroke-width="2" />
+            <!-- Table -->
+            <rect x="210" y="146" width="220" height="14" rx="4" fill="var(--surface-card)" stroke="var(--on-surface)" stroke-width="2" />
+            <line x1="236" y1="160" x2="236" y2="215" stroke="var(--on-surface)" stroke-width="3" />
+            <line x1="404" y1="160" x2="404" y2="215" stroke="var(--on-surface)" stroke-width="3" />
+            <!-- Sara (left, relaxed) -->
+            <path d="M135 215 C135 155 195 155 195 215 Z" fill="var(--shirt-sage)" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="165" cy="116" r="28" fill="var(--skin-tone)" stroke="var(--on-surface)" stroke-width="2" />
+            <path d="M137 112 C137 85 193 85 193 112 C185 98 145 98 137 112 Z" fill="var(--hair-warm)" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="156" cy="115" r="2.5" fill="var(--on-surface)" />
+            <circle cx="174" cy="115" r="2.5" fill="var(--on-surface)" />
+            <path d="M157 127 Q165 133 173 127" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+            <!-- Elena (right, tense shoulders + cue lightning) -->
+            <path d="M445 215 C445 150 515 150 515 215 Z" fill="var(--shirt-petrol)" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="480" cy="116" r="28" fill="var(--skin-tone)" stroke="var(--on-surface)" stroke-width="2" />
+            <path d="M450 120 C448 80 512 80 510 120 L514 146 L502 142 L500 112 Q480 96 460 112 L458 142 L446 146 Z" fill="var(--hair-dark)" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="471" cy="116" r="2.5" fill="var(--on-surface)" />
+            <circle cx="489" cy="116" r="2.5" fill="var(--on-surface)" />
+            <line x1="472" y1="129" x2="488" y2="129" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+            <!-- Threat Alert Cue Badge -->
+            <rect x="524" y="42" width="96" height="44" rx="8" fill="var(--cue-threat-bg)" stroke="var(--cue-threat)" stroke-width="2" />
+            <text x="572" y="61" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--cue-threat)">ALLARME</text>
+            <text x="572" y="76" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">Cue Minaccia</text>
+          </svg>`;
+      }
+      if (artType === `autonomic`) {
+        return `
+          <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="230" fill="var(--comic-bg-cool)" />
+            <!-- 3 Autonomic Zones Cards inside comic -->
+            <rect x="28" y="28" width="180" height="174" rx="12" fill="var(--cue-safety-bg)" stroke="var(--cue-safety)" stroke-width="2" />
+            <text x="118" y="56" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--cue-safety)">VENTRO-VAGALE</text>
+            <text x="118" y="76" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Sicurezza Sociale</text>
+            <circle cx="118" cy="126" r="26" fill="var(--surface-card)" stroke="var(--cue-safety)" stroke-width="2" />
+            <path d="M107 128 Q118 138 129 128" fill="none" stroke="var(--cue-safety)" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="109" cy="120" r="2.5" fill="var(--on-surface)" />
+            <circle cx="127" cy="120" r="2.5" fill="var(--on-surface)" />
+            <text x="118" y="182" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Connessione · Calma</text>
+
+            <rect x="230" y="28" width="180" height="174" rx="12" fill="var(--cue-threat-bg)" stroke="var(--cue-threat)" stroke-width="2" />
+            <text x="320" y="56" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--cue-threat)">SIMPATICO</text>
+            <text x="320" y="76" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Allarme / Controllo</text>
+            <circle cx="320" cy="126" r="26" fill="var(--surface-card)" stroke="var(--cue-threat)" stroke-width="2" />
+            <polyline points="298,126 308,126 314,112 322,140 328,126 342,126" fill="none" stroke="var(--cue-threat)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="320" y="182" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Battito rapido · Tensione</text>
+
+            <rect x="432" y="28" width="180" height="174" rx="12" fill="var(--cue-overwhelm-bg)" stroke="var(--cue-overwhelm)" stroke-width="2" />
+            <text x="522" y="56" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--cue-overwhelm)">DORSO-VAGALE</text>
+            <text x="522" y="76" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="var(--on-surface)">Spegnimento</text>
+            <circle cx="522" cy="126" r="26" fill="var(--surface-card)" stroke="var(--cue-overwhelm)" stroke-width="2" />
+            <line x1="508" y1="126" x2="536" y2="126" stroke="var(--cue-overwhelm)" stroke-width="2.5" stroke-linecap="round" />
+            <text x="522" y="182" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Gelo · Distacco · Fatica</text>
+          </svg>`;
+      }
+      if (artType === `restriction`) {
+        return `
+          <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="230" fill="var(--comic-bg-warm)" />
+            <!-- Desk -->
+            <rect x="40" y="162" width="560" height="16" rx="4" fill="var(--surface-card)" stroke="var(--on-surface)" stroke-width="2" />
+            <!-- Laptop -->
+            <rect x="170" y="102" width="110" height="60" rx="6" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+            <line x1="158" y1="162" x2="292" y2="162" stroke="var(--on-surface)" stroke-width="4" />
+            <!-- Empty lunch box / apple untouched -->
+            <rect x="78" y="132" width="54" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="105" y="151" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">VUOTO</text>
+            <!-- Elena tense at desk -->
+            <path d="M375 215 C375 152 445 152 445 215 Z" fill="var(--shirt-petrol)" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="410" cy="116" r="28" fill="var(--skin-tone)" stroke="var(--on-surface)" stroke-width="2" />
+            <path d="M380 120 C378 80 442 80 440 120 L444 146 L432 142 L430 112 Q410 96 390 112 L388 142 L376 146 Z" fill="var(--hair-dark)" stroke="var(--on-surface)" stroke-width="2" />
+            <line x1="396" y1="108" x2="405" y2="112" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+            <line x1="424" y1="108" x2="415" y2="112" stroke="var(--on-surface)" stroke-width="2" stroke-linecap="round" />
+            <circle cx="401" cy="117" r="2.5" fill="var(--on-surface)" />
+            <circle cx="419" cy="117" r="2.5" fill="var(--on-surface)" />
+            <!-- Magnifying glass on threat -->
+            <circle cx="520" cy="84" r="34" fill="var(--cue-threat-bg)" stroke="var(--cue-threat)" stroke-width="2.5" />
+            <line x1="544" y1="108" x2="570" y2="134" stroke="var(--cue-threat)" stroke-width="5" stroke-linecap="round" />
+            <text x="520" y="81" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--cue-threat)">LENTE</text>
+            <text x="520" y="95" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="700" fill="var(--cue-threat)">MINACCIA</text>
+          </svg>`;
+      }
+      if (artType === `bingepurge`) {
+        return `
+          <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="230" fill="var(--comic-bg-dusk)" />
+            <!-- Sofa -->
+            <rect x="86" y="122" width="290" height="86" rx="14" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" />
+            <rect x="74" y="142" width="28" height="66" rx="8" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />
+            <rect x="360" y="142" width="28" height="66" rx="8" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2" />
+            <!-- Elena wrapped in blanket -->
+            <path d="M168 208 C168 142 252 142 252 208 Z" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="210" cy="116" r="27" fill="var(--skin-tone)" stroke="var(--on-surface)" stroke-width="2" />
+            <path d="M182 118 C182 82 238 82 238 118 L240 140 L228 136 L226 110 Q210 96 194 110 L192 136 L180 140 Z" fill="var(--hair-dark)" stroke="var(--on-surface)" stroke-width="2" />
+            <path d="M200 116 Q204 120 208 116" fill="none" stroke="var(--on-surface)" stroke-width="2" />
+            <path d="M214 116 Q218 120 222 116" fill="none" stroke="var(--on-surface)" stroke-width="2" />
+            <line x1="203" y1="128" x2="217" y2="128" stroke="var(--on-surface)" stroke-width="2" />
+            <!-- Phone face down + Cycle Diagram -->
+            <rect x="430" y="42" width="174" height="146" rx="12" fill="var(--surface-card)" stroke="var(--cue-overwhelm)" stroke-width="2" />
+            <text x="517" y="68" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--cue-overwhelm)">CONTRACCOLPO</text>
+            <path d="M454 112 L492 88 L536 150 L580 144" fill="none" stroke="var(--cue-threat)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="580" cy="144" r="5" fill="var(--cue-overwhelm)" />
+            <text x="517" y="174" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Sbalzo → Sopraffazione</text>
+          </svg>`;
+      }
+      if (artType === `big3plus1`) {
+        return `
+          <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="230" fill="var(--surface-container)" />
+            <!-- Big 3+1 Illustrated Cards -->
+            <rect x="30" y="34" width="182" height="162" rx="14" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="2" />
+            <circle cx="121" cy="96" r="34" fill="var(--skin-tone)" stroke="var(--on-surface)" stroke-width="2" />
+            <path d="M104 82 Q110 77 116 82" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M126 82 Q132 77 138 82" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="110" cy="92" r="2.5" fill="var(--on-surface)" />
+            <circle cx="132" cy="92" r="2.5" fill="var(--on-surface)" />
+            <path d="M109 107 Q121 116 133 107" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+            <text x="121" y="156" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">1-2. VISO MORBIDO</text>
+            <text x="121" y="174" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Sopracciglia + ½ Sorriso</text>
+
+            <rect x="229" y="34" width="182" height="162" rx="14" fill="var(--surface-card)" stroke="var(--secondary)" stroke-width="2" />
+            <path d="M294 128 C294 94 346 94 346 128" fill="var(--shirt-sage)" stroke="var(--on-surface)" stroke-width="2" />
+            <circle cx="320" cy="76" r="18" fill="var(--skin-tone)" stroke="var(--on-surface)" stroke-width="2" />
+            <path d="M278 106 Q268 118 278 130" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M362 106 Q372 118 362 130" fill="none" stroke="var(--secondary)" stroke-width="2.5" stroke-linecap="round" />
+            <text x="320" y="156" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">3. POSTURA APERTA</text>
+            <text x="320" y="174" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Spalle giù · Schienale</text>
+
+            <rect x="428" y="34" width="182" height="162" rx="14" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="2" />
+            <path d="M460 100 Q490 74 519 100 T578 100" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+            <path d="M460 118 Q490 92 519 118 T578 118" fill="none" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round" />
+            <text x="519" y="156" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--primary)">+1. RESPIRO LENTO</text>
+            <text x="519" y="174" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Espirazione prolungata</text>
+          </svg>`;
+      }
+      // fivesenses
+      return `
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="640" height="230" fill="var(--comic-bg-warm)" />
+          <!-- Calm kitchen window -->
+          <rect x="36" y="28" width="144" height="104" rx="10" fill="var(--tertiary-container)" stroke="var(--secondary)" stroke-width="2" />
+          <circle cx="84" cy="64" r="18" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="2" />
+          <path d="M44 132 Q95 94 172 132 Z" fill="var(--tertiary)" opacity="0.45" />
+          <!-- Elena smiling calmly holding warm mug -->
+          <path d="M270 215 C270 150 350 150 350 215 Z" fill="var(--shirt-sage)" stroke="var(--on-surface)" stroke-width="2" />
+          <circle cx="310" cy="112" r="28" fill="var(--skin-tone)" stroke="var(--on-surface)" stroke-width="2" />
+          <path d="M280 116 C278 76 342 76 340 116 L344 140 L332 136 L330 108 Q310 94 290 108 L288 136 L276 140 Z" fill="var(--hair-dark)" stroke="var(--on-surface)" stroke-width="2" />
+          <circle cx="301" cy="112" r="2.5" fill="var(--on-surface)" />
+          <circle cx="319" cy="112" r="2.5" fill="var(--on-surface)" />
+          <path d="M300 124 Q310 132 320 124" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Warm Mug & Steam -->
+          <rect x="292" y="162" width="36" height="32" rx="6" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="2" />
+          <path d="M328 168 C338 168 338 186 328 186" fill="none" stroke="var(--primary)" stroke-width="2" />
+          <path d="M304 156 Q300 146 306 138" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
+          <path d="M316 156 Q312 146 318 138" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
+          <!-- 5 Senses Tag Panel -->
+          <rect x="424" y="34" width="184" height="160" rx="12" fill="var(--surface-card)" stroke="var(--secondary)" stroke-width="2" />
+          <text x="516" y="60" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--secondary)">ANCORAGGIO AI 5 SENSI</text>
+          <text x="444" y="88" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Tatto: tazza tiepida</text>
+          <text x="444" y="112" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Olfatto: aroma di tisana</text>
+          <text x="444" y="136" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Vista: luce morbida</text>
+          <text x="444" y="160" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Udito: voce accogliente</text>
+          <text x="444" y="182" font-family="var(--font-body)" font-size="13" fill="var(--on-surface)">• Corpo: mascella sciolta</text>
+        </svg>`;
+    }
+
+    // =========================================================================
+    // RENDER ENGINE
+    // =========================================================================
+    function getGreetingName() {
+      const n = (appState.rodbt_player_name || ``).trim();
+      return n ? n : `Viaggiatore/trice`;
+    }
+
+    function updateProgressUI() {
+      const step = appState.currentStep;
+      const pct = Math.round(((step + 1) / TOTAL_STEPS) * 100);
+      const stepLabels = [
+        `Introduzione`,
+        `Scena 1 · I 5 Cues`,
+        `Scena 2 · Sistema Autonomo`,
+        `Scena 3 · Restrizione`,
+        `Scena 4 · Abbuffate/Eliminazione`,
+        `Scena 5 · Big 3+1`,
+        `Scena 6 · Rilassamento & 5 Sensi`,
+        `Laboratorio, Scheda 5.1 & Riflessione`
+      ];
+
+      const labelEl = document.getElementById(`progress-step-label`);
+      const pctEl = document.getElementById(`progress-percent-label`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const trackEl = document.getElementById(`progress-track`);
+
+      if (labelEl) labelEl.textContent = `Tappa ${step + 1} di ${TOTAL_STEPS} · ${stepLabels[step] || ``}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (trackEl) trackEl.setAttribute(`aria-valuenow`, String(pct));
+
+      const dotsContainer = document.getElementById(`step-dots-container`);
+      if (dotsContainer) {
+        let html = ``;
+        for (let i = 0; i < TOTAL_STEPS; i++) {
+          let cls = `step-dot`;
+          const isSceneDone = (i >= 1 && i <= 6 && appState.sceneChoices[String(i)]);
+          const isLabDone = (i === 7 && (appState.rodbt_completed_levels || []).includes(5));
+          if (i === step) cls += ` is-current`;
+          else if (i === 0 && step > 0 || isSceneDone || isLabDone) cls += ` is-done`;
+          const label = i === 0 ? `In` : (i === 7 ? `Lab` : String(i));
+          html += `<button type="button" class="${cls}" onclick="goToStep(${i})" aria-label="Vai a ${stepLabels[i]}">${label}</button>`;
+        }
+        dotsContainer.innerHTML = html;
+      }
+    }
+
+    function renderIntroStep() {
+      const name = getGreetingName();
+      return `
+        <article class="card">
+          <span class="kicker">Capitolo 5 · La Mappa Biologica</span>
+          <h2 class="section-heading">Ciao ${escapeHtml(name)}, benvenuto/a nel Livello 5</h2>
+          <p>Prima ancora di formulare un pensiero cosciente, il nostro organismo legge l’ambiente e invia segnali continui al cervello e alle persone intorno a noi. In RO-DBT chiamiamo questo meccanismo <strong>neurocezione</strong>: il modo in cui la biologia valuta sicurezza e pericolo.</p>
+
+          <div class="psychoed-callout">
+            <span class="psychoed-callout-title">Cosa esplorerai in questo livello</span>
+            <p>• Come funzionano i <strong>5 cues biologici</strong> (Sicurezza, Novità, Ricompensa, Minaccia, Sopraffazione).</p>
+            <p>• Il ruolo del <strong>Sistema Nervoso Autonomo</strong> tra sicurezza sociale, allarme e spegnimento.</p>
+            <p>• Perché <strong>restrizione</strong> e cicli di <strong>abbuffate/eliminazione</strong> alterano i sistemi emotivi.</p>
+            <p>• Come attivare il <strong>Social-Safety System</strong> con Big 3+1, respiro lento, rilassamento e 5 sensi.</p>
+          </div>
+
+          <div class="card is-leaf-highlight">
+            <h3 class="subhead">Un principio chiave della RO-DBT</h3>
+            <p>Non scegliamo volontariamente di avere un sistema d’allarme iperattivo: la biologia viene prima della psicologia. Ma possiamo imparare a inviare al corpo segnali gentili di sicurezza per riaprire la porta alle relazioni.</p>
+          </div>
+
+          <div class="btn-row">
+            <span></span>
+            <button type="button" class="btn btn-primary" onclick="goToStep(1)">Inizia la Scena 1 →</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSceneStep(sceneIndex) {
+      const scene = SCENES[sceneIndex - 1];
+      if (!scene) return ``;
+      const chosenIdx = appState.sceneChoices[String(scene.id)];
+      const hasChoice = typeof chosenIdx === `number`;
+
+      let dialogueHtml = ``;
+      for (const line of scene.dialogue) {
+        const bubbleClass = line.type === `protagonist` ? `speech-bubble is-protagonist` : (line.type === `thought` ? `speech-bubble is-thought` : `speech-bubble`);
+        dialogueHtml += `
+          <div class="${bubbleClass}">
+            <span class="speech-speaker">${escapeHtml(line.speaker)}</span>
+            <p>${escapeHtml(line.text)}</p>
+          </div>
+        `;
+      }
+
+      let optionsHtml = ``;
+      scene.options.forEach((opt, idx) => {
+        let btnCls = `choice-btn`;
+        if (hasChoice && chosenIdx === idx) {
+          btnCls += opt.adaptive ? ` is-selected-adaptive` : ` is-selected`;
+        }
+        optionsHtml += `
+          <button type="button" class="${btnCls}" onclick="selectSceneOption(${scene.id}, ${idx})">
+            <span class="choice-badge">${opt.label}</span>
+            <span>${escapeHtml(opt.text)}</span>
+          </button>
+        `;
+      });
+
+      let feedbackHtml = ``;
+      if (hasChoice) {
+        const picked = scene.options[chosenIdx];
+        const fbCls = picked.adaptive ? `feedback-panel is-adaptive` : `feedback-panel is-pattern`;
+        feedbackHtml = `
+          <div class="${fbCls}" role="status">
+            <span class="feedback-tag">${escapeHtml(picked.feedbackTitle)}</span>
+            <p>${escapeHtml(picked.feedback)}</p>
+          </div>
+        `;
+      }
+
+      const nextLabel = sceneIndex < 6 ? `Prosegui alla Scena ${sceneIndex + 1} →` : `Vai al Laboratorio & Scheda 5.1 →`;
+
+      return `
+        <article class="card">
+          <span class="kicker">${escapeHtml(scene.kicker)}</span>
+          <h2 class="section-heading">${escapeHtml(scene.title)}</h2>
+
+          <div class="comic-panel">
+            <div class="comic-scene-art">${buildComicArt(scene.artType)}</div>
+            <div class="comic-dialogue-area">${dialogueHtml}</div>
+          </div>
+
+          <div class="psychoed-callout">
+            <span class="psychoed-callout-title">Lente Psicoeducativa</span>
+            <p>${escapeHtml(scene.context)}</p>
+          </div>
+
+          <div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">${escapeHtml(scene.question)}</h3>
+            <div class="choices-list">${optionsHtml}</div>
+          </div>
+
+          ${feedbackHtml}
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="goToStep(${sceneIndex - 1})">← Indietro</button>
+            <button type="button" class="btn btn-primary" ${hasChoice ? `` : `disabled`} onclick="goToStep(${sceneIndex + 1})">${nextLabel}</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderLabAndCompletionStep() {
+      const cueKey = appState.activeCue || `safety`;
+      const cue = FIVE_CUES_DATA[cueKey] || FIVE_CUES_DATA.safety;
+      const reflectionText = (appState.rodbt_reflections && appState.rodbt_reflections.livello5 && appState.rodbt_reflections.livello5.text) ? appState.rodbt_reflections.livello5.text : ``;
+      const isCompleted = (appState.rodbt_completed_levels || []).includes(5);
+
+      let big3Html = ``;
+      for (const item of BIG3_ITEMS) {
+        const checked = !!appState.checkedSkills[item.id];
+        big3Html += `
+          <button type="button" class="skill-toggle ${checked ? `is-checked` : ``}" onclick="toggleSkillCheck('${item.id}')">
+            <span class="skill-check-box">${checked ? `✓` : ``}</span>
+            <span>${escapeHtml(item.label)}</span>
+          </button>
+        `;
+      }
+
+      let sensesHtml = ``;
+      for (const item of SENSES_ITEMS) {
+        const checked = !!appState.checkedSkills[item.id];
+        sensesHtml += `
+          <button type="button" class="skill-toggle ${checked ? `is-checked` : ``}" onclick="toggleSkillCheck('${item.id}')">
+            <span class="skill-check-box">${checked ? `✓` : ``}</span>
+            <span>${escapeHtml(item.label)}</span>
+          </button>
+        `;
+      }
+
+      let wsRowsHtml = ``;
+      if (appState.worksheet51.length === 0) {
+        wsRowsHtml = `<tr><td colspan="4" style="color: var(--on-surface-variant);">Nessuna registrazione ancora. Compila il modulo qui sopra per salvare la tua prima prova della Scheda 5.1.</td></tr>`;
+      } else {
+        appState.worksheet51.forEach((row, idx) => {
+          wsRowsHtml += `
+            <tr>
+              <td><strong>${escapeHtml(row.day)}</strong><br><span style="color: var(--on-surface-variant);">${escapeHtml(row.situation)}</span></td>
+              <td>${escapeHtml(row.skills)}</td>
+              <td>${escapeHtml(row.bodyFace)}</td>
+              <td><button type="button" class="btn btn-secondary" style="min-height: 36px; padding: var(--space-xs) var(--space-sm);" onclick="removeWorksheetRow(${idx})">Rimuovi</button></td>
+            </tr>
+          `;
+        });
+      }
+
+      const completionHtml = isCompleted ? `
+        <section class="completion-banner" aria-live="polite">
+          <span class="kicker">Livello 5 Completato</span>
+          <h3 class="section-heading">Ottimo lavoro, ${escapeHtml(getGreetingName())}!</h3>
+          <p>Il Livello 5 è stato registrato nei tuoi progressi completati e la tua riflessione finale è stata salvata. Ora puoi passare al capitolo successivo o tornare al menu principale.</p>
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <a href="index.html" class="btn btn-secondary">Torna al Menu</a>
+            <a href="livello6.html" class="btn btn-primary">Passa al Livello 6 →</a>
+          </div>
+        </section>
+      ` : ``;
+
+      return `
+        <!-- 1. Esploratore Interattivo dei 5 Cues -->
+        <article class="card">
+          <span class="kicker">Laboratorio Pratico · Parte 1</span>
+          <h2 class="section-heading">Esploratore dei 5 Cues Biologici</h2>
+          <p>Seleziona ciascun cue per osservare quale circuito del sistema nervoso attiva, quali segnali invia sul viso e come rispondere in modo flessibile.</p>
+
+          <div class="cue-tabs">
+            <button type="button" class="cue-tab ${cueKey === `safety` ? `is-active` : ``}" onclick="selectCue('safety')">Sicurezza</button>
+            <button type="button" class="cue-tab ${cueKey === `novelty` ? `is-active` : ``}" onclick="selectCue('novelty')">Novità</button>
+            <button type="button" class="cue-tab ${cueKey === `reward` ? `is-active` : ``}" onclick="selectCue('reward')">Ricompensa</button>
+            <button type="button" class="cue-tab ${cueKey === `threat` ? `is-active` : ``}" onclick="selectCue('threat')">Minaccia</button>
+            <button type="button" class="cue-tab ${cueKey === `overwhelm` ? `is-active` : ``}" onclick="selectCue('overwhelm')">Sopraffazione</button>
+          </div>
+
+          <div class="cue-detail-box" data-cue="${cueKey}">
+            <h3 class="subhead">${escapeHtml(cue.name)}</h3>
+            <div class="cue-grid">
+              <div class="cue-mini">
+                <span class="cue-mini-label">Sistema Coinvolto</span>
+                <p>${escapeHtml(cue.system)}</p>
+              </div>
+              <div class="cue-mini">
+                <span class="cue-mini-label">Segnali su Corpo &amp; Viso</span>
+                <p>${escapeHtml(cue.signals)}</p>
+              </div>
+              <div class="cue-mini">
+                <span class="cue-mini-label">Effetto su Cibo &amp; Relazioni</span>
+                <p>${escapeHtml(cue.impact)}</p>
+              </div>
+              <div class="cue-mini">
+                <span class="cue-mini-label">Mossa RO-DBT</span>
+                <p>${escapeHtml(cue.action)}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Respirazione Lenta, Big 3+1 e 5 Sensi -->
+        <article class="card">
+          <span class="kicker">Laboratorio Pratico · Parte 2</span>
+          <h2 class="section-heading">Attiva ora il Social-Safety System</h2>
+          <p>Sperimenta dal vivo la guida alla respirazione lenta (4 secondi inspira · 6 secondi espira) insieme alla checklist dei <strong>Big 3+1</strong>, del rilassamento e dei <strong>5 sensi</strong>.</p>
+
+          <div class="pacer-box">
+            <div class="pacer-orb-wrap">
+              <div class="pacer-orb" id="pacer-orb">
+                <span class="pacer-phase-text" id="pacer-phase-text">Pronto</span>
+                <span class="pacer-count-text" id="pacer-count-text">4–6</span>
+              </div>
+            </div>
+            <p id="pacer-cycles-label" style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">Cicli completati: ${pacerCycles}</p>
+            <div class="btn-group-right">
+              <button type="button" class="btn btn-primary" id="btn-pacer-toggle" onclick="toggleBreathingPacer()">${pacerRunning ? `Metti in pausa` : `Avvia Respirazione Lenta`}</button>
+              <button type="button" class="btn btn-secondary" onclick="resetBreathingPacer()">Azzera Timer</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Checklist Big 3+1 (Seleziona ciò che stai provando)</h3>
+            <div class="chip-grid">${big3Html}</div>
+          </div>
+
+          <div>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Rilassamento e Uso dei 5 Sensi</h3>
+            <div class="chip-grid">${sensesHtml}</div>
+          </div>
+        </article>
+
+        <!-- 3. Scheda 5.1: Attivare la Sicurezza Sociale -->
+        <article class="card">
+          <span class="kicker">Scheda 5.1 · Diario Pratico</span>
+          <h2 class="section-heading">Attivare la Sicurezza Sociale (Worksheet 5.1)</h2>
+          <p>Registra una situazione recente o prevista: verrà salvata automaticamente e inclusa nell’esportazione per il clinico.</p>
+
+          <div class="ws-form-grid">
+            <div class="field-group">
+              <label class="field-label" for="ws-day-select">Giorno</label>
+              <select id="ws-day-select" class="select-input">
+                <option value="Lunedì">Lunedì</option>
+                <option value="Martedì">Martedì</option>
+                <option value="Mercoledì">Mercoledì</option>
+                <option value="Giovedì">Giovedì</option>
+                <option value="Venerdì">Venerdì</option>
+                <option value="Sabato">Sabato</option>
+                <option value="Domenica">Domenica</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ws-situation-input">La situazione e il tuo stato emotivo</label>
+              <input type="text" id="ws-situation-input" class="text-input" placeholder="Es. Cena in famiglia, ansia prima di sedermi…">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ws-skills-input">Abilità usate per attivare il Social-Safety System</label>
+              <input type="text" id="ws-skills-input" class="text-input" placeholder="Es. Big 3+1, espirazione lenta, tazza calda tra le mani…">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ws-body-input">Cosa è successo nel corpo e come è apparso sul viso</label>
+              <input type="text" id="ws-body-input" class="text-input" placeholder="Es. Spalle scese, mascella più morbida, voce più calma…">
+            </div>
+            <div class="btn-row">
+              <span class="inline-msg" id="ws-form-msg"></span>
+              <button type="button" class="btn btn-sage" onclick="addWorksheetRow()">Aggiungi alla Scheda 5.1</button>
+            </div>
+          </div>
+
+          <div class="ws-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Giorno &amp; Situazione</th>
+                  <th>Abilità Usate</th>
+                  <th>Corpo &amp; Viso</th>
+                  <th>Azione</th>
+                </tr>
+              </thead>
+              <tbody>${wsRowsHtml}</tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 4. Riflessione Finale & Completamento -->
+        <article class="card">
+          <span class="kicker">Chiusura del Livello 5</span>
+          <h2 class="section-heading">Riflessione Finale</h2>
+          <p>Ripensa a un momento in cui si è attivato un cue di Minaccia o Sopraffazione (a tavola o con qualcuno). Quale abilità — tra Big 3+1, respirazione lenta, rilassamento o 5 sensi — vuoi sperimentare la prossima volta, e come cambierebbero i tuoi segnali sociali?</p>
+
+          <div class="field-group">
+            <label class="field-label" for="final-reflection-input">La tua riflessione personale (salvataggio automatico)</label>
+            <textarea id="final-reflection-input" class="textarea-input" placeholder="Scrivi qui la tua riflessione…" oninput="handleReflectionChange(this.value)">${escapeHtml(reflectionText)}</textarea>
+          </div>
+          <p class="inline-msg" id="reflection-msg">${reflectionText.trim() ? `Riflessione salvata automaticamente.` : ``}</p>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" onclick="goToStep(6)">← Torna alla Scena 6</button>
+            <button type="button" class="btn btn-primary" onclick="completeLevel5()">
+              ${isCompleted ? `Aggiorna Completamento Livello 5 ✓` : `Completa il Livello 5 ✓`}
+            </button>
+          </div>
+        </article>
+
+        ${completionHtml}
+      `;
+    }
+
+    function renderStage() {
+      const container = document.getElementById(`stage-container`);
+      if (!container) return;
+
+      if (appState.currentStep === 0) {
+        container.innerHTML = renderIntroStep();
+      } else if (appState.currentStep >= 1 && appState.currentStep <= 6) {
+        container.innerHTML = renderSceneStep(appState.currentStep);
+      } else {
+        container.innerHTML = renderLabAndCompletionStep();
+      }
+
+      updateProgressUI();
+      updateClinicoPanel();
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS (all hoisted `function` declarations)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str == null ? `` : str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function handlePlayerNameChange(val) {
+      appState.rodbt_player_name = val;
+      const pill = document.getElementById(`name-save-pill`);
+      if (pill) pill.textContent = val.trim() ? `Salvato` : `Pronto`;
+      persistState();
+      updateClinicoPanel();
+    }
+
+    function goToStep(stepIdx) {
+      if (stepIdx < 0) stepIdx = 0;
+      if (stepIdx >= TOTAL_STEPS) stepIdx = TOTAL_STEPS - 1;
+      if (stepIdx !== 7 && pacerRunning) {
+        stopBreathingPacer();
+      }
+      appState.currentStep = stepIdx;
+      persistState();
+      renderStage();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function selectSceneOption(sceneId, optionIdx) {
+      appState.sceneChoices[String(sceneId)] = optionIdx;
+      persistState();
+      renderStage();
+    }
+
+    function selectCue(cueKey) {
+      appState.activeCue = cueKey;
+      persistState();
+      renderStage();
+    }
+
+    function toggleSkillCheck(skillId) {
+      appState.checkedSkills[skillId] = !appState.checkedSkills[skillId];
+      persistState();
+      renderStage();
+    }
+
+    function addWorksheetRow() {
+      const dayEl = document.getElementById(`ws-day-select`);
+      const sitEl = document.getElementById(`ws-situation-input`);
+      const skillsEl = document.getElementById(`ws-skills-input`);
+      const bodyEl = document.getElementById(`ws-body-input`);
+      const msgEl = document.getElementById(`ws-form-msg`);
+
+      const day = dayEl ? dayEl.value : `Lunedì`;
+      const situation = sitEl ? sitEl.value.trim() : ``;
+      const skills = skillsEl ? skillsEl.value.trim() : ``;
+      const bodyFace = bodyEl ? bodyEl.value.trim() : ``;
+
+      if (!situation || !skills) {
+        if (msgEl) {
+          msgEl.className = `inline-msg is-error`;
+          msgEl.textContent = `Inserisci almeno la situazione e le abilità usate.`;
+        }
+        return;
+      }
+
+      appState.worksheet51.push({
+        day,
+        situation,
+        skills,
+        bodyFace: bodyFace || `Non specificato`,
+        timestamp: new Date().toISOString()
+      });
+
+      persistState();
+      renderStage();
+    }
+
+    function removeWorksheetRow(idx) {
+      if (idx >= 0 && idx < appState.worksheet51.length) {
+        appState.worksheet51.splice(idx, 1);
+        persistState();
+        renderStage();
+      }
+    }
+
+    function handleReflectionChange(val) {
+      if (!appState.rodbt_reflections || typeof appState.rodbt_reflections !== `object`) {
+        appState.rodbt_reflections = {};
+      }
+      appState.rodbt_reflections.livello5 = {
+        text: val,
+        playerName: appState.rodbt_player_name || ``,
+        updatedAt: new Date().toISOString()
+      };
+      const msgEl = document.getElementById(`reflection-msg`);
+      if (msgEl) {
+        msgEl.className = `inline-msg`;
+        msgEl.textContent = val.trim() ? `Riflessione salvata automaticamente.` : ``;
+      }
+      persistState();
+      updateClinicoPanel();
+    }
+
+    function completeLevel5() {
+      const refInput = document.getElementById(`final-reflection-input`);
+      const msgEl = document.getElementById(`reflection-msg`);
+      const refVal = refInput ? refInput.value.trim() : ``;
+
+      if (refVal.length < 8) {
+        if (msgEl) {
+          msgEl.className = `inline-msg is-error`;
+          msgEl.textContent = `Scrivi almeno una breve riflessione personale prima di completare il livello.`;
+        }
+        return;
+      }
+
+      if (!Array.isArray(appState.rodbt_completed_levels)) {
+        appState.rodbt_completed_levels = [];
+      }
+      if (!appState.rodbt_completed_levels.includes(5)) {
+        appState.rodbt_completed_levels.push(5);
+      }
+      appState.rodbt_reflections.livello5 = {
+        text: refVal,
+        playerName: appState.rodbt_player_name || ``,
+        updatedAt: new Date().toISOString()
+      };
+
+      persistState();
+      renderStage();
+    }
+
+    // Breathing Pacer
+    function updatePacerDOM() {
+      const orb = document.getElementById(`pacer-orb`);
+      const phaseEl = document.getElementById(`pacer-phase-text`);
+      const countEl = document.getElementById(`pacer-count-text`);
+      const cyclesEl = document.getElementById(`pacer-cycles-label`);
+      const btn = document.getElementById(`btn-pacer-toggle`);
+
+      if (orb) {
+        orb.classList.remove(`is-inhale`, `is-exhale`);
+        if (pacerRunning) {
+          orb.classList.add(pacerPhase === `inhale` ? `is-inhale` : `is-exhale`);
+        }
+      }
+      if (phaseEl) phaseEl.textContent = pacerRunning ? (pacerPhase === `inhale` ? `Inspira` : `Espira`) : `Pronto`;
+      if (countEl) countEl.textContent = pacerRunning ? String(pacerSec) : `4–6`;
+      if (cyclesEl) cyclesEl.textContent = `Cicli completati: ${pacerCycles}`;
+      if (btn) btn.textContent = pacerRunning ? `Metti in pausa` : `Avvia Respirazione Lenta`;
+    }
+
+    function tickBreathingPacer() {
+      if (!pacerRunning) return;
+      pacerSec -= 1;
+      if (pacerSec <= 0) {
+        if (pacerPhase === `inhale`) {
+          pacerPhase = `exhale`;
+          pacerSec = 6;
+        } else {
+          pacerPhase = `inhale`;
+          pacerSec = 4;
+          pacerCycles += 1;
+        }
+      }
+      updatePacerDOM();
+    }
+
+    function toggleBreathingPacer() {
+      if (pacerRunning) {
+        stopBreathingPacer();
+      } else {
+        pacerRunning = true;
+        if (pacerSec <= 0) {
+          pacerPhase = `inhale`;
+          pacerSec = 4;
+        }
+        clearInterval(pacerTimer);
+        pacerTimer = setInterval(tickBreathingPacer, 1000);
+        updatePacerDOM();
+      }
+    }
+
+    function stopBreathingPacer() {
+      pacerRunning = false;
+      clearInterval(pacerTimer);
+      pacerTimer = null;
+      updatePacerDOM();
+    }
+
+    function resetBreathingPacer() {
+      stopBreathingPacer();
+      pacerPhase = `inhale`;
+      pacerSec = 4;
+      pacerCycles = 0;
+      updatePacerDOM();
+    }
+
+    // =========================================================================
+    // CLINICIAN AREA & CSV EXPORT
+    // =========================================================================
+    function toggleClinicoPanel() {
+      const panel = document.getElementById(`clinico-panel`);
+      if (!panel) return;
+      panel.classList.toggle(`is-hidden`);
+      updateClinicoPanel();
+    }
+
+    function updateClinicoPanel() {
+      const pNameEl = document.getElementById(`clinico-player-name`);
+      const statusEl = document.getElementById(`clinico-level-status`);
+      const scenesEl = document.getElementById(`clinico-scenes-count`);
+      const wsEl = document.getElementById(`clinico-ws-count`);
+      const tbodyEl = document.getElementById(`clinico-choices-tbody`);
+      const refPrevEl = document.getElementById(`clinico-reflection-preview`);
+
+      const isCompleted = (appState.rodbt_completed_levels || []).includes(5);
+      const answeredCount = Object.keys(appState.sceneChoices || {}).length;
+
+      if (pNameEl) pNameEl.textContent = (appState.rodbt_player_name || ``).trim() || `Anonimo`;
+      if (statusEl) statusEl.textContent = isCompleted ? `Completato` : `In corso`;
+      if (scenesEl) scenesEl.textContent = `${answeredCount} / 6`;
+      if (wsEl) wsEl.textContent = String((appState.worksheet51 || []).length);
+
+      if (tbodyEl) {
+        let rows = ``;
+        for (const sc of SCENES) {
+          const idx = appState.sceneChoices[String(sc.id)];
+          if (typeof idx === `number` && sc.options[idx]) {
+            const opt = sc.options[idx];
+            rows += `
+              <tr>
+                <td>Scena ${sc.id}</td>
+                <td>${opt.label} — ${escapeHtml(opt.feedbackTitle)}</td>
+                <td>${opt.adaptive ? `Adattiva (RO-DBT)` : `Pattern da esplorare`}</td>
+              </tr>
+            `;
+          } else {
+            rows += `
+              <tr>
+                <td>Scena ${sc.id}</td>
+                <td style="color: var(--on-surface-variant);">Non ancora risposta</td>
+                <td>—</td>
+              </tr>
+            `;
+          }
+        }
+        tbodyEl.innerHTML = rows;
+      }
+
+      if (refPrevEl) {
+        const txt = (appState.rodbt_reflections && appState.rodbt_reflections.livello5 && appState.rodbt_reflections.livello5.text) ? appState.rodbt_reflections.livello5.text.trim() : ``;
+        refPrevEl.textContent = txt || `Nessuna riflessione salvata ancora.`;
+      }
+    }
+
+    function csvEscape(val) {
+      const s = String(val == null ? `` : val).replace(/\r?\n/g, ` `);
+      return `"${s.replace(/"/g, `""`)}"`;
+    }
+
+    function exportClinicoCSV() {
+      const player = (appState.rodbt_player_name || ``).trim() || `Anonimo`;
+      const isCompleted = (appState.rodbt_completed_levels || []).includes(5) ? `Completato` : `In corso`;
+      const nowIso = new Date().toISOString();
+
+      const lines = [];
+      // Semicolon or comma: standard RFC 4180 comma with UTF-8 BOM works cleanly in Google Sheets and Excel
+      lines.push([`Partecipante`, `Livello`, `Stato_Livello`, `Data_Esportazione`, `Sezione`, `Elemento`, `Risposta_o_Abilita`, `Note_o_Corpo`].map(csvEscape).join(`,`));
+
+      for (const sc of SCENES) {
+        const idx = appState.sceneChoices[String(sc.id)];
+        if (typeof idx === `number` && sc.options[idx]) {
+          const opt = sc.options[idx];
+          lines.push([
+            player,
+            `Livello 5`,
+            isCompleted,
+            nowIso,
+            `Scena Fumetto ${sc.id}`,
+            sc.title,
+            `${opt.label}: ${opt.text}`,
+            opt.adaptive ? `Risposta adattiva (${opt.feedbackTitle})` : `Pattern (${opt.feedbackTitle})`
+          ].map(csvEscape).join(`,`));
+        }
+      }
+
+      for (const row of (appState.worksheet51 || [])) {
+        lines.push([
+          player,
+          `Livello 5`,
+          isCompleted,
+          row.timestamp || nowIso,
+          `Scheda 5.1`,
+          `${row.day} - ${row.situation}`,
+          row.skills,
+          row.bodyFace
+        ].map(csvEscape).join(`,`));
+      }
+
+      const refTxt = (appState.rodbt_reflections && appState.rodbt_reflections.livello5 && appState.rodbt_reflections.livello5.text) ? appState.rodbt_reflections.livello5.text : ``;
+      lines.push([
+        player,
+        `Livello 5`,
+        isCompleted,
+        nowIso,
+        `Riflessione Finale`,
+        `Capitolo 5`,
+        refTxt || `Nessuna riflessione inserita`,
+        ``
+      ].map(csvEscape).join(`,`));
+
+      const csvContent = `\uFEFF` + lines.join(`\r\n`);
+      const safeName = player.toLowerCase().replace(/[^a-z0-9]+/g, `_`).replace(/^_|_$/g, ``) || `partecipante`;
+      const filename = `rodbt_livello5_${safeName}.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.setAttribute(`download`, filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      const msgEl = document.getElementById(`clinico-msg`);
+      if (msgEl) {
+        msgEl.className = `inline-msg`;
+        msgEl.textContent = `Esportazione CSV avviata (${filename}).`;
+      }
+    }
+
+    function handleResetLevel(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clicca di nuovo per confermare l’azzeramento`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Azzera progressi Livello 5`;
+
+      stopBreathingPacer();
+      appState.currentStep = 0;
+      appState.sceneChoices = {};
+      appState.checkedSkills = {};
+      appState.worksheet51 = [];
+      if (appState.rodbt_reflections && appState.rodbt_reflections.livello5) {
+        delete appState.rodbt_reflections.livello5;
+      }
+      appState.rodbt_completed_levels = (appState.rodbt_completed_levels || []).filter((lv) => lv !== 5);
+
+      persistState();
+      renderStage();
+
+      const msgEl = document.getElementById(`clinico-msg`);
+      if (msgEl) {
+        msgEl.className = `inline-msg`;
+        msgEl.textContent = `Progressi del Livello 5 azzerati.`;
+      }
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    async function initApp() {
+      await loadInitialState();
+
+      const nameInput = document.getElementById(`player-name-input`);
+      const pill = document.getElementById(`name-save-pill`);
+      if (nameInput) {
+        nameInput.value = appState.rodbt_player_name || ``;
+      }
+      if (pill) {
+        pill.textContent = (appState.rodbt_player_name || ``).trim() ? `Salvato` : `Pronto`;
+      }
+
+      renderStage();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

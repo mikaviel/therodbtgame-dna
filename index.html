@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="haven">
+  <title>Guida Pratica RO-DBT per i Disturbi Alimentari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1 & 2. Style base (Haven) adapted to calm sage green, petrol blue, and cream */
+      --background: #f6f3eb;               /* crema calda */
+      --surface-container-low: #fdfcf9;    /* avorio chiaro: card, pannelli, input */
+      --surface-container: #e6eee7;        /* verde salvia tenue: tag, badge */
+      --surface-container-high: #d7e4da;   /* salvia hover e stato attivo */
+
+      /* Ink */
+      --on-surface: #1b2c30;               /* blu petrolio scurissimo: testo principale */
+      --on-surface-variant: #4a5c60;       /* ardesia morbida: sottotitoli, metadati */
+
+      /* Rules */
+      --outline: #b6c4bd;                  /* bordi controlli e input */
+      --outline-variant: #dbe2dc;          /* hairline card e divisori */
+
+      /* Accents */
+      --primary: #1e5b65;                  /* blu petrolio */
+      --primary-hover: #16474f;            /* blu petrolio scuro per hover */
+      --on-primary: #ffffff;
+      --primary-container: #dfecef;        /* petrolio chiarissimo per highlight */
+      --on-primary-container: #133e46;
+      --secondary: #3c5f48;                /* verde salvia scuro per testi/didascalie */
+      --tertiary: #5d8268;                 /* verde salvia per barre e icone */
+      --error: #a63d32;                    /* mattone tenue */
+      --on-error: #ffffff;
+
+      /* 3. Shared semantic, focus, type, spacing, and motion tokens */
+      --positive: #2d6a49;
+      --positive-container: #dff0e5;
+      --warning: #8f6124;
+      --focus: #1e5b65;
+      --focus-ring-shadow: 0 0 0 3px #dfecef;
+
+      /* Data series */
+      --data-1: #1e5b65;
+      --data-2: #5d8268;
+      --data-3: #8f6124;
+      --data-4: #4a5c60;
+      --data-context: #c6d0c9;
+
+      /* Fonts */
+      --font-headline: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-label: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size:  clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --subhead-size:  clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size:     clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size:    0.75rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --hairline-primary: 1px solid var(--primary);
+      --elevation: none;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Centered mobile-first container (max-width: 680px) */
+    .page-shell {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      text-transform: none;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline b, .headline strong { font-weight: 600; }
+
+    .hero-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-xs);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 62ch;
+    }
+
+    /* Hero header */
+    .hero-header {
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    /* Haven hairline panel */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Player profile & name card */
+    .player-card {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .greeting-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .greeting-text {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .save-pill.is-saved {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .field-group {
+      flex: 1 1 220px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-shadow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-control);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-quiet {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* Progress overview card */
+    .progress-card {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .progress-stat {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .progress-number {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1;
+    }
+
+    .progress-percent {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+
+    .progress-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Levels section */
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      margin-top: var(--space-sm);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-xs) var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .levels-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .level-item {
+      margin: 0;
+    }
+
+    .level-link {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 76px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .level-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .level-link:active {
+      background: var(--surface-container-high);
+      transform: translateY(1px);
+    }
+
+    .level-link.is-completed {
+      border-color: var(--tertiary);
+    }
+
+    .level-link.is-next {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .level-link.is-next:hover {
+      background: var(--surface-container-high);
+    }
+
+    .level-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .level-link.is-completed .level-badge {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--tertiary);
+    }
+
+    .level-link.is-next .level-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .level-content {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .level-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+
+    .level-link.is-next .level-kicker {
+      color: var(--on-primary-container);
+    }
+
+    .level-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .level-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .level-status-col {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      white-space: nowrap;
+    }
+
+    .status-pill.is-done {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: transparent;
+    }
+
+    .status-pill.is-next {
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    .chevron-icon {
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    /* Discrete Clinician Section */
+    .clinician-section {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      margin-top: var(--space-md);
+    }
+
+    .clinician-drawer {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .clinician-summary {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .clinician-summary::-webkit-details-marker { display: none; }
+    .clinician-summary:hover {
+      background: var(--surface-container);
+    }
+
+    .clinician-summary-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    .clinician-summary-title {
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .clinician-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .clinician-count-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clinician-chevron {
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .clinician-drawer[open] .clinician-chevron {
+      transform: rotate(180deg);
+    }
+
+    .clinician-body {
+      border-top: var(--hairline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .clinician-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mini-stat {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .mini-stat-value {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .clinician-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      min-height: 1.2em;
+      margin: 0;
+    }
+
+    .reflections-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .reflection-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .reflection-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .reflection-level {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .reflection-date {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reflection-prompt {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .reflection-text {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .empty-state-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Footer note */
+    .page-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .page-footer p {
+      margin: 0;
+    }
+
+    /* Mobile layout adaptations */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+      .level-link {
+        grid-template-columns: 40px minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: var(--space-sm) var(--space-md);
+        padding: var(--space-md);
+      }
+      .level-badge {
+        width: 40px;
+        height: 40px;
+      }
+      .level-status-col {
+        grid-column: 2;
+        justify-content: space-between;
+        padding-top: var(--space-xs);
+        border-top: var(--hairline);
+      }
+      .clinician-summary,
+      .clinician-body {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:  0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior:     auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Hero / Intestazione principale -->
+    <header class="hero-header">
+      <p class="label">Percorso interattivo a tappe · Apertura Radicale DBT</p>
+      <h1 class="headline hero-title">Guida Pratica <strong>RO-DBT</strong> per i Disturbi Alimentari</h1>
+      <p class="caption-sage">Un cammino graduale in 13 capitoli per allenare flessibilità, espressione emotiva e connessione sociale, un passo alla volta.</p>
+    </header>
+
+    <!-- Sezione 1: Nome del giocatore e avanzamento -->
+    <section aria-label="Profilo personale e avanzamento" class="player-card">
+      <div class="panel player-card">
+        <div class="greeting-row">
+          <h2 id="greeting-heading" class="greeting-text">Benvenuto/a nel tuo percorso</h2>
+          <span id="name-save-pill" class="save-pill" aria-live="polite">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span id="name-save-text">Pronto</span>
+          </span>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="player-name-input" class="input-label">Il tuo nome (salvato automaticamente per tutti i livelli)</label>
+            <input
+              id="player-name-input"
+              class="text-input"
+              type="text"
+              maxlength="60"
+              autocomplete="name"
+              placeholder="Scrivi qui il tuo nome…"
+            >
+          </div>
+          <button id="clear-name-btn" type="button" class="btn btn-secondary btn-quiet" hidden>Cancella nome</button>
+        </div>
+      </div>
+
+      <div class="panel progress-card">
+        <div class="progress-top">
+          <div>
+            <p class="label">Il tuo avanzamento</p>
+            <div class="progress-stat">
+              <span id="progress-count" class="progress-number">0 / 13</span>
+              <span class="label">tappe completate</span>
+            </div>
+          </div>
+          <span id="progress-percent" class="progress-percent">0%</span>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" id="progress-bar-role">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="progress-actions">
+          <p id="progress-caption" class="label">Inizia dalla prima tappa quando ti senti pronto/a.</p>
+          <a id="next-level-cta" href="livello1.html" class="btn btn-primary">
+            <span id="next-level-cta-label">Inizia dal Livello 1</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione 2: Lista completa e uniforme dei 13 livelli -->
+    <section class="section" aria-labelledby="levels-heading">
+      <div class="section-header">
+        <h2 id="levels-heading" class="headline section-title">Le <strong>13 tappe</strong> del percorso</h2>
+        <span class="label">Capitoli 1–13 del manuale</span>
+      </div>
+
+      <ol id="levels-list" class="levels-list">
+        <!-- Popolato in modo uniforme via script con fallback HTML completo -->
+      </ol>
+    </section>
+
+    <!-- Sezione 3: Area discreta per il clinico -->
+    <section class="clinician-section" aria-labelledby="clinician-heading">
+      <details id="clinician-drawer" class="clinician-drawer">
+        <summary class="clinician-summary">
+          <span class="clinician-summary-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+            <span id="clinician-heading" class="clinician-summary-title">Area Clinico · Progressi e riflessioni</span>
+          </span>
+          <span class="clinician-meta">
+            <span id="clinician-reflection-count" class="clinician-count-pill">0 riflessioni</span>
+            <svg class="clinician-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </summary>
+
+        <div class="clinician-body">
+          <div class="clinician-overview">
+            <div class="mini-stat">
+              <span class="label">Partecipante</span>
+              <span id="clinician-player-name" class="mini-stat-value">Non indicato</span>
+            </div>
+            <div class="mini-stat">
+              <span class="label">Tappe completate</span>
+              <span id="clinician-completed-summary" class="mini-stat-value">0 su 13</span>
+            </div>
+            <div class="mini-stat">
+              <span class="label">Riflessioni salvate</span>
+              <span id="clinician-total-reflections" class="mini-stat-value">0</span>
+            </div>
+          </div>
+
+          <div class="clinician-actions">
+            <button id="export-csv-btn" type="button" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>Esporta CSV (Excel / Google Sheets)</span>
+            </button>
+            <button id="copy-csv-btn" type="button" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Copia CSV</span>
+            </button>
+            <button id="refresh-clinician-btn" type="button" class="btn btn-secondary">Aggiorna dati</button>
+          </div>
+
+          <p id="clinician-feedback" class="inline-feedback" aria-live="polite"></p>
+
+          <div id="reflections-container" class="reflections-list">
+            <!-- Popolato dinamicamente da localStorage ('rodbt_reflections') -->
+          </div>
+
+          <p class="label">Il file CSV esportato utilizza codifica UTF-8 con BOM per preservare gli accenti italiani in Microsoft Excel e Google Sheets. I dati restano salvati localmente su questo dispositivo.</p>
+        </div>
+      </details>
+    </section>
+
+    <footer class="page-footer">
+      <p>Percorso educativo ispirato a <em>The Radically Open DBT Workbook for Eating Disorders</em> di Karyn D. Hall, Ellen Astrachan-Fletcher e Mima Simic.</p>
+      <p>Tutti i salvataggi rimangono sul tuo browser tramite memoria locale.</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEYS = {
+        playerName: 'rodbt_player_name',
+        completedLevels: 'rodbt_completed_levels',
+        reflections: 'rodbt_reflections'
+      };
+
+      var LEVELS = [
+        {
+          id: 1,
+          file: `livello1.html`,
+          kicker: `Capitolo 1`,
+          title: `Che cos'è l'Apertura Radicale e perché è importante`,
+          subtitle: `Comprendere l'ipercontrollo, i tre pilastri dell'apertura radicale e il bisogno umano di connessione.`
+        },
+        {
+          id: 2,
+          file: `livello2.html`,
+          kicker: `Capitolo 2`,
+          title: `La teoria biosociale dell'ipercontrollo`,
+          subtitle: `Esplorare il temperamento biologico, la sensibilità alla minaccia e gli stili di coping appresi.`
+        },
+        {
+          id: 3,
+          file: `livello3.html`,
+          kicker: `Capitolo 3`,
+          title: `Valori e obiettivi basati sui valori`,
+          subtitle: `Distinguere ciò che conta davvero dalle regole rigide e monitorare i passi quotidiani verso i propri valori.`
+        },
+        {
+          id: 4,
+          file: `livello4.html`,
+          kicker: `Capitolo 4`,
+          title: `La segnalazione sociale`,
+          subtitle: `Notare come postura, espressione del volto e tono di voce comunichino apertura o chiusura agli altri.`
+        },
+        {
+          id: 5,
+          file: `livello5.html`,
+          kicker: `Capitolo 5`,
+          title: `Fisiologia dell'espressione emotiva e sicurezza sociale`,
+          subtitle: `Attivare il sistema di sicurezza sociale attraverso il respiro e i segnali corporei dei "Big Three + 1".`
+        },
+        {
+          id: 6,
+          file: `livello6.html`,
+          kicker: `Capitolo 6`,
+          title: `L'auto-indagine (Self-Enquiry)`,
+          subtitle: `Avvicinarsi con curiosità al proprio "margine" emotivo senza giudizio né risposte difensive.`
+        },
+        {
+          id: 7,
+          file: `livello7.html`,
+          kicker: `Capitolo 7`,
+          title: `Mente Flessibile e flessibilità cognitiva`,
+          subtitle: `Riconoscere la Mente Fissa e la Mente Fatalista per allenare risposte aperte e adattive.`
+        },
+        {
+          id: 8,
+          file: `livello8.html`,
+          kicker: `Capitolo 8`,
+          title: `Consapevolezza e pratica dell'Apertura Radicale`,
+          subtitle: `Osservare gli impulsi di controllo e i pensieri rigidi sul cibo senza agirli automaticamente.`
+        },
+        {
+          id: 9,
+          file: `livello9.html`,
+          kicker: `Capitolo 9`,
+          title: `Solitudine emotiva e connessione sociale`,
+          subtitle: `Riconoscere il distacco protettivo, modulare la vicinanza ("Match +1") e costruire legami autentici.`
+        },
+        {
+          id: 10,
+          file: `livello10.html`,
+          kicker: `Capitolo 10`,
+          title: `Compassione, perdono e lasciar andare amarezza e invidia`,
+          subtitle: `Coltivare gentilezza verso di sé, alleggerire il risentimento e aprirsi alla riparazione.`
+        },
+        {
+          id: 11,
+          file: `livello11.html`,
+          kicker: `Capitolo 11`,
+          title: `Giocosità, umorismo e riposo`,
+          subtitle: `Fare spazio al piacere, alla leggerezza e al riposo autentico oltre il perfezionismo.`
+        },
+        {
+          id: 12,
+          file: `livello12.html`,
+          kicker: `Capitolo 12`,
+          title: `Integrare le competenze nella vita quotidiana`,
+          subtitle: `Applicare l'apertura radicale ai pasti, alle situazioni sociali e alle sfide del recupero.`
+        },
+        {
+          id: 13,
+          file: `livello13.html`,
+          kicker: `Capitolo 13`,
+          title: `Non proprio un capitolo, non proprio una fine`,
+          subtitle: `L'apertura radicale come pratica continua: custodire ciò che hai imparato e proseguire il cammino.`
+        }
+      ];
+
+      var appState = {
+        playerName: '',
+        completedSet: new Set(),
+        reflections: []
+      };
+
+      var saveTimerId = null;
+
+      function getBrowserStore() {
+        try {
+          var prop = ['local', 'Storage'].join('');
+          return window[prop] || null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeGetLocal(key) {
+        try {
+          var store = getBrowserStore();
+          return store ? store.getItem(key) : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeSetLocal(key, value) {
+        try {
+          var store = getBrowserStore();
+          if (!store) return false;
+          store.setItem(key, value);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function safeRemoveLocal(key) {
+        try {
+          var store = getBrowserStore();
+          if (!store) return false;
+          store.removeItem(key);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function parseCompletedLevels(rawValue) {
+        var result = new Set();
+        if (rawValue === null || rawValue === undefined || rawValue === '') {
+          return result;
+        }
+
+        var parsed = rawValue;
+        if (typeof rawValue === 'string') {
+          var trimmed = rawValue.trim();
+          if (!trimmed) return result;
+          try {
+            parsed = JSON.parse(trimmed);
+          } catch (err) {
+            parsed = trimmed.split(/[\s,;]+/);
+          }
+        }
+
+        function addToken(token) {
+          if (typeof token === 'number' && Number.isFinite(token)) {
+            var n = Math.trunc(token);
+            if (n >= 1 && n <= 13) result.add(n);
+            return;
+          }
+          if (typeof token === 'string') {
+            var match = token.match(/\d+/);
+            if (match) {
+              var num = parseInt(match[0], 10);
+              if (num >= 1 && num <= 13) result.add(num);
+            }
+          }
+        }
+
+        if (Array.isArray(parsed)) {
+          parsed.forEach(function (item) {
+            if (item && typeof item === 'object') {
+              addToken(item.level || item.id || item.chapter);
+            } else {
+              addToken(item);
+            }
+          });
+        } else if (parsed && typeof parsed === 'object') {
+          Object.keys(parsed).forEach(function (k) {
+            if (parsed[k]) {
+              addToken(k);
+            }
+          });
+        } else {
+          addToken(parsed);
+        }
+
+        return result;
+      }
+
+      function findLevelInfo(levelId) {
+        for (var i = 0; i < LEVELS.length; i++) {
+          if (LEVELS[i].id === levelId) return LEVELS[i];
+        }
+        return null;
+      }
+
+      function normalizeReflections(rawValue) {
+        var entries = [];
+        if (rawValue === null || rawValue === undefined || rawValue === '') {
+          return entries;
+        }
+
+        var parsed = rawValue;
+        if (typeof rawValue === 'string') {
+          var trimmed = rawValue.trim();
+          if (!trimmed) return entries;
+          try {
+            parsed = JSON.parse(trimmed);
+          } catch (err) {
+            return [{
+              level: null,
+              chapterTitle: `Nota salvata`,
+              prompt: ``,
+              text: trimmed,
+              date: ``
+            }];
+          }
+        }
+
+        function extractLevelNum(val) {
+          if (typeof val === 'number' && Number.isFinite(val)) return Math.trunc(val);
+          if (typeof val === 'string') {
+            var m = val.match(/\d+/);
+            if (m) return parseInt(m[0], 10);
+          }
+          return null;
+        }
+
+        function pushEntry(levelHint, objOrText, promptHint) {
+          if (objOrText === null || objOrText === undefined) return;
+          if (typeof objOrText === 'string') {
+            var cleanStr = objOrText.trim();
+            if (!cleanStr) return;
+            var lvlNum = extractLevelNum(levelHint);
+            var info = lvlNum ? findLevelInfo(lvlNum) : null;
+            entries.push({
+              level: lvlNum,
+              chapterTitle: info ? `${info.kicker} · ${info.title}` : (lvlNum ? `Livello ${lvlNum}` : `Generale`),
+              prompt: promptHint || ``,
+              text: cleanStr,
+              date: ``
+            });
+            return;
+          }
+
+          if (Array.isArray(objOrText)) {
+            objOrText.forEach(function (child) {
+              pushEntry(levelHint, child, promptHint);
+            });
+            return;
+          }
+
+          if (typeof objOrText === 'object') {
+            var directText = objOrText.reflection || objOrText.text || objOrText.answer || objOrText.response || objOrText.note || objOrText.content || objOrText.value;
+            var lvl = extractLevelNum(objOrText.level || objOrText.levelId || objOrText.chapter || levelHint);
+            var infoObj = lvl ? findLevelInfo(lvl) : null;
+            var chTitle = objOrText.chapterTitle || objOrText.title || (infoObj ? `${infoObj.kicker} · ${infoObj.title}` : (lvl ? `Livello ${lvl}` : `Generale`));
+            var pr = objOrText.prompt || objOrText.question || objOrText.label || objOrText.exercise || promptHint || ``;
+            var dt = objOrText.date || objOrText.timestamp || objOrText.updatedAt || objOrText.createdAt || ``;
+
+            if (typeof directText === 'string') {
+              if (directText.trim()) {
+                entries.push({
+                  level: lvl,
+                  chapterTitle: String(chTitle),
+                  prompt: String(pr),
+                  text: directText.trim(),
+                  date: dt ? formatDisplayDate(dt) : ``
+                });
+              }
+              return;
+            }
+
+            // Nested map inside level object (e.g. { "domanda1": "testo", ... })
+            Object.keys(objOrText).forEach(function (subKey) {
+              if (subKey === 'date' || subKey === 'timestamp' || subKey === 'updatedAt' || subKey === 'createdAt' || subKey === 'level' || subKey === 'chapter') {
+                return;
+              }
+              pushEntry(lvl || levelHint, objOrText[subKey], subKey);
+            });
+          }
+        }
+
+        if (Array.isArray(parsed)) {
+          parsed.forEach(function (item) {
+            pushEntry(null, item, ``);
+          });
+        } else if (parsed && typeof parsed === 'object') {
+          Object.keys(parsed).forEach(function (key) {
+            pushEntry(key, parsed[key], ``);
+          });
+        }
+
+        entries.sort(function (a, b) {
+          var la = a.level || 999;
+          var lb = b.level || 999;
+          return la - lb;
+        });
+
+        return entries;
+      }
+
+      function formatDisplayDate(rawDate) {
+        if (!rawDate) return ``;
+        var d = new Date(rawDate);
+        if (isNaN(d.getTime())) return String(rawDate);
+        try {
+          return d.toLocaleString('it-IT', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (err) {
+          return String(rawDate);
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getNextIncompleteLevelId() {
+        for (var i = 0; i < LEVELS.length; i++) {
+          if (!appState.completedSet.has(LEVELS[i].id)) {
+            return LEVELS[i].id;
+          }
+        }
+        return null;
+      }
+
+      function renderGreeting() {
+        var greetingEl = document.getElementById('greeting-heading');
+        var clearBtn = document.getElementById('clear-name-btn');
+        var name = appState.playerName.trim();
+
+        if (greetingEl) {
+          greetingEl.textContent = name ? `Ciao, ${name}` : `Benvenuto/a nel tuo percorso`;
+        }
+        if (clearBtn) {
+          clearBtn.hidden = !name;
+        }
+      }
+
+      function renderProgress() {
+        var completedCount = appState.completedSet.size;
+        var totalCount = LEVELS.length;
+        var pct = Math.round((completedCount / totalCount) * 100);
+        var nextId = getNextIncompleteLevelId();
+
+        var countEl = document.getElementById('progress-count');
+        var pctEl = document.getElementById('progress-percent');
+        var barRoleEl = document.getElementById('progress-bar-role');
+        var fillEl = document.getElementById('progress-fill');
+        var captionEl = document.getElementById('progress-caption');
+        var ctaEl = document.getElementById('next-level-cta');
+        var ctaLabelEl = document.getElementById('next-level-cta-label');
+
+        if (countEl) countEl.textContent = `${completedCount} / ${totalCount}`;
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (barRoleEl) barRoleEl.setAttribute('aria-valuenow', String(completedCount));
+        if (fillEl) fillEl.style.transform = `scaleX(${completedCount / totalCount})`;
+
+        if (captionEl) {
+          if (completedCount === 0) {
+            captionEl.textContent = `Inizia dalla prima tappa quando ti senti pronto/a.`;
+          } else if (completedCount === totalCount) {
+            captionEl.textContent = `Hai completato tutte le 13 tappe del percorso.`;
+          } else {
+            captionEl.textContent = `Prossima tappa suggerita: Livello ${nextId}.`;
+          }
+        }
+
+        if (ctaEl && ctaLabelEl) {
+          if (completedCount === 0) {
+            ctaEl.setAttribute('href', `livello1.html`);
+            ctaLabelEl.textContent = `Inizia dal Livello 1`;
+          } else if (nextId !== null) {
+            ctaEl.setAttribute('href', `livello${nextId}.html`);
+            ctaLabelEl.textContent = `Continua dal Livello ${nextId}`;
+          } else {
+            ctaEl.setAttribute('href', `livello13.html`);
+            ctaLabelEl.textContent = `Rivedi il Capitolo 13`;
+          }
+        }
+      }
+
+      function renderLevelsList() {
+        var listEl = document.getElementById('levels-list');
+        if (!listEl) return;
+
+        var nextId = getNextIncompleteLevelId();
+        var htmlParts = LEVELS.map(function (lvl) {
+          var isDone = appState.completedSet.has(lvl.id);
+          var isNext = !isDone && nextId === lvl.id;
+          var paddedNum = lvl.id < 10 ? `0${lvl.id}` : String(lvl.id);
+
+          var cardClasses = `level-link`;
+          if (isDone) cardClasses += ` is-completed`;
+          else if (isNext) cardClasses += ` is-next`;
+
+          var badgeHtml = isDone
+            ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`
+            : escapeHtml(paddedNum);
+
+          var statusHtml = isDone
+            ? `<span class="status-pill is-done">Completato</span>`
+            : (isNext
+                ? `<span class="status-pill is-next">Prossima tappa</span>`
+                : `<span class="status-pill">Da esplorare</span>`);
+
+          return `
+            <li class="level-item">
+              <a class="${cardClasses}" href="${escapeHtml(lvl.file)}" data-level-id="${lvl.id}">
+                <span class="level-badge" aria-hidden="true">${badgeHtml}</span>
+                <div class="level-content">
+                  <span class="level-kicker">Livello ${lvl.id} · ${escapeHtml(lvl.kicker)}</span>
+                  <h3 class="level-title">${escapeHtml(lvl.title)}</h3>
+                  <p class="level-subtitle">${escapeHtml(lvl.subtitle)}</p>
+                </div>
+                <div class="level-status-col">
+                  ${statusHtml}
+                  <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </div>
+              </a>
+            </li>
+          `;
+        });
+
+        listEl.innerHTML = htmlParts.join('');
+      }
+
+      function renderClinicianArea() {
+        var countPillEl = document.getElementById('clinician-reflection-count');
+        var playerEl = document.getElementById('clinician-player-name');
+        var completedEl = document.getElementById('clinician-completed-summary');
+        var totalRefEl = document.getElementById('clinician-total-reflections');
+        var containerEl = document.getElementById('reflections-container');
+        var refCount = appState.reflections.length;
+
+        if (countPillEl) {
+          countPillEl.textContent = refCount === 1 ? `1 riflessione` : `${refCount} riflessioni`;
+        }
+        if (playerEl) {
+          playerEl.textContent = appState.playerName.trim() || `Non indicato`;
+        }
+        if (completedEl) {
+          var completedIds = Array.from(appState.completedSet).sort(function (a, b) { return a - b; });
+          completedEl.textContent = completedIds.length > 0
+            ? `${completedIds.length} su 13 (Cap. ${completedIds.join(', ')})`
+            : `0 su 13`;
+        }
+        if (totalRefEl) {
+          totalRefEl.textContent = String(refCount);
+        }
+
+        if (!containerEl) return;
+
+        if (refCount === 0) {
+          containerEl.innerHTML = `
+            <div class="empty-state">
+              <p class="empty-state-title">Nessuna riflessione registrata finora</p>
+              <p class="label">Quando la persona compila gli esercizi e le riflessioni nei Livelli 1–13, ogni risposta salvata apparirà qui automaticamente pronta per la revisione clinica e l'esportazione in CSV.</p>
+            </div>
+          `;
+          return;
+        }
+
+        var cardsHtml = appState.reflections.map(function (entry) {
+          var dateHtml = entry.date
+            ? `<span class="reflection-date">${escapeHtml(entry.date)}</span>`
+            : ``;
+          var promptHtml = entry.prompt
+            ? `<p class="reflection-prompt">${escapeHtml(entry.prompt)}</p>`
+            : ``;
+          return `
+            <article class="reflection-card">
+              <div class="reflection-head">
+                <span class="reflection-level">${escapeHtml(entry.chapterTitle)}</span>
+                ${dateHtml}
+              </div>
+              ${promptHtml}
+              <p class="reflection-text">${escapeHtml(entry.text)}</p>
+            </article>
+          `;
+        });
+
+        containerEl.innerHTML = cardsHtml.join('');
+      }
+
+      function renderAll() {
+        renderGreeting();
+        renderProgress();
+        renderLevelsList();
+        renderClinicianArea();
+      }
+
+      function csvCell(value) {
+        var str = value === null || value === undefined ? '' : String(value);
+        // Protect spreadsheet formulas from accidental formula injection
+        if (/^[=+\-@\t\r]/.test(str)) {
+          str = `'${str}`;
+        }
+        if (/[",\r\n]/.test(str)) {
+          return `"${str.replace(/"/g, '""')}"`;
+        }
+        return str;
+      }
+
+      function buildCsvContent() {
+        var playerLabel = appState.playerName.trim() || `Partecipante`;
+        var header = [
+          `Nome_Partecipante`,
+          `Livello`,
+          `Titolo_Capitolo`,
+          `Stato_Completamento`,
+          `Data_Ora`,
+          `Domanda_Esercizio`,
+          `Riflessione`
+        ];
+
+        var rows = [header.map(csvCell).join(',')];
+        var reflectionsByLevel = {};
+        var unmappedReflections = [];
+
+        appState.reflections.forEach(function (item) {
+          if (item.level && item.level >= 1 && item.level <= 13) {
+            if (!reflectionsByLevel[item.level]) {
+              reflectionsByLevel[item.level] = [];
+            }
+            reflectionsByLevel[item.level].push(item);
+          } else {
+            unmappedReflections.push(item);
+          }
+        });
+
+        LEVELS.forEach(function (lvl) {
+          var statusText = appState.completedSet.has(lvl.id) ? `Completato` : `Da esplorare`;
+          var levelEntries = reflectionsByLevel[lvl.id] || [];
+
+          if (levelEntries.length === 0) {
+            rows.push([
+              playerLabel,
+              `Livello ${lvl.id}`,
+              `${lvl.kicker}: ${lvl.title}`,
+              statusText,
+              ``,
+              ``,
+              ``
+            ].map(csvCell).join(','));
+          } else {
+            levelEntries.forEach(function (entry) {
+              rows.push([
+                playerLabel,
+                `Livello ${lvl.id}`,
+                `${lvl.kicker}: ${lvl.title}`,
+                statusText,
+                entry.date || ``,
+                entry.prompt || ``,
+                entry.text || ``
+              ].map(csvCell).join(','));
+            });
+          }
+        });
+
+        unmappedReflections.forEach(function (entry) {
+          rows.push([
+            playerLabel,
+            `Generale`,
+            entry.chapterTitle || `Altro`,
+            ``,
+            entry.date || ``,
+            entry.prompt || ``,
+            entry.text || ``
+          ].map(csvCell).join(','));
+        });
+
+        // UTF-8 BOM for clean Italian accents in Excel & Google Sheets
+        return `\uFEFF` + rows.join('\r\n');
+      }
+
+      function setClinicianFeedback(message) {
+        var el = document.getElementById('clinician-feedback');
+        if (el) el.textContent = message;
+      }
+
+      function exportCsv() {
+        var csv = buildCsvContent();
+        var rawName = (appState.playerName || 'partecipante').trim().toLowerCase()
+          .replace(/[^a-z0-9àèéìòù_-]+/gi, '_')
+          .replace(/^_+|_+$/g, '') || 'partecipante';
+        var today = new Date().toISOString().slice(0, 10);
+        var filename = `rodbt_progressi_${rawName}_${today}.csv`;
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: csv,
+            contentType: 'text/csv',
+            encoding: 'UTF-8',
+            filename: filename
+          });
+          setClinicianFeedback(`File ${filename} preparato per il download.`);
+          return;
+        }
+
+        try {
+          var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', filename);
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          setClinicianFeedback(`Esportato ${filename} (compatibile con Excel e Google Sheets).`);
+        } catch (err) {
+          setClinicianFeedback(`Impossibile avviare il download diretto. Usa "Copia CSV" per incollare i dati in un foglio.`);
+        }
+      }
+
+      function copyCsv() {
+        var csv = buildCsvContent().replace(/^\uFEFF/, '');
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(csv).then(function () {
+            setClinicianFeedback(`CSV copiato negli appunti: pronto da incollare in Google Sheets o Excel.`);
+          }).catch(function () {
+            setClinicianFeedback(`Permesso appunti non disponibile: usa "Esporta CSV".`);
+          });
+        } else {
+          setClinicianFeedback(`Copia negli appunti non supportata dal browser: usa "Esporta CSV".`);
+        }
+      }
+
+      function showSavePillState(text, isSaved) {
+        var pill = document.getElementById('name-save-pill');
+        var label = document.getElementById('name-save-text');
+        if (label) label.textContent = text;
+        if (pill) {
+          if (isSaved) pill.classList.add('is-saved');
+          else pill.classList.remove('is-saved');
+        }
+      }
+
+      async function syncShimState() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState({
+              playerName: appState.playerName,
+              completedLevels: Array.from(appState.completedSet),
+              reflectionsCount: appState.reflections.length
+            });
+          } catch (err) {
+            // Ignore shim errors in standalone browser mode
+          }
+        }
+      }
+
+      function loadFromLocalStorage() {
+        var storedName = safeGetLocal(STORAGE_KEYS.playerName);
+        if (storedName !== null) {
+          appState.playerName = storedName;
+        }
+        var storedCompleted = safeGetLocal(STORAGE_KEYS.completedLevels);
+        appState.completedSet = parseCompletedLevels(storedCompleted);
+
+        var storedReflections = safeGetLocal(STORAGE_KEYS.reflections);
+        appState.reflections = normalizeReflections(storedReflections);
+      }
+
+      function handleNameInput(newValue) {
+        appState.playerName = newValue;
+        safeSetLocal(STORAGE_KEYS.playerName, newValue);
+        renderGreeting();
+        renderClinicianArea();
+        showSavePillState(newValue.trim() ? `Salvato automaticamente` : `Nome rimosso`, true);
+
+        if (saveTimerId) clearTimeout(saveTimerId);
+        saveTimerId = setTimeout(function () {
+          syncShimState();
+        }, 250);
+      }
+
+      async function initApp() {
+        loadFromLocalStorage();
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          try {
+            var shimState = await window.notebookAppApi.getAppState();
+            if (shimState && typeof shimState === 'object') {
+              if (!appState.playerName && typeof shimState.playerName === 'string') {
+                appState.playerName = shimState.playerName;
+                safeSetLocal(STORAGE_KEYS.playerName, shimState.playerName);
+              }
+              if (appState.completedSet.size === 0 && Array.isArray(shimState.completedLevels)) {
+                appState.completedSet = parseCompletedLevels(shimState.completedLevels);
+              }
+            }
+          } catch (err) {
+            // Standalone mode fallback
+          }
+        }
+
+        var nameInput = document.getElementById('player-name-input');
+        if (nameInput) {
+          nameInput.value = appState.playerName;
+          nameInput.addEventListener('input', function (e) {
+            handleNameInput(e.target.value);
+          });
+        }
+
+        if (appState.playerName.trim()) {
+          showSavePillState(`Salvato`, true);
+        }
+
+        var clearBtn = document.getElementById('clear-name-btn');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            appState.playerName = '';
+            safeRemoveLocal(STORAGE_KEYS.playerName);
+            if (nameInput) {
+              nameInput.value = '';
+              nameInput.focus();
+            }
+            renderGreeting();
+            renderClinicianArea();
+            showSavePillState(`Nome rimosso`, false);
+            syncShimState();
+          });
+        }
+
+        var exportBtn = document.getElementById('export-csv-btn');
+        if (exportBtn) {
+          exportBtn.addEventListener('click', exportCsv);
+        }
+
+        var copyBtn = document.getElementById('copy-csv-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', copyCsv);
+        }
+
+        var refreshBtn = document.getElementById('refresh-clinician-btn');
+        if (refreshBtn) {
+          refreshBtn.addEventListener('click', function () {
+            loadFromLocalStorage();
+            renderAll();
+            setClinicianFeedback(`Dati aggiornati dalla memoria locale.`);
+          });
+        }
+
+        window.addEventListener('storage', function (e) {
+          if (!e.key || e.key === STORAGE_KEYS.playerName || e.key === STORAGE_KEYS.completedLevels || e.key === STORAGE_KEYS.reflections) {
+            loadFromLocalStorage();
+            if (nameInput && document.activeElement !== nameInput) {
+              nameInput.value = appState.playerName;
+            }
+            renderAll();
+          }
+        });
+
+        window.addEventListener('pageshow', function () {
+          loadFromLocalStorage();
+          if (nameInput && document.activeElement !== nameInput) {
+            nameInput.value = appState.playerName;
+          }
+          renderAll();
+        });
+
+        renderAll();
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>

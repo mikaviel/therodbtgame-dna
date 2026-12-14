@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Livello 6: Segnalazione Sociale e "Armatura" — Percorso RO-DBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fae5e4;
+      --on-error-container: #7a1c1b;
+
+      /* Semantic */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Comic illustration tokens (no raw hex in body/SVG) */
+      --comic-paper: #fdfaf4;
+      --comic-ink: #2a302b;
+      --comic-skin: #f0cbb1;
+      --comic-skin-shadow: #dfb192;
+      --comic-hair: #4b3a32;
+      --comic-hair-friend: #6b4e3d;
+      --comic-shirt-1: #4b6b78;
+      --comic-shirt-2: #8f5822;
+      --comic-shirt-3: #366948;
+      --comic-armor: #737872;
+      --comic-armor-tint: #e3e6e4;
+      --comic-bubble: #ffffff;
+      --comic-thought: #f2d4a7;
+      --comic-leaf: #d8efe0;
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.75);
+      --focus-ring: 0 0 0 3px rgb(54 105 72 / 0.28);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 820px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & top nav */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container-low);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .level-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Hero / Title block */
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Cards (Canopy loam layers) */
+    .card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card.is-leaf-highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Player bar */
+    .player-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .textarea-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--comic-paper);
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea-input {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .text-input:focus, .textarea-input:focus, .select-input:focus {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+      outline: none;
+    }
+
+    .save-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .save-badge.is-saved {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Progress & Canopy Almanac / Stage Strip */
+    .progress-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .season-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-top: var(--space-xs);
+    }
+
+    .season-cells {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .stage-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .stage-cell:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .stage-cell.is-current {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+    .stage-cell.is-done {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .stage-cell:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.96875rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-danger {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Comic Stage Frame */
+    .stage-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: stageFadeIn var(--dur-long) var(--ease-out);
+    }
+
+    @keyframes stageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .comic-frame {
+      background-color: var(--comic-paper);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--comic-ink);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .comic-svg-wrap {
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--background);
+      border: var(--border-soft);
+    }
+
+    .comic-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .comic-dialogues {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .speech-bubble {
+      background-color: var(--comic-bubble);
+      border: 1.5px solid var(--comic-ink);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      line-height: 1.48;
+    }
+    .speech-bubble.is-thought {
+      background-color: var(--tertiary-container);
+      border-style: dashed;
+      color: var(--on-tertiary-container);
+    }
+    .speech-bubble.is-safe {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .bubble-speaker {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .speech-bubble.is-safe .bubble-speaker {
+      color: var(--on-primary-container);
+    }
+    .speech-bubble.is-thought .bubble-speaker {
+      color: var(--on-tertiary-container);
+    }
+
+    /* Choices */
+    .question-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background-color: var(--comic-paper);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .choice-btn.is-correct {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .choice-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .choice-btn.is-correct .choice-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-wrong .choice-letter {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Psychoeducation Feedback Box */
+    .feedback-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 4px solid var(--primary);
+      background-color: var(--comic-paper);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box[data-status="alert"] {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-box[data-status="ok"] {
+      border-left-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Interactive Workbook Practice Box */
+    .practice-box {
+      background-color: var(--comic-paper);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .varies-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pill-choice {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .pill-choice.is-selected {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .proves-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .ws68-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .ws68-day-btn {
+      min-height: 54px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+    }
+    .ws68-day-btn[data-val="S"] {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .ws68-day-btn[data-val="N"] {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    .stage-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-top: var(--space-sm);
+    }
+
+    /* Completion & Clinician KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background-color: var(--comic-paper);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--comic-paper);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    th {
+      background-color: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .status-chip.is-ok {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-chip.is-warn {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .clinician-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .inline-status {
+      font-size: 0.875rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .summary-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .source-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .player-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ws68-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .stage-nav {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .stage-nav .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <a href="index.html" class="nav-link">← Menu principale</a>
+      <div class="top-actions">
+        <span class="level-pill">Livello 6 · Capitolo 6</span>
+        <button type="button" id="clinician-toggle-btn" class="btn btn-secondary" onclick="toggleClinicianView()">Area Clinico</button>
+      </div>
+    </header>
+
+    <!-- Title Block -->
+    <section class="hero-block">
+      <p class="kicker">Percorso RO-DBT per i Disturbi Alimentari</p>
+      <h1>Segnalazione Sociale e “Armatura”</h1>
+      <p class="lede">Esplora come i segnali non verbali influenzano le relazioni e impara ad ammorbidire la corazza dell’ipercontrollo attraverso sicurezza sociale, VARIEs, PROVEs e DEEP.</p>
+    </section>
+
+    <!-- Shared Player Name Strip -->
+    <section class="player-strip" aria-label="Profilo partecipante">
+      <div class="field-group">
+        <label for="player-name-input" class="field-label">Nome del partecipante (memoria condivisa)</label>
+        <input type="text" id="player-name-input" class="text-input" placeholder="Inserisci il tuo nome…" oninput="handlePlayerNameChange(this.value)">
+      </div>
+      <div id="player-save-status" class="save-badge" aria-live="polite">In attesa di salvataggio</div>
+    </section>
+
+    <!-- Progress Bar & Stage Strip -->
+    <section class="progress-panel" aria-label="Avanzamento del livello">
+      <div class="progress-header">
+        <span id="progress-label" class="progress-label">Tappa 1 di 6</span>
+        <span id="progress-pct" class="progress-label">0% completato</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="season-strip">
+        <span class="progress-label">Mappa delle tappe</span>
+        <div id="stage-strip" class="season-cells"></div>
+      </div>
+    </section>
+
+    <!-- Main Stage Game View -->
+    <main id="game-view" class="card stage-card">
+      <div>
+        <p id="stage-kicker" class="kicker"></p>
+        <h2 id="stage-title"></h2>
+        <p id="stage-subtitle" class="lede"></p>
+      </div>
+
+      <!-- Illustrated Comic Panel -->
+      <div class="comic-frame">
+        <div id="comic-svg-slot" class="comic-svg-wrap" aria-hidden="true"></div>
+        <div id="comic-dialogue-slot" class="comic-dialogues"></div>
+      </div>
+
+      <!-- Multiple Choice Question -->
+      <div>
+        <p id="question-prompt" class="question-heading"></p>
+      </div>
+      <div id="choices-container" class="choices-list"></div>
+
+      <!-- Psychoeducational Feedback Box -->
+      <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite">
+        <span id="feedback-badge" class="feedback-badge"></span>
+        <h3 id="feedback-title"></h3>
+        <p id="feedback-body" style="margin: 0;"></p>
+      </div>
+
+      <!-- Optional Workbook Practice Box (unlocked on stage completion or available directly) -->
+      <section id="practice-box" class="practice-box hidden" aria-label="Esercizio pratico del manuale">
+        <h3 id="practice-title"></h3>
+        <p id="practice-desc" style="margin: 0; color: var(--on-surface-variant);"></p>
+        <div id="practice-content"></div>
+      </section>
+
+      <!-- Stage Navigation Footer -->
+      <div class="stage-nav">
+        <button type="button" id="prev-stage-btn" class="btn btn-secondary" onclick="goToPrevStage()">← Tappa precedente</button>
+        <button type="button" id="next-stage-btn" class="btn btn-primary" onclick="goToNextStage()" disabled>Prossima tappa →</button>
+      </div>
+    </main>
+
+    <!-- Chapter Completion View -->
+    <section id="completion-view" class="card is-leaf-highlight hidden" aria-label="Completamento Livello 6">
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <p class="kicker" style="color: var(--on-primary-container);">Capitolo 6 completato</p>
+        <h2 id="completion-greeting">Ottimo lavoro!</h2>
+        <p style="margin: 0;">Hai completato tutte le tappe su <strong>Segnalazione Sociale e “Armatura”</strong>. Lasciar cadere la corazza dell’ipercontrollo non significa perdere protezione, ma permettere agli altri di vedere chi sei davvero e costruire sicurezza condivisa.</p>
+
+        <div id="completion-stats" class="kpi-grid"></div>
+
+        <div class="card" style="background-color: var(--comic-paper); color: var(--on-surface);">
+          <h3 style="margin-bottom: var(--space-sm);">Punti chiave portati con te</h3>
+          <ul class="summary-list">
+            <li><strong>Sicurezza Sociale prima delle parole:</strong> rilassare fronte, mascella e spalle invia sicurezza al sistema nervoso e all’altro.</li>
+            <li><strong>VARIEs (Scheda 6.2):</strong> visualizza, verifica l’esitazione, rinuncia alle prove compulsive, inizia con sicurezza sociale e valuta senza giudizio.</li>
+            <li><strong>PROVEs (Scheda 6.3):</strong> descrivi i fatti, rivela l’emozione senza incolpare, riconosci i bisogni altrui, segui i tuoi valori e pratica l’auto-indagine.</li>
+            <li><strong>DEEP &amp; Scheda 6.8:</strong> allinea i segnali non verbali ai valori e lascia che le cose vadano come devono andare.</li>
+          </ul>
+          <div id="completion-notes" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); padding-top: var(--space-sm);">
+          <a href="livello7.html" class="btn btn-primary">Passa al Livello successivo →</a>
+          <a href="index.html" class="btn btn-secondary">← Torna al Menu principale</a>
+          <button type="button" class="btn btn-secondary" onclick="openClinicianView()">Apri Area Clinico</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinician Area View -->
+    <section id="clinician-view" class="card is-interactive hidden" aria-label="Area Clinico">
+      <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+        <div class="clinician-toolbar">
+          <div>
+            <p class="kicker">Monitoraggio Professionale</p>
+            <h2>Area Clinico — Livello 6</h2>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="closeClinicianView()">← Torna al percorso</button>
+        </div>
+
+        <div id="clinician-kpis" class="kpi-grid"></div>
+
+        <div>
+          <h3 style="margin-bottom: var(--space-sm);">Pattern di “Armatura” emersi dalle scelte</h3>
+          <div id="clinician-patterns" class="kpi-grid"></div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom: var(--space-sm);">Dettaglio tappe e risposte</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tappa</th>
+                  <th>Stato</th>
+                  <th>Tentativi</th>
+                  <th>Risposte errate esplorate</th>
+                </tr>
+              </thead>
+              <tbody id="clinician-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="practice-box">
+          <h3>Schede pratiche compilate dal partecipante</h3>
+          <div id="clinician-practice-summary"></div>
+        </div>
+
+        <div class="clinician-toolbar" style="border-top: var(--border-soft); padding-top: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="btn btn-primary" onclick="exportClinicianCSV()">Esporta CSV (Excel / Google Sheets)</button>
+            <button type="button" id="reset-btn" class="btn btn-danger" onclick="handleResetProgress(this)">Azzera progressi</button>
+          </div>
+          <span id="export-status-msg" class="inline-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-note">
+      Contenuti basati su <em>The Radically Open DBT Workbook for Eating Disorders</em> (Karyn D. Hall, Ellen Astrachan-Fletcher, Mima Simic — Capitolo 6: Schede 6.2 VARIEs, 6.3 PROVEs, 6.7 DEEP, 6.8 Monitoring Social Signaling, Scheda 5.1 e Diario di Auto-Indagine).
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const STAGES = [
+      {
+        id: `tappa_1`,
+        code: `01`,
+        kicker: `Tappa 1 · L’Armatura Invisibile`,
+        title: `Quando il controllo manda un segnale di chiusura`,
+        subtitle: `Sofia è a cena con due amiche. Dentro teme di perdere il controllo e si sente sola, ma indossa una corazza di calma rigida.`,
+        dialogues: [
+          { speaker: `Sofia (pensiero)`, text: `Se mostro ansia davanti al cibo rovinerò la serata. Devo tenere tutto sotto controllo.`, type: `thought` },
+          { speaker: `Sofia (voce piatta)`, text: `Tutto benissimo! Non vi preoccupate per me, sto una meraviglia.`, type: `speech` },
+          { speaker: `Amica`, text: `Sembra così rigida e distante stasera… forse non le va di stare con noi.`, type: `speech` }
+        ],
+        question: `Cosa sta succedendo a livello di segnalazione sociale nella scena?`,
+        choices: [
+          {
+            id: `1a`,
+            letter: `A`,
+            text: `L’armatura protegge il gruppo: nascondere il disagio dimostra maturità e fa stare tranquilli gli altri.`,
+            correct: false,
+            pattern: `Mascheramento emotivo`,
+            feedbackTitle: `Il paradosso dell’armatura`,
+            feedbackBody: `Nella RO-DBT, il mascheramento rigido invia un segnale sociale involontario di distanza e chiusura. Anche se l’intenzione è “non pesare sugli altri”, gli esseri umani percepiscono l’incongruenza tra postura tesa e sorriso fisso come freddezza o rifiuto.`
+          },
+          {
+            id: `1b`,
+            letter: `B`,
+            text: `La corazza dell’ipercontrollo invia un segnale involontario di chiusura, ostacolando proprio la vicinanza che Sofia desidera.`,
+            correct: true,
+            pattern: ``,
+            feedbackTitle: `Segnalazione sociale compresa`,
+            feedbackBody: `Esatto. In RO-DBT è il segnale sociale — postura, sguardo, tono di voce e micro-espressioni — a costruire o bloccare i legami. L’armatura nasce per proteggerci dalla vulnerabilità, ma finisce per isolarci.`
+          },
+          {
+            id: `1c`,
+            letter: `C`,
+            text: `Sofia dovrebbe evitare le cene finché non riuscirà a non provare alcuna ansia a tavola.`,
+            correct: false,
+            pattern: `Ritiro ed evitamento`,
+            feedbackTitle: `L’evitamento rinforza la minaccia`,
+            feedbackBody: `Evitare la socialità condivisa conferma al sistema nervoso che il contesto relazionale e il cibo sono pericoli insormontabili. L’obiettivo non è eliminare l’ansia prima di vivere, ma imparare a segnalare apertura anche quando è presente un po’ di disagio.`
+          }
+        ],
+        practiceType: null
+      },
+      {
+        id: `tappa_2`,
+        code: `02`,
+        kicker: `Tappa 2 · Scheda 5.1 & Fisiologia`,
+        title: `Attivare la sicurezza sociale prima di rispondere`,
+        subtitle: `Un’amica chiede con premura: «Come mai mangi poco stasera?». Il sistema di allerta di Sofia vorrebbe scattare.`,
+        dialogues: [
+          { speaker: `Amica`, text: `Ehi, va tutto bene? Ti vedo molto silenziosa stasera.`, type: `speech` },
+          { speaker: `Sistema di Allerta (sinistra)`, text: `Mascella serrata, respiro corto, sguardo basso: “Devo difendermi o cambiare subito discorso!”.`, type: `thought` },
+          { speaker: `Sicurezza Sociale (destra)`, text: `Espirazione lenta, spalle morbide, sguardo gentile: posso restare presente senza corazza.`, type: `safe` }
+        ],
+        question: `Qual è il primo passo efficace nella RO-DBT per abbassare l’armatura prima di parlare?`,
+        choices: [
+          {
+            id: `2a`,
+            letter: `A`,
+            text: `Ripassare mentalmente la frase perfetta più volte per evitare qualsiasi imbarazzo.`,
+            correct: false,
+            pattern: `Pianificazione compulsiva`,
+            feedbackTitle: `La prova mentale mantiene l’allerta`,
+            feedbackBody: `La preparazione eccessiva e il rimuginio prima di parlare tengono acceso il sistema simpatico di difesa. Il corpo rimane rigido e le parole arrivano comunque distaccate.`
+          },
+          {
+            id: `2b`,
+            letter: `B`,
+            text: `Usare il sarcasmo o fare una battuta veloce per spostare l’attenzione dall’argomento.`,
+            correct: false,
+            pattern: `Deviazione difensiva (Push-back)`,
+            feedbackTitle: `Il segnale di allontanamento`,
+            feedbackBody: `Deviare con ironia o chiusura rapida funziona come uno scudo momentaneo, ma lascia l’altra persona spiazzata o respinta e rafforza la solitudine.`
+          },
+          {
+            id: `2c`,
+            letter: `C`,
+            text: `Attivare la sicurezza sociale nel corpo: espirare lentamente, ammorbidire fronte e spalle e accennare un mezzo sorriso aperto.`,
+            correct: true,
+            pattern: ``,
+            feedbackTitle: `Fisiologia prima delle parole`,
+            feedbackBody: `Ottimo! Come insegna la Scheda 5.1, quando rilassi i muscoli del volto e rallenti l’espirazione invii un messaggio di sicurezza al tuo cervello e all’interlocutore, rendendo naturale una risposta autentica.`
+          }
+        ],
+        practiceType: null
+      },
+      {
+        id: `tappa_3`,
+        code: `03`,
+        kicker: `Tappa 3 · Scheda 6.2 VARIEs`,
+        title: `Rompere le regole rigide con VARIEs`,
+        subtitle: `Un collega propone una pausa caffè insieme. La regola rigida interna urla: «Mai fuori programma!».`,
+        dialogues: [
+          { speaker: `Collega`, text: `Ti va di fare dieci minuti di pausa al bar qui sotto insieme?`, type: `speech` },
+          { speaker: `Regola dell’armatura`, text: `Non è previsto nella tua tabella oraria. Se cambi piano perderai il controllo!`, type: `thought` },
+          { speaker: `Mente Flessibile`, text: `Posso usare VARIEs: Visualizza · Accuratezza · Rinuncia alle prove · Inizia · Valuta senza giudizio.`, type: `safe` }
+        ],
+        question: `Quale sequenza applica correttamente l’acronimo VARIEs (Scheda 6.2)?`,
+        choices: [
+          {
+            id: `3a`,
+            letter: `A`,
+            text: `Visualizzare i rischi peggiori, preparare ogni dettaglio della conversazione e poi decidere se accettare.`,
+            correct: false,
+            pattern: `Pianificazione compulsiva`,
+            feedbackTitle: `Attenzione alla “R” di VARIEs`,
+            feedbackBody: `La “R” sta per Relinquish: rinunciare alla pianificazione compulsiva, alle prove mentali e alla preparazione eccessiva. Se continui a pianificare ogni parola, l’armatura resta intatta.`
+          },
+          {
+            id: `3b`,
+            letter: `B`,
+            text: `Visualizzare il nuovo gesto, verificare l’accuratezza dell’esitazione, rinunciare alla pianificazione compulsiva, attivare la sicurezza sociale per iniziare e valutare senza giudizio.`,
+            correct: true,
+            pattern: ``,
+            feedbackTitle: `Pronti a rompere qualche regola!`,
+            feedbackBody: `Perfetto. VARIEs aiuta a distinguere un pericolo reale da una vecchia abitudine di ipercontrollo, trasformando la pausa caffè in un piccolo esperimento di flessibilità.`
+          },
+          {
+            id: `3c`,
+            letter: `C`,
+            text: `Accettare sforzandosi al massimo e poi fare un’analisi severa su ogni momento di disagio provato.`,
+            correct: false,
+            pattern: `Autocritica punitiva`,
+            feedbackTitle: `La “E” è valutazione senza giudizio`,
+            feedbackBody: `Analizzarsi con durezza dopo un tentativo coraggioso spegne la motivazione. La “E” finale chiede di valutare l’esito con curiosità non giudicante, come farebbe uno scienziato gentile.`
+          }
+        ],
+        practiceType: `varies`
+      },
+      {
+        id: `tappa_4`,
+        code: `04`,
+        kicker: `Tappa 4 · Scheda 6.3 PROVEs`,
+        title: `Esprimere bisogni senza corazza né colpe`,
+        subtitle: `A casa, il partner chiede con ansia se Sofia abbia mangiato a pranzo. Sofia sente pressione, ma vuole evitare sia il mutismo sia lo scontro.`,
+        dialogues: [
+          { speaker: `Partner`, text: `Hai mangiato tutto a pranzo oggi? Dimmi la verità, ero preoccupato.`, type: `speech` },
+          { speaker: `Vecchi riflessi (barrati)`, text: `Mutismo gelido (“Pull-back”) oppure attacco brusco (“Mi stai soffocando!”).`, type: `thought` },
+          { speaker: `Flexible Mind PROVEs`, text: `Fatti (P) · Emozione senza colpa (R) · Bisogno dell’altro (O) · Valori (V) · Auto-indagine (E).`, type: `safe` }
+        ],
+        question: `Come si costruisce un’affermazione autentica e flessibile con PROVEs (Scheda 6.3)?`,
+        choices: [
+          {
+            id: `4a`,
+            letter: `A`,
+            text: `«Sì sì, tutto perfetto, non ti preoccupare!», reprimendo il fastidio per evitare qualsiasi tensione.`,
+            correct: false,
+            pattern: `Compiacenza e falsa armonia`,
+            feedbackTitle: `L’armatura della compiacenza`,
+            feedbackBody: `Dire sempre “tutto bene” per evitare attriti sacrifica i tuoi obiettivi valoriali (V) e impedisce all’altro di conoscerti davvero, accumulando tensione silenziosa.`
+          },
+          {
+            id: `4b`,
+            letter: `B`,
+            text: `«È colpa tua se mi agito, smettila di controllarmi così!»`,
+            correct: false,
+            pattern: `Deviazione difensiva (Push-back)`,
+            feedbackTitle: `Rivelare senza incolpare (R)`,
+            feedbackBody: `La “R” di PROVEs invita a rivelare la propria emozione in prima persona (“mi sento sotto pressione”) senza accusare o attaccare l’altra persona.`
+          },
+          {
+            id: `4c`,
+            letter: `C`,
+            text: `Descrivere la circostanza, rivelare l’emozione senza incolpare, riconoscere la premura dell’altro, guidare la richiesta con i propri valori e verificare con auto-indagine.`,
+            correct: true,
+            pattern: ``,
+            feedbackTitle: `Assertività flessibile in azione`,
+            feedbackBody: `Esatto! PROVEs unisce fermezza gentile, vulnerabilità autentica ed empatia verso i bisogni dell’altro. Ora puoi provare a comporre la tua frase nella scheda qui sotto.`
+          }
+        ],
+        practiceType: `proves`
+      },
+      {
+        id: `tappa_5`,
+        code: `05`,
+        kicker: `Tappa 5 · Scheda 6.7 DEEP`,
+        title: `Allineare corpo e parole con DEEP`,
+        subtitle: `Le parole possono dire apertura, ma se braccia e sguardo restano blindati il messaggio non arriva.`,
+        dialogues: [
+          { speaker: `Segnale incongruente (sinistra)`, text: `Braccia conserte, sguardo altrove: “Certo, sono proprio contenta di vederti.”`, type: `thought` },
+          { speaker: `Segnale DEEP (destra)`, text: `Postura aperta, sguardo presente, voce calda: parole e corpo raccontano lo stesso valore.`, type: `safe` }
+        ],
+        question: `Perché l’allineamento non verbale della “E” di DEEP (Effectively Express) è così importante?`,
+        choices: [
+          {
+            id: `5a`,
+            letter: `A`,
+            text: `Perché parole e segnali corporei coerenti con il proprio valore rendono credibile l’apertura, permettendo poi di esaminare l’esito e fare pratica costante.`,
+            correct: true,
+            pattern: ``,
+            feedbackTitle: `Coerenza tra dentro e fuori`,
+            feedbackBody: `Proprio così! Con DEEP determini il valore e l’emozione da esprimere (D), allinei postura, sguardo e tono (E), esamini con auto-indagine ciò che accade (E) e pratichi con frequenza (P).`
+          },
+          {
+            id: `5b`,
+            letter: `B`,
+            text: `Perché il contenuto verbale è l’unica cosa che conta: se scegli le parole giuste, il tono di voce non influisce.`,
+            correct: false,
+            pattern: `Mascheramento emotivo`,
+            feedbackTitle: `Il primato del linguaggio non verbale`,
+            feedbackBody: `Gli interlocutori leggono prosodia, tensione facciale e postura in millisecondi. Quando il corpo resta in armatura, le parole gentili suonano formali o distanti.`
+          },
+          {
+            id: `5c`,
+            letter: `C`,
+            text: `Perché bisogna esibire sempre entusiasmo brillante, anche quando si prova fatica o tristezza.`,
+            correct: false,
+            pattern: `Compiacenza e falsa armonia`,
+            feedbackTitle: `Autenticità, non recitazione`,
+            feedbackBody: `DEEP non chiede di fingere felicità. Chiede di esprimere l’emozione autentica coerente con il tuo valore relazionale, usando segnali non verbali aperti e non difensivi.`
+          }
+        ],
+        practiceType: null
+      },
+      {
+        id: `tappa_6`,
+        code: `06`,
+        kicker: `Tappa 6 · Scheda 6.8 & Auto-Indagine`,
+        title: `Lasciar andare l’esito e praticare auto-indagine`,
+        subtitle: `Sofia ha condiviso un bisogno autentico e ha ricevuto una risposta breve. L’impulso vorrebbe rimettere l’armatura.`,
+        dialogues: [
+          { speaker: `Impulso dell’ipercontrollo`, text: `Ha risposto con una sola parola! Avrò sbagliato tutto? Devo subito scrivere per giustificarmi!`, type: `thought` },
+          { speaker: `Mente Flessibile (Scheda 6.8)`, text: `Ho segnalato con autenticità. Ora lascio che le cose vadano come devono andare e osservo con curiosità.`, type: `safe` }
+        ],
+        question: `Dopo esserti espressa in modo aperto senza poter controllare la risposta dell’altro, qual è il passo RO-DBT più sano?`,
+        choices: [
+          {
+            id: `6a`,
+            letter: `A`,
+            text: `Inviare subito messaggi di spiegazione e scuse per assicurarsi che l’altro non sia minimamente contrariato.`,
+            correct: false,
+            pattern: `Bisogno di certezza e iper-riparazione`,
+            feedbackTitle: `Tollerare l’incertezza relazionale`,
+            feedbackBody: `Correre a “riparare” ogni minima ambiguità rimette in moto il controllo. Nella RO-DBT alleniamo la fiducia che l’altra persona sappia gestire le proprie reazioni senza il nostro soccorso immediato.`
+          },
+          {
+            id: `6b`,
+            letter: `B`,
+            text: `Decidere che aprirsi è troppo rischioso e tornare al silenzio protettivo.`,
+            correct: false,
+            pattern: `Ritiro ed evitamento`,
+            feedbackTitle: `Un momento incerto non è un fallimento`,
+            feedbackBody: `Una risposta breve può dipendere da mille motivi esterni (fretta, stanchezza). Tornare nell’armatura impedisce nuove esperienze correttive di connessione.`
+          },
+          {
+            id: `6c`,
+            letter: `C`,
+            text: `Praticare “lascia che le cose vadano come devono andare” (Scheda 6.8) e formulare una domanda curiosa di auto-indagine senza giudizio.`,
+            correct: true,
+            pattern: ``,
+            feedbackTitle: `Hai sbloccato la libertà dall’armatura!`,
+            feedbackBody: `Meraviglioso. Monitorare i piccoli gesti di apertura nella settimana (come nell’esempio di Stephanie nel manuale) e usare l’auto-indagine trasforma l’incertezza in apprendimento.`
+          }
+        ],
+        practiceType: `ws68`
+      }
+    ];
+
+    const VARIES_OPTIONS = [
+      { id: `V`, label: `V · Visualizza il nuovo gesto` },
+      { id: `A`, label: `A · Verifica accuratezza dell’esitazione` },
+      { id: `R`, label: `R · Rinuncia alle prove mentali` },
+      { id: `I`, label: `I · Inizia con sicurezza sociale` },
+      { id: `E`, label: `E · Valuta senza giudizio` }
+    ];
+
+    let appState = createDefaultState();
+    let isClinicianOpen = false;
+    let saveTimer = null;
+
+    function createDefaultState() {
+      const stagesObj = {};
+      STAGES.forEach(function (st) {
+        stagesObj[st.id] = {
+          completed: false,
+          attempts: 0,
+          wrongIds: [],
+          selectedId: null,
+          firstTryCorrect: null
+        };
+      });
+      return {
+        version: 6,
+        level: 6,
+        playerName: ``,
+        currentStageIndex: 0,
+        completedView: false,
+        stages: stagesObj,
+        practice: {
+          variesFocus: ``,
+          provesP: ``,
+          provesR: ``,
+          provesO: ``,
+          provesV: ``,
+          ws68Days: { Lun: ``, Mar: ``, Mer: ``, Gio: ``, Ven: ``, Sab: ``, Dom: `` },
+          selfEnquiryQ: ``
+        },
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function mergeWithDefaults(loaded) {
+      const def = createDefaultState();
+      if (!loaded || typeof loaded !== `object`) return def;
+      if (typeof loaded.playerName === `string`) def.playerName = loaded.playerName;
+      if (typeof loaded.currentStageIndex === `number` && loaded.currentStageIndex >= 0 && loaded.currentStageIndex < STAGES.length) {
+        def.currentStageIndex = loaded.currentStageIndex;
+      }
+      if (typeof loaded.completedView === `boolean`) def.completedView = loaded.completedView;
+      if (typeof loaded.updatedAt === `string`) def.updatedAt = loaded.updatedAt;
+      if (loaded.stages && typeof loaded.stages === `object`) {
+        STAGES.forEach(function (st) {
+          const s = loaded.stages[st.id];
+          if (s && typeof s === `object`) {
+            def.stages[st.id] = {
+              completed: Boolean(s.completed),
+              attempts: typeof s.attempts === `number` ? s.attempts : 0,
+              wrongIds: Array.isArray(s.wrongIds) ? s.wrongIds.slice() : [],
+              selectedId: typeof s.selectedId === `string` ? s.selectedId : null,
+              firstTryCorrect: typeof s.firstTryCorrect === `boolean` ? s.firstTryCorrect : null
+            };
+          }
+        });
+      }
+      if (loaded.practice && typeof loaded.practice === `object`) {
+        const p = loaded.practice;
+        if (typeof p.variesFocus === `string`) def.practice.variesFocus = p.variesFocus;
+        if (typeof p.provesP === `string`) def.practice.provesP = p.provesP;
+        if (typeof p.provesR === `string`) def.practice.provesR = p.provesR;
+        if (typeof p.provesO === `string`) def.practice.provesO = p.provesO;
+        if (typeof p.provesV === `string`) def.practice.provesV = p.provesV;
+        if (typeof p.selfEnquiryQ === `string`) def.practice.selfEnquiryQ = p.selfEnquiryQ;
+        if (p.ws68Days && typeof p.ws68Days === `object`) {
+          Object.keys(def.practice.ws68Days).forEach(function (d) {
+            if (typeof p.ws68Days[d] === `string`) def.practice.ws68Days[d] = p.ws68Days[d];
+          });
+        }
+      }
+      return def;
+    }
+
+    async function persistState() {
+      appState.updatedAt = new Date().toISOString();
+      const badge = document.getElementById(`player-save-status`);
+      if (badge) {
+        badge.textContent = `Salvataggio…`;
+        badge.classList.remove(`is-saved`);
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if host rejects transient call
+        }
+      }
+      if (badge) {
+        badge.textContent = `Progressi salvati`;
+        badge.classList.add(`is-saved`);
+      }
+    }
+
+    function schedulePersist() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        persistState();
+      }, 280);
+    }
+
+    function escapeHTML(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function buildComicSVG(stageId) {
+      if (stageId === `tappa_1`) {
+        return `<svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="306" height="194" rx="10" fill="var(--comic-paper)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+          <rect x="326" y="8" width="306" height="194" rx="10" fill="var(--comic-paper)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+          <!-- Panel 1: Sofia with visible armor shield lines -->
+          <rect x="24" y="148" width="274" height="44" rx="6" fill="var(--surface-container)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+          <ellipse cx="161" cy="144" rx="58" ry="12" fill="var(--comic-bubble)" stroke="var(--comic-ink)" stroke-width="1.5"/>
+          <!-- Armor aura -->
+          <path d="M 102 146 L 106 76 L 161 52 L 216 76 L 220 146 Z" fill="var(--comic-armor-tint)" stroke="var(--comic-armor)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <path d="M 122 148 L 126 102 L 196 102 L 200 148 Z" fill="var(--comic-shirt-1)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="161" cy="78" r="24" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 137 78 C 136 52 186 52 185 78 C 181 62 141 62 137 78 Z" fill="var(--comic-hair)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <line x1="150" y1="75" x2="156" y2="75" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="166" y1="75" x2="172" y2="75" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="153" y1="88" x2="169" y2="88" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+          <text x="161" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--comic-armor)">ARMATURA RIGIDA</text>
+
+          <!-- Panel 2: Two friends feeling distance -->
+          <path d="M 380 165 L 386 112 L 444 112 L 450 165 Z" fill="var(--comic-shirt-2)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="415" cy="86" r="22" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 393 84 C 394 58 436 58 437 84 Z" fill="var(--comic-hair-friend)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="408" cy="84" r="2.2" fill="var(--comic-ink)"/>
+          <circle cx="422" cy="84" r="2.2" fill="var(--comic-ink)"/>
+          <path d="M 409 95 Q 415 91 421 95" fill="none" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+
+          <path d="M 510 165 L 516 112 L 574 112 L 580 165 Z" fill="var(--comic-shirt-3)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="545" cy="86" r="22" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 523 85 C 524 60 566 60 567 85 Z" fill="var(--comic-hair)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="538" cy="84" r="2.2" fill="var(--comic-ink)"/>
+          <circle cx="552" cy="84" r="2.2" fill="var(--comic-ink)"/>
+          <line x1="539" y1="95" x2="551" y2="95" stroke="var(--comic-ink)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Separation zigzag -->
+          <path d="M 352 44 L 362 56 L 352 68 L 362 80" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="480" y="34" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--error)">SEGNALE DI DISTANZA</text>
+        </svg>`;
+      }
+      if (stageId === `tappa_2`) {
+        return `<svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="306" height="194" rx="10" fill="var(--error-container)" stroke="var(--error)" stroke-width="2"/>
+          <rect x="326" y="8" width="306" height="194" rx="10" fill="var(--comic-leaf)" stroke="var(--primary)" stroke-width="2"/>
+          <!-- Left: Defense mode -->
+          <text x="161" y="32" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-error-container)">SISTEMA DI DIFESA</text>
+          <path d="M 118 178 L 126 122 L 196 122 L 204 178 Z" fill="var(--comic-shirt-1)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="161" cy="92" r="26" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 135 90 C 135 60 187 60 187 90 Z" fill="var(--comic-hair)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <line x1="147" y1="84" x2="156" y2="87" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="175" y1="84" x2="166" y2="87" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 150 104 L 172 104" stroke="var(--comic-ink)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M 96 130 L 110 118 M 226 130 L 212 118" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="161" y="192" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-error-container)">Spalle alte · Mascella tesa</text>
+
+          <!-- Right: Social safety mode -->
+          <text x="479" y="32" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary-container)">SICUREZZA SOCIALE</text>
+          <path d="M 430 178 L 440 130 L 518 130 L 528 178 Z" fill="var(--comic-shirt-3)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="479" cy="95" r="26" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 453 93 C 453 63 505 63 505 93 Z" fill="var(--comic-hair)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="469" cy="92" r="2.4" fill="var(--comic-ink)"/>
+          <circle cx="489" cy="92" r="2.4" fill="var(--comic-ink)"/>
+          <path d="M 468 104 Q 479 112 490 104" fill="none" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Slow breath wave -->
+          <path d="M 358 102 Q 378 86 398 102 T 438 102" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="479" y="192" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">Respiro lento · Mezzo sorriso</text>
+        </svg>`;
+      }
+      if (stageId === `tappa_3`) {
+        return `<svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="624" height="194" rx="10" fill="var(--comic-paper)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+          <!-- Rigid Rule Tablet on left -->
+          <rect x="34" y="34" width="138" height="114" rx="8" fill="var(--comic-armor-tint)" stroke="var(--comic-armor)" stroke-width="2"/>
+          <text x="103" y="60" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--comic-ink)">REGOLA RIGIDA</text>
+          <text x="103" y="86" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="700" fill="var(--error)">“Mai fuori</text>
+          <text x="103" y="104" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="700" fill="var(--error)">orario!”</text>
+          <line x1="48" y1="126" x2="158" y2="50" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- 5 VARIEs Stepping Stones -->
+          <circle cx="230" cy="148" r="20" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="230" y="153" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="var(--on-tertiary-container)">V</text>
+
+          <circle cx="284" cy="130" r="20" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="284" y="135" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="var(--on-tertiary-container)">A</text>
+
+          <circle cx="338" cy="112" r="20" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="338" y="117" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="var(--on-primary-container)">R</text>
+
+          <circle cx="392" cy="94" r="20" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="392" y="99" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="var(--on-primary-container)">I</text>
+
+          <circle cx="446" cy="76" r="20" fill="var(--primary)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="446" y="81" text-anchor="middle" font-family="Geist Mono, monospace" font-size="14" font-weight="700" fill="var(--on-primary)">E</text>
+
+          <!-- Coffee cup & connection on right -->
+          <rect x="506" y="92" width="66" height="54" rx="10" fill="var(--comic-shirt-2)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 572 104 C 590 104 590 132 572 132" fill="none" stroke="var(--comic-ink)" stroke-width="3"/>
+          <path d="M 526 78 Q 532 64 526 52 M 548 78 Q 554 64 548 52" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/>
+          <text x="539" y="172" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="700" fill="var(--primary)">Connessione flessibile</text>
+        </svg>`;
+      }
+      if (stageId === `tappa_4`) {
+        return `<svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="624" height="194" rx="10" fill="var(--comic-paper)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+          <!-- Partner on left -->
+          <path d="M 74 178 L 84 122 L 154 122 L 164 178 Z" fill="var(--comic-shirt-2)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="119" cy="88" r="25" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 94 86 C 95 56 143 56 144 86 Z" fill="var(--comic-hair-friend)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="110" cy="86" r="2.3" fill="var(--comic-ink)"/>
+          <circle cx="128" cy="86" r="2.3" fill="var(--comic-ink)"/>
+          <path d="M 111 98 Q 119 94 127 98" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+
+          <!-- Center PROVEs Bridge -->
+          <rect x="208" y="42" width="224" height="122" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="320" y="68" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" font-weight="700" fill="var(--on-primary-container)">FLEXIBLE MIND PROVEs</text>
+          <text x="320" y="92" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-primary-container)">P · Fatti chiari</text>
+          <text x="320" y="110" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-primary-container)">R · Emozione senza colpe</text>
+          <text x="320" y="128" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-primary-container)">O · Bisogni dell’altro</text>
+          <text x="320" y="146" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="600" fill="var(--on-primary-container)">V · Valori  ·  E · Auto-indagine</text>
+
+          <!-- Sofia on right -->
+          <path d="M 476 178 L 486 122 L 556 122 L 566 178 Z" fill="var(--comic-shirt-3)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="521" cy="88" r="25" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 496 86 C 497 56 545 56 546 86 Z" fill="var(--comic-hair)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="512" cy="86" r="2.3" fill="var(--comic-ink)"/>
+          <circle cx="530" cy="86" r="2.3" fill="var(--comic-ink)"/>
+          <path d="M 512 98 Q 521 104 530 98" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+        </svg>`;
+      }
+      if (stageId === `tappa_5`) {
+        return `<svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="306" height="194" rx="10" fill="var(--surface-container-low)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <rect x="326" y="8" width="306" height="194" rx="10" fill="var(--comic-leaf)" stroke="var(--primary)" stroke-width="2"/>
+          <!-- Left: Mismatched -->
+          <text x="161" y="32" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--error)">SEGNALE INCONGRUENTE</text>
+          <path d="M 116 178 L 122 122 L 200 122 L 206 178 Z" fill="var(--comic-shirt-1)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <!-- Crossed arms -->
+          <path d="M 122 142 L 194 156 M 200 142 L 128 156" stroke="var(--comic-ink)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="161" cy="88" r="24" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 137 86 C 138 58 184 58 185 86 Z" fill="var(--comic-hair)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <line x1="150" y1="86" x2="156" y2="86" stroke="var(--comic-ink)" stroke-width="2"/>
+          <line x1="166" y1="86" x2="172" y2="86" stroke="var(--comic-ink)" stroke-width="2"/>
+          <line x1="154" y1="98" x2="168" y2="98" stroke="var(--comic-ink)" stroke-width="2"/>
+          <text x="161" y="192" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="11" font-weight="700" fill="var(--error)">Braccia chiuse · Voce piatta</text>
+
+          <!-- Right: DEEP aligned -->
+          <text x="479" y="32" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-primary-container)">ALLINEAMENTO DEEP</text>
+          <path d="M 434 178 L 442 122 L 516 122 L 524 178 Z" fill="var(--comic-shirt-3)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="479" cy="88" r="24" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <path d="M 455 86 C 456 58 502 58 503 86 Z" fill="var(--comic-hair)" stroke="var(--comic-ink)" stroke-width="2"/>
+          <circle cx="470" cy="85" r="2.4" fill="var(--comic-ink)"/>
+          <circle cx="488" cy="85" r="2.4" fill="var(--comic-ink)"/>
+          <path d="M 469 97 Q 479 105 489 97" fill="none" stroke="var(--comic-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Open waves -->
+          <path d="M 380 94 Q 396 82 412 94 M 546 94 Q 562 82 578 94" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="479" y="192" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="11" font-weight="700" fill="var(--on-primary-container)">Sguardo vivo · Postura aperta</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="624" height="194" rx="10" fill="var(--comic-paper)" stroke="var(--comic-ink)" stroke-width="2.5"/>
+        <!-- Calm Sofia setting phone down -->
+        <path d="M 96 178 L 106 124 L 176 124 L 186 178 Z" fill="var(--comic-shirt-3)" stroke="var(--comic-ink)" stroke-width="2"/>
+        <circle cx="141" cy="88" r="25" fill="var(--comic-skin)" stroke="var(--comic-ink)" stroke-width="2"/>
+        <path d="M 116 86 C 117 56 165 56 166 86 Z" fill="var(--comic-hair)" stroke="var(--comic-ink)" stroke-width="2"/>
+        <circle cx="132" cy="86" r="2.3" fill="var(--comic-ink)"/>
+        <circle cx="150" cy="86" r="2.3" fill="var(--comic-ink)"/>
+        <path d="M 132 98 Q 141 104 150 98" fill="none" stroke="var(--comic-ink)" stroke-width="2"/>
+        <rect x="206" y="142" width="44" height="24" rx="4" fill="var(--surface-container-high)" stroke="var(--comic-ink)" stroke-width="2"/>
+        <!-- Open journal / leaf card on right -->
+        <rect x="292" y="34" width="308" height="138" rx="12" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="446" y="64" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary-container)">SCHEDA 6.8 · LASCIA ANDARE L’ESITO</text>
+        <text x="446" y="92" text-anchor="middle" font-family="Literata, serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">“Lascia che le cose vadano</text>
+        <text x="446" y="112" text-anchor="middle" font-family="Literata, serif" font-size="14" font-weight="600" fill="var(--on-primary-container)">come devono andare”</text>
+        <text x="446" y="144" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="12" font-weight="600" fill="var(--primary)">Auto-indagine curiosa, senza giudizio</text>
+      </svg>`;
+    }
+
+    function renderStageStrip() {
+      const strip = document.getElementById(`stage-strip`);
+      if (!strip) return;
+      let html = ``;
+      STAGES.forEach(function (st, idx) {
+        const stState = appState.stages[st.id];
+        const isCurrent = !appState.completedView && idx === appState.currentStageIndex;
+        const isDone = stState && stState.completed;
+        const prevDone = idx === 0 || (appState.stages[STAGES[idx - 1].id] && appState.stages[STAGES[idx - 1].id].completed);
+        const canJump = isDone || isCurrent || prevDone;
+        let cls = `stage-cell`;
+        if (isDone) cls += ` is-done`;
+        if (isCurrent) cls += ` is-current`;
+        html += `<button type="button" class="${cls}" onclick="jumpToStage(${idx})" ${canJump ? `` : `disabled`} aria-label="Tappa ${idx + 1}">${st.code}</button>`;
+      });
+      strip.innerHTML = html;
+    }
+
+    function updateProgressBar() {
+      let doneCount = 0;
+      STAGES.forEach(function (st) {
+        if (appState.stages[st.id] && appState.stages[st.id].completed) doneCount++;
+      });
+      const pct = Math.round((doneCount / STAGES.length) * 100);
+      const lbl = document.getElementById(`progress-label`);
+      const pctEl = document.getElementById(`progress-pct`);
+      const fill = document.getElementById(`progress-fill`);
+      const track = fill ? fill.parentElement : null;
+      if (lbl) {
+        lbl.textContent = appState.completedView
+          ? `Tutte le 6 tappe completate`
+          : `Tappa ${appState.currentStageIndex + 1} di ${STAGES.length}`;
+      }
+      if (pctEl) pctEl.textContent = `${pct}% completato`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (track) track.setAttribute(`aria-valuenow`, String(pct));
+      renderStageStrip();
+    }
+
+    function renderCurrentStage() {
+      const gameView = document.getElementById(`game-view`);
+      const compView = document.getElementById(`completion-view`);
+      const clinView = document.getElementById(`clinician-view`);
+      if (!gameView || !compView || !clinView) return;
+
+      if (isClinicianOpen) {
+        gameView.classList.add(`hidden`);
+        compView.classList.add(`hidden`);
+        clinView.classList.remove(`hidden`);
+        renderClinicianArea();
+        updateProgressBar();
+        return;
+      }
+
+      clinView.classList.add(`hidden`);
+
+      if (appState.completedView) {
+        gameView.classList.add(`hidden`);
+        compView.classList.remove(`hidden`);
+        renderCompletionView();
+        updateProgressBar();
+        return;
+      }
+
+      compView.classList.add(`hidden`);
+      gameView.classList.remove(`hidden`);
+
+      const stage = STAGES[appState.currentStageIndex];
+      const stState = appState.stages[stage.id];
+
+      const kickerEl = document.getElementById(`stage-kicker`);
+      const titleEl = document.getElementById(`stage-title`);
+      const subEl = document.getElementById(`stage-subtitle`);
+      const svgSlot = document.getElementById(`comic-svg-slot`);
+      const dlgSlot = document.getElementById(`comic-dialogue-slot`);
+      const promptEl = document.getElementById(`question-prompt`);
+      const choicesEl = document.getElementById(`choices-container`);
+      const fbBox = document.getElementById(`feedback-box`);
+      const fbBadge = document.getElementById(`feedback-badge`);
+      const fbTitle = document.getElementById(`feedback-title`);
+      const fbBody = document.getElementById(`feedback-body`);
+      const prevBtn = document.getElementById(`prev-stage-btn`);
+      const nextBtn = document.getElementById(`next-stage-btn`);
+
+      if (kickerEl) kickerEl.textContent = stage.kicker;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (subEl) subEl.textContent = stage.subtitle;
+      if (svgSlot) svgSlot.innerHTML = buildComicSVG(stage.id);
+
+      if (dlgSlot) {
+        let dHtml = ``;
+        stage.dialogues.forEach(function (d) {
+          let cls = `speech-bubble`;
+          if (d.type === `thought`) cls += ` is-thought`;
+          if (d.type === `safe`) cls += ` is-safe`;
+          dHtml += `<div class="${cls}"><span class="bubble-speaker">${escapeHTML(d.speaker)}</span>${escapeHTML(d.text)}</div>`;
+        });
+        dlgSlot.innerHTML = dHtml;
+      }
+
+      if (promptEl) promptEl.textContent = stage.question;
+
+      if (choicesEl) {
+        let cHtml = ``;
+        stage.choices.forEach(function (c) {
+          const isWrongPicked = stState.wrongIds.indexOf(c.id) !== -1;
+          const isSelectedCorrect = stState.completed && c.correct;
+          let cls = `choice-btn`;
+          if (isSelectedCorrect) cls += ` is-correct`;
+          else if (isWrongPicked && stState.selectedId === c.id) cls += ` is-wrong`;
+          else if (isWrongPicked) cls += ` is-wrong`;
+
+          cHtml += `<button type="button" class="${cls}" onclick="selectChoice('${c.id}')" ${stState.completed ? `disabled` : ``}>
+            <span class="choice-letter">${c.letter}</span>
+            <span>${escapeHTML(c.text)}</span>
+          </button>`;
+        });
+        choicesEl.innerHTML = cHtml;
+      }
+
+      if (fbBox && fbBadge && fbTitle && fbBody) {
+        const activeChoice = stage.choices.find(function (c) { return c.id === stState.selectedId; });
+        if (activeChoice) {
+          fbBox.classList.remove(`hidden`);
+          if (activeChoice.correct) {
+            fbBox.setAttribute(`data-status`, `ok`);
+            fbBadge.textContent = `Risposta efficace · RO-DBT`;
+          } else {
+            fbBox.setAttribute(`data-status`, `alert`);
+            fbBadge.textContent = `Approfondimento psicoeducativo · ${activeChoice.pattern}`;
+          }
+          fbTitle.textContent = activeChoice.feedbackTitle;
+          fbBody.textContent = activeChoice.feedbackBody;
+        } else {
+          fbBox.classList.add(`hidden`);
+        }
+      }
+
+      renderPracticeBox(stage);
+
+      if (prevBtn) {
+        prevBtn.disabled = appState.currentStageIndex === 0;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = !stState.completed;
+        nextBtn.textContent = appState.currentStageIndex === STAGES.length - 1
+          ? `Completa il Capitolo 6 →`
+          : `Prossima tappa →`;
+      }
+
+      updateProgressBar();
+    }
+
+    function renderPracticeBox(stage) {
+      const box = document.getElementById(`practice-box`);
+      const titleEl = document.getElementById(`practice-title`);
+      const descEl = document.getElementById(`practice-desc`);
+      const contentEl = document.getElementById(`practice-content`);
+      if (!box || !titleEl || !descEl || !contentEl) return;
+
+      if (!stage.practiceType) {
+        box.classList.add(`hidden`);
+        return;
+      }
+
+      box.classList.remove(`hidden`);
+
+      if (stage.practiceType === `varies`) {
+        titleEl.textContent = `Scheda 6.2 · La tua sfida VARIEs`;
+        descEl.textContent = `Quale lettera di VARIEs senti più utile allenare questa settimana per rompere una piccola regola rigida?`;
+        let html = `<div class="varies-pills">`;
+        VARIES_OPTIONS.forEach(function (opt) {
+          const active = appState.practice.variesFocus === opt.label;
+          html += `<button type="button" class="pill-choice ${active ? `is-selected` : ``}" onclick="setVariesFocus('${opt.id}')">${escapeHTML(opt.label)}</button>`;
+        });
+        html += `</div>`;
+        contentEl.innerHTML = html;
+      } else if (stage.practiceType === `proves`) {
+        titleEl.textContent = `Scheda 6.3 · Compositore PROVEs`;
+        descEl.textContent = `Abbozza una breve comunicazione flessibile per una situazione reale della tua settimana (salvata nell’Area Clinico).`;
+        contentEl.innerHTML = `
+          <div class="proves-grid">
+            <div class="field-group">
+              <label for="proves-p" class="field-label">P · Circostanza (solo fatti)</label>
+              <input id="proves-p" type="text" class="text-input" placeholder="Es. Quando ricevo domande sul pranzo…" value="${escapeHTML(appState.practice.provesP)}" oninput="updateProvesField('provesP', this.value)">
+            </div>
+            <div class="field-group">
+              <label for="proves-r" class="field-label">R · Emozione senza incolpare</label>
+              <input id="proves-r" type="text" class="text-input" placeholder="Es. Mi sento tesa e sotto esame…" value="${escapeHTML(appState.practice.provesR)}" oninput="updateProvesField('provesR', this.value)">
+            </div>
+            <div class="field-group">
+              <label for="proves-o" class="field-label">O · Riconosci i bisogni altrui</label>
+              <input id="proves-o" type="text" class="text-input" placeholder="Es. Capisco che tieni al mio benessere…" value="${escapeHTML(appState.practice.provesO)}" oninput="updateProvesField('provesO', this.value)">
+            </div>
+            <div class="field-group">
+              <label for="proves-v" class="field-label">V · Richiesta guidata dai valori</label>
+              <input id="proves-v" type="text" class="text-input" placeholder="Es. Vorrei parlare di come è andata la giornata." value="${escapeHTML(appState.practice.provesV)}" oninput="updateProvesField('provesV', this.value)">
+            </div>
+          </div>
+        `;
+      } else if (stage.practiceType === `ws68`) {
+        titleEl.textContent = `Scheda 6.8 · Monitoraggio “Lascia che le cose vadano”`;
+        descEl.textContent = `Clicca su ciascun giorno per registrare se hai praticato la segnalazione aperta lasciando andare il controllo sull’esito (S = Sì, N = No).`;
+        const days = [`Lun`, `Mar`, `Mer`, `Gio`, `Ven`, `Sab`, `Dom`];
+        let html = `<div style="display: flex; flex-direction: column; gap: var(--space-md);">`;
+        html += `<div class="ws68-grid">`;
+        days.forEach(function (d) {
+          const val = appState.practice.ws68Days[d] || ``;
+          const display = val ? val : `—`;
+          html += `<button type="button" class="ws68-day-btn" data-val="${val}" onclick="cycleWs68Day('${d}')"><span>${d}</span><span>${display}</span></button>`;
+        });
+        html += `</div>`;
+        html += `<div class="field-group">
+          <label for="self-enquiry-input" class="field-label">Diario di Auto-Indagine · Una domanda curiosa per me</label>
+          <textarea id="self-enquiry-input" class="textarea-input" placeholder="Es. Cosa sto cercando di proteggere quando trattengo ciò che provo?" oninput="updateSelfEnquiry(this.value)">${escapeHTML(appState.practice.selfEnquiryQ)}</textarea>
+        </div>`;
+        html += `</div>`;
+        contentEl.innerHTML = html;
+      }
+    }
+
+    function selectChoice(choiceId) {
+      const stage = STAGES[appState.currentStageIndex];
+      const stState = appState.stages[stage.id];
+      if (!stState || stState.completed) return;
+
+      const choice = stage.choices.find(function (c) { return c.id === choiceId; });
+      if (!choice) return;
+
+      stState.attempts += 1;
+      stState.selectedId = choice.id;
+
+      if (choice.correct) {
+        if (stState.firstTryCorrect === null) {
+          stState.firstTryCorrect = stState.attempts === 1;
+        }
+        stState.completed = true;
+      } else {
+        if (stState.firstTryCorrect === null) {
+          stState.firstTryCorrect = false;
+        }
+        if (stState.wrongIds.indexOf(choice.id) === -1) {
+          stState.wrongIds.push(choice.id);
+        }
+      }
+
+      persistState();
+      renderCurrentStage();
+    }
+
+    function setVariesFocus(optId) {
+      const found = VARIES_OPTIONS.find(function (o) { return o.id === optId; });
+      if (!found) return;
+      appState.practice.variesFocus = found.label;
+      persistState();
+      renderPracticeBox(STAGES[appState.currentStageIndex]);
+    }
+
+    function updateProvesField(key, val) {
+      appState.practice[key] = val;
+      schedulePersist();
+    }
+
+    function cycleWs68Day(day) {
+      const curr = appState.practice.ws68Days[day] || ``;
+      const next = curr === `` ? `S` : (curr === `S` ? `N` : ``);
+      appState.practice.ws68Days[day] = next;
+      persistState();
+      renderPracticeBox(STAGES[appState.currentStageIndex]);
+    }
+
+    function updateSelfEnquiry(val) {
+      appState.practice.selfEnquiryQ = val;
+      schedulePersist();
+    }
+
+    function handlePlayerNameChange(val) {
+      appState.playerName = val;
+      schedulePersist();
+    }
+
+    function goToPrevStage() {
+      if (appState.currentStageIndex > 0) {
+        appState.currentStageIndex -= 1;
+        appState.completedView = false;
+        persistState();
+        renderCurrentStage();
+      }
+    }
+
+    function goToNextStage() {
+      const stage = STAGES[appState.currentStageIndex];
+      const stState = appState.stages[stage.id];
+      if (!stState || !stState.completed) return;
+
+      if (appState.currentStageIndex < STAGES.length - 1) {
+        appState.currentStageIndex += 1;
+      } else {
+        appState.completedView = true;
+      }
+      persistState();
+      renderCurrentStage();
+    }
+
+    function jumpToStage(idx) {
+      if (idx < 0 || idx >= STAGES.length) return;
+      const stState = appState.stages[STAGES[idx].id];
+      const prevDone = idx === 0 || (appState.stages[STAGES[idx - 1].id] && appState.stages[STAGES[idx - 1].id].completed);
+      if ((stState && stState.completed) || prevDone || idx === appState.currentStageIndex) {
+        isClinicianOpen = false;
+        appState.completedView = false;
+        appState.currentStageIndex = idx;
+        updateClinicianButtonLabel();
+        persistState();
+        renderCurrentStage();
+      }
+    }
+
+    function computeMetrics() {
+      let completedCount = 0;
+      let firstTryCount = 0;
+      let totalAttempts = 0;
+      let totalWrongCount = 0;
+      const patternCounts = {};
+
+      STAGES.forEach(function (st) {
+        const s = appState.stages[st.id];
+        if (!s) return;
+        if (s.completed) completedCount += 1;
+        if (s.firstTryCorrect === true) firstTryCount += 1;
+        totalAttempts += s.attempts;
+        totalWrongCount += s.wrongIds.length;
+
+        s.wrongIds.forEach(function (wId) {
+          const ch = st.choices.find(function (c) { return c.id === wId; });
+          if (ch && ch.pattern) {
+            patternCounts[ch.pattern] = (patternCounts[ch.pattern] || 0) + 1;
+          }
+        });
+      });
+
+      const accuracyPct = completedCount > 0 ? Math.round((firstTryCount / completedCount) * 100) : 0;
+      return {
+        completedCount: completedCount,
+        firstTryCount: firstTryCount,
+        accuracyPct: accuracyPct,
+        totalAttempts: totalAttempts,
+        totalWrongCount: totalWrongCount,
+        patternCounts: patternCounts
+      };
+    }
+
+    function renderCompletionView() {
+      const greeting = document.getElementById(`completion-greeting`);
+      const statsEl = document.getElementById(`completion-stats`);
+      const notesEl = document.getElementById(`completion-notes`);
+      const m = computeMetrics();
+      const nameClean = appState.playerName.trim();
+
+      if (greeting) {
+        greeting.textContent = nameClean
+          ? `Ottimo lavoro, ${nameClean}!`
+          : `Ottimo lavoro!`;
+      }
+
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="kpi-tile">
+            <span class="field-label">Tappe completate</span>
+            <span class="kpi-value">${m.completedCount} / ${STAGES.length}</span>
+            <span class="kpi-caption">Capitolo 6 concluso</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="field-label">Precisione al 1° tentativo</span>
+            <span class="kpi-value">${m.accuracyPct}%</span>
+            <span class="kpi-caption">${m.firstTryCount} su ${m.completedCount} tappe</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="field-label">Approfondimenti letti</span>
+            <span class="kpi-value">${m.totalWrongCount}</span>
+            <span class="kpi-caption">Esplorazioni sull’armatura</span>
+          </div>
+        `;
+      }
+
+      if (notesEl) {
+        const wsDays = Object.keys(appState.practice.ws68Days)
+          .filter(function (d) { return appState.practice.ws68Days[d]; })
+          .map(function (d) { return `${d}: ${appState.practice.ws68Days[d]}`; })
+          .join(` · `);
+
+        let nHtml = `<p style="margin: 0; font-size: 0.9375rem;">`;
+        nHtml += `<strong>Sfida VARIEs scelta:</strong> ${escapeHTML(appState.practice.variesFocus || `Non selezionata`) }<br>`;
+        nHtml += `<strong>Monitoraggio Scheda 6.8:</strong> ${escapeHTML(wsDays || `Nessun giorno registrato`)}`;
+        if (appState.practice.selfEnquiryQ.trim()) {
+          nHtml += `<br><strong>Auto-indagine:</strong> ${escapeHTML(appState.practice.selfEnquiryQ.trim())}`;
+        }
+        nHtml += `</p>`;
+        notesEl.innerHTML = nHtml;
+      }
+    }
+
+    function updateClinicianButtonLabel() {
+      const btn = document.getElementById(`clinician-toggle-btn`);
+      if (btn) {
+        btn.textContent = isClinicianOpen ? `Chiudi Area Clinico` : `Area Clinico`;
+      }
+    }
+
+    function toggleClinicianView() {
+      isClinicianOpen = !isClinicianOpen;
+      updateClinicianButtonLabel();
+      renderCurrentStage();
+    }
+
+    function openClinicianView() {
+      isClinicianOpen = true;
+      updateClinicianButtonLabel();
+      renderCurrentStage();
+    }
+
+    function closeClinicianView() {
+      isClinicianOpen = false;
+      updateClinicianButtonLabel();
+      renderCurrentStage();
+    }
+
+    function renderClinicianArea() {
+      const kpisEl = document.getElementById(`clinician-kpis`);
+      const patternsEl = document.getElementById(`clinician-patterns`);
+      const tbodyEl = document.getElementById(`clinician-table-body`);
+      const pracEl = document.getElementById(`clinician-practice-summary`);
+      const m = computeMetrics();
+      const nameDisplay = appState.playerName.trim() || `Partecipante anonimo`;
+
+      if (kpisEl) {
+        kpisEl.innerHTML = `
+          <div class="kpi-tile">
+            <span class="field-label">Partecipante</span>
+            <span class="kpi-value" style="font-size: 1.25rem;">${escapeHTML(nameDisplay)}</span>
+            <span class="kpi-caption">Livello 6 · RO-DBT</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="field-label">Avanzamento</span>
+            <span class="kpi-value">${m.completedCount} / ${STAGES.length}</span>
+            <span class="kpi-caption">${appState.completedView ? `Completato` : `In corso`}</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="field-label">1° Tentativo</span>
+            <span class="kpi-value">${m.accuracyPct}%</span>
+            <span class="kpi-caption">${m.totalAttempts} tentativi totali</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="field-label">Errori esplorati</span>
+            <span class="kpi-value">${m.totalWrongCount}</span>
+            <span class="kpi-caption">Segnali d’armatura rilevati</span>
+          </div>
+        `;
+      }
+
+      if (patternsEl) {
+        const keys = Object.keys(m.patternCounts);
+        if (keys.length === 0) {
+          patternsEl.innerHTML = `<div class="kpi-tile"><span class="field-label">Nessun pattern difensivo selezionato finora</span><span class="kpi-caption">I pattern emergono quando il partecipante esplora le risposte errate.</span></div>`;
+        } else {
+          let pHtml = ``;
+          keys.forEach(function (k) {
+            pHtml += `<div class="kpi-tile">
+              <span class="field-label">Pattern rilevato</span>
+              <span class="kpi-value">${m.patternCounts[k]}</span>
+              <span class="kpi-caption">${escapeHTML(k)}</span>
+            </div>`;
+          });
+          patternsEl.innerHTML = pHtml;
+        }
+      }
+
+      if (tbodyEl) {
+        let rows = ``;
+        STAGES.forEach(function (st, idx) {
+          const s = appState.stages[st.id];
+          const statusChip = s.completed
+            ? `<span class="status-chip is-ok">Completata</span>`
+            : `<span class="status-chip is-warn">In attesa</span>`;
+          const wrongTexts = s.wrongIds.map(function (wId) {
+            const ch = st.choices.find(function (c) { return c.id === wId; });
+            return ch ? `${ch.letter} (${ch.pattern})` : wId;
+          });
+          rows += `<tr>
+            <td><strong>${idx + 1}. ${escapeHTML(st.title)}</strong></td>
+            <td>${statusChip}</td>
+            <td>${s.attempts}</td>
+            <td>${wrongTexts.length ? escapeHTML(wrongTexts.join(`, `)) : `Nessuna`}</td>
+          </tr>`;
+        });
+        tbodyEl.innerHTML = rows;
+      }
+
+      if (pracEl) {
+        const wsSummary = Object.keys(appState.practice.ws68Days).map(function (d) {
+          return `${d}: ${appState.practice.ws68Days[d] || `-`}`;
+        }).join(` | `);
+
+        pracEl.innerHTML = `
+          <ul class="summary-list">
+            <li><strong>Sfida VARIEs (Scheda 6.2):</strong> ${escapeHTML(appState.practice.variesFocus || `Non compilata`)}</li>
+            <li><strong>PROVEs · P (Fatti):</strong> ${escapeHTML(appState.practice.provesP || `—`)}</li>
+            <li><strong>PROVEs · R (Emozione):</strong> ${escapeHTML(appState.practice.provesR || `—`)}</li>
+            <li><strong>PROVEs · O (Altro):</strong> ${escapeHTML(appState.practice.provesO || `—`)}</li>
+            <li><strong>PROVEs · V (Valore):</strong> ${escapeHTML(appState.practice.provesV || `—`)}</li>
+            <li><strong>Scheda 6.8 (Settimana):</strong> ${escapeHTML(wsSummary)}</li>
+            <li><strong>Auto-Indagine:</strong> ${escapeHTML(appState.practice.selfEnquiryQ || `Non compilata`)}</li>
+          </ul>
+        `;
+      }
+    }
+
+    function csvEscape(val) {
+      const s = String(val === null || val === undefined ? `` : val);
+      return `"${s.replace(/"/g, `""`)}"`;
+    }
+
+    function exportClinicianCSV() {
+      const m = computeMetrics();
+      const name = appState.playerName.trim() || `Partecipante_Anonimo`;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const rows = [
+        [`Livello`, `Capitolo`, `Partecipante`, `Data Esportazione`, `Tappe Completate`, `Precisione Primo Tentativo %`, `Tappa`, `Stato`, `Tentativi`, `Pattern Armatura Rilevati`, `Note Workbook`],
+      ];
+
+      const wsSummary = Object.keys(appState.practice.ws68Days).map(function (d) {
+        return `${d}:${appState.practice.ws68Days[d] || `-`}`;
+      }).join(` `);
+
+      const workbookSummary = `VARIEs: ${appState.practice.variesFocus || `-`} | PROVEs: [${appState.practice.provesP || `-`} / ${appState.practice.provesR || `-`} / ${appState.practice.provesO || `-`} / ${appState.practice.provesV || `-`}] | Scheda 6.8: ${wsSummary} | Auto-Indagine: ${appState.practice.selfEnquiryQ || `-`}`;
+
+      STAGES.forEach(function (st, idx) {
+        const s = appState.stages[st.id];
+        const wrongPatterns = s.wrongIds.map(function (wId) {
+          const ch = st.choices.find(function (c) { return c.id === wId; });
+          return ch ? `${ch.letter}: ${ch.pattern}` : wId;
+        }).join(`; `);
+
+        rows.push([
+          `Livello 6`,
+          `Segnalazione Sociale e Armatura`,
+          name,
+          dateStr,
+          `${m.completedCount}/${STAGES.length}`,
+          `${m.accuracyPct}%`,
+          `${idx + 1} - ${st.title}`,
+          s.completed ? `Completata` : `In attesa`,
+          s.attempts,
+          wrongPatterns || `Nessuno`,
+          idx === 0 ? workbookSummary : ``
+        ]);
+      });
+
+      const csvBody = `\uFEFF` + rows.map(function (r) {
+        return r.map(csvEscape).join(`;`);
+      }).join(`\r\n`);
+
+      const safeFilePart = name.replace(/[^a-zA-Z0-9_-]/g, `_`);
+      const filename = `RO-DBT_Livello6_${safeFilePart}_${dateStr}.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvBody,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([csvBody], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      const msgEl = document.getElementById(`export-status-msg`);
+      if (msgEl) msgEl.textContent = `CSV esportato: ${filename}`;
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Conferma azzeramento`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Azzera progressi`;
+
+      const keptName = appState.playerName;
+      appState = createDefaultState();
+      appState.playerName = keptName;
+      isClinicianOpen = false;
+      updateClinicianButtonLabel();
+      persistState();
+      renderCurrentStage();
+
+      const msgEl = document.getElementById(`export-status-msg`);
+      if (msgEl) msgEl.textContent = ``;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded) {
+            appState = mergeWithDefaults(loaded);
+          }
+        } catch (err) {
+          appState = createDefaultState();
+        }
+      }
+
+      const nameInput = document.getElementById(`player-name-input`);
+      if (nameInput) {
+        nameInput.value = appState.playerName || ``;
+      }
+
+      const badge = document.getElementById(`player-save-status`);
+      if (badge && appState.playerName) {
+        badge.textContent = `Bentornato/a, ${appState.playerName.trim()}`;
+        badge.classList.add(`is-saved`);
+      }
+
+      renderCurrentStage();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>

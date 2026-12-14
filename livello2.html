@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Livello 2 — Self-Assessment: Ipercontrollo e Ipocontrollo | RO-DBT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..600;1,400..600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette richiesta: Crema / Verde Salvia / Blu Petrolio (su base Haven) */
+      --background: #F6F3EC;               /* crema caldo */
+      --surface-container-low: #FFFFFF;    /* pannelli bianchi nitidi */
+      --surface-container: #E5ECE6;        /* nebbia verde salvia */
+      --surface-container-high: #D7E2DA;   /* stato hover e selezioni */
+
+      /* Inchiostri */
+      --on-surface: #1F282C;               /* antracite morbido */
+      --on-surface-variant: #4F5D63;       /* grigio pietra leggibile (>6:1) */
+
+      /* Bordi e linee */
+      --outline: #B7C4BC;                  /* bordi controlli */
+      --outline-variant: #D9DFD9;          /* hairlines pannelli */
+
+      /* Accenti: Blu Petrolio & Verde Salvia */
+      --primary: #1E4D5C;                  /* blu petrolio */
+      --on-primary: #FFFFFF;
+      --primary-container: #E0ECEF;        /* blu petrolio chiarissimo */
+      --on-primary-container: #133540;
+      --secondary: #3B5C49;                /* verde salvia scuro per testo (>=6.5:1) */
+      --tertiary: #5E7D6A;                 /* verde salvia per riempimenti e grafici */
+      --error: #9B3B31;                    /* mattone tenue */
+      --on-error: #FFFFFF;
+
+      /* Semantici */
+      --positive: #2E6A4E;                 /* verde apertura flessibile */
+      --positive-bg: #E3EFE8;
+      --warning: #8C581E;                  /* ocra calda per tendenza UC */
+      --warning-bg: #F6ECE0;
+      --oc-accent: #1E4D5C;                /* blu petrolio per tendenza OC */
+      --oc-bg: #E0ECEF;
+
+      /* Serie dati */
+      --data-1: #1E4D5C;
+      --data-2: #5E7D6A;
+      --data-3: #8C581E;
+      --data-4: #6D7A82;
+      --data-context: #CBD4CE;
+
+      /* Focus */
+      --focus: #1E4D5C;
+
+      /* Font */
+      --font-headline: 'Outfit', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --font-label: 'Outfit', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Scala tipografica (Narrative) */
+      --display-size: clamp(1.85rem, 1.35rem + 2vw, 2.5rem);
+      --headline-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+      --subhead-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Forma */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Effetti Haven */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Spaziature (base 4pt) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.25rem;
+
+      /* Movimento */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .app-shell * { min-width: 0; }
+
+    /* Focus accessibile */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Header del livello */
+    .level-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .headline-display {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .headline-display strong {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .subtitle-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 60ch;
+    }
+
+    /* Barra giocatore e azioni */
+    .player-bar {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.015em;
+    }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.875rem;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus, .textarea-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .textarea-input {
+      min-height: 132px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .input-hint {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.1em;
+    }
+
+    /* Bottoni standard */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.625rem 1.125rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-control);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-sage {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .btn-sage:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-danger-outline {
+      background-color: transparent;
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background-color: var(--warning-bg);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Barra di avanzamento */
+    .progress-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .progress-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .progress-mono {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .step-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .step-chip {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .step-chip[data-state="active"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .step-chip[data-state="done"] {
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+
+    .step-chip:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Pannelli principali */
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-heading strong {
+      font-weight: 600;
+    }
+
+    /* Tabella comparativa introduttiva OC vs UC */
+    .spectrum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .spectrum-card {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .spectrum-card.oc {
+      border-left: 4px solid var(--oc-accent);
+    }
+
+    .spectrum-card.uc {
+      border-left: 4px solid var(--warning);
+    }
+
+    .spectrum-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .spectrum-card.uc .spectrum-tag {
+      color: var(--warning);
+    }
+
+    .spectrum-list {
+      margin: var(--space-xs) 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Cornice Fumetto SVG */
+    .comic-frame {
+      background-color: var(--background);
+      border: 2px solid var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .comic-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .scene-context {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      max-width: 64ch;
+    }
+
+    /* Opzioni a scelta multipla */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 52px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .option-btn.selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-btn.selected .option-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-text {
+      font-size: 0.975rem;
+      line-height: 1.5;
+    }
+
+    /* Box feedback psicoeducativo */
+    .feedback-box {
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+
+    .feedback-box[data-style-type="UC"] {
+      border-left-color: var(--warning);
+    }
+
+    .feedback-box[data-style-type="FLESSIBILE"] {
+      border-left-color: var(--positive);
+    }
+
+    .feedback-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background-color: var(--oc-bg);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-box[data-style-type="UC"] .feedback-badge {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .feedback-box[data-style-type="FLESSIBILE"] .feedback-badge {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .feedback-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .feedback-text {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+    }
+
+    .feedback-clinical {
+      margin: 0;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: 0.9125rem;
+      color: var(--secondary);
+    }
+
+    /* Confronto tutte le spiegazioni */
+    .compare-details {
+      margin-top: var(--space-xs);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    .compare-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .compare-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    .compare-item strong {
+      color: var(--primary);
+    }
+
+    /* Navigazione scene */
+    .scene-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    /* Profilo finale OC/UC */
+    .profile-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .profile-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .profile-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9rem;
+    }
+
+    .profile-row-label {
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .profile-row-count {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .profile-track {
+      height: 12px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .profile-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .profile-fill.oc { background-color: var(--oc-accent); }
+    .profile-fill.uc { background-color: var(--warning); }
+    .profile-fill.flex { background-color: var(--positive); }
+
+    /* Nota sicurezza trauma / autolesionismo */
+    .safety-note {
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9125rem;
+      color: var(--on-surface);
+    }
+
+    .safety-note strong {
+      color: var(--secondary);
+    }
+
+    /* Banner completamento e link serie */
+    .completion-banner {
+      background-color: var(--positive-bg);
+      border: 1px solid var(--positive);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--positive);
+      font-weight: 500;
+    }
+
+    .end-nav-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Area Clinico */
+    .clinician-panel {
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeDrift var(--dur-short) var(--ease-out);
+    }
+
+    .clinician-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .clinician-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kpi-tile {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      background-color: var(--surface-container-low);
+    }
+
+    th, td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background-color: var(--background);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .clinician-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .footer-source {
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .player-bar {
+        grid-template-columns: 1fr;
+      }
+      .spectrum-grid {
+        grid-template-columns: 1fr;
+      }
+      .end-nav-row {
+        grid-template-columns: 1fr;
+      }
+      .clinician-kpis {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="level-header">
+      <div class="header-top-row">
+        <span class="kicker-pill">Percorso RO-DBT · Livello 2 · Capitolo 2</span>
+        <button type="button" id="btn-toggle-clinician" class="btn btn-sage" onclick="toggleClinicianPanel()" aria-expanded="false">
+          Area Clinico
+        </button>
+      </div>
+      <h1 class="headline-display"><strong>Self-Assessment:</strong> Ipercontrollo e Ipocontrollo</h1>
+      <p class="subtitle-sage">
+        Esplora il tuo stile di coping tra sensibilità alla minaccia, ricerca di novità, ricompensa, controllo inibitorio, dettagli e segnalazione emotiva.
+      </p>
+    </header>
+
+    <!-- Area Clinico (nascosta di default, apribile dal clinico o partecipante) -->
+    <section id="clinician-panel" class="clinician-panel hidden" aria-label="Area Clinico e Esportazione Dati">
+      <div class="clinician-header">
+        <div>
+          <span class="field-label">Monitoraggio ed Esportazione</span>
+          <h2 class="section-heading"><strong>Area</strong> Clinico — Livello 2</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="toggleClinicianPanel()">Chiudi</button>
+      </div>
+
+      <div id="clinician-summary" class="clinician-kpis">
+        <div class="kpi-tile">
+          <span class="kpi-label">Tendenza Ipercontrollo (OC)</span>
+          <span class="kpi-value" id="kpi-oc">0 / 7</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Tendenza Ipocontrollo (UC)</span>
+          <span class="kpi-value" id="kpi-uc">0 / 7</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Flessibilità / Apertura</span>
+          <span class="kpi-value" id="kpi-flex">0 / 7</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scena e Dominio</th>
+              <th>Scelta</th>
+              <th>Orientamento</th>
+            </tr>
+          </thead>
+          <tbody id="clinician-table-body">
+            <tr>
+              <td colspan="3">Nessuna risposta registrata finora.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Riflessione finale del partecipante</span>
+        <div id="clinician-reflection-preview" class="compare-item">
+          Nessuna riflessione salvata finora.
+        </div>
+      </div>
+
+      <div class="clinician-actions">
+        <button type="button" id="btn-export-csv" class="btn btn-primary" onclick="exportClinicianCSV()">
+          Esporta CSV (Excel / Google Sheets)
+        </button>
+        <button type="button" id="btn-reset-progress" class="btn btn-danger-outline" onclick="handleResetLevel2(this)">
+          Azzera progressi Livello 2
+        </button>
+      </div>
+      <div id="clinician-feedback" class="input-hint" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Lettura e salvataggio automatico nome giocatore -->
+    <section class="player-bar" aria-label="Profilo Partecipante">
+      <div class="field-group">
+        <label for="player-name-input" class="field-label">Nome o pseudonimo del partecipante (salvataggio automatico)</label>
+        <input
+          type="text"
+          id="player-name-input"
+          class="text-input"
+          placeholder="Es. Alex"
+          autocomplete="name"
+          oninput="handlePlayerNameChange(this.value)"
+        >
+        <span id="player-name-status" class="input-hint" aria-live="polite">Inserisci un nome per personalizzare il tuo percorso.</span>
+      </div>
+      <a href="index.html" class="btn btn-secondary">Torna al Menu</a>
+    </section>
+
+    <!-- Barra di avanzamento -->
+    <section class="progress-card" aria-label="Avanzamento del Livello 2">
+      <div class="progress-header">
+        <span id="progress-label" class="progress-title">Introduzione al Self-Assessment</span>
+        <span id="progress-percent" class="progress-mono">0% · 0/7 scene</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-bar-fill" class="progress-fill"></div>
+      </div>
+      <div id="step-nav" class="step-nav" aria-label="Navigazione rapida tra le tappe"></div>
+    </section>
+
+    <!-- TAPPA 0: Introduzione -->
+    <main id="stage-intro" class="panel">
+      <h2 class="section-heading">Una bussola per capire il <strong>proprio stile</strong>, non un’etichetta</h2>
+      <p class="scene-context">
+        Nella Radically Open DBT (RO-DBT), il modo in cui affrontiamo le difficoltà nasce dall’incontro tra <strong>temperamento biologico</strong>, <strong>esperienze di vita</strong> e <strong>strategie di adattamento</strong>. Riconoscere se tendi maggiormente verso l’ipercontrollo (OC) o l’ipocontrollo (UC) aiuta a orientare il lavoro terapeutico verso una maggiore flessibilità.
+      </p>
+
+      <div class="spectrum-grid">
+        <article class="spectrum-card oc">
+          <span class="spectrum-tag">Stile Ipercontrollato (OC)</span>
+          <ul class="spectrum-list">
+            <li>Alta sensibilità alla minaccia e all’errore</li>
+            <li>Bassa ricerca di novità e bassa ricompensa percepita</li>
+            <li>Alto controllo inibitorio e focus sui micro-dettagli</li>
+            <li>Emozioni mascherate con possibile <em>emotional leakage</em></li>
+          </ul>
+        </article>
+        <article class="spectrum-card uc">
+          <span class="spectrum-tag">Stile Ipocontrollato (UC)</span>
+          <ul class="spectrum-list">
+            <li>Minore filtro verso gli stimoli e alta impulsività</li>
+            <li>Alta ricerca di novità e gratificazione immediata</li>
+            <li>Basso controllo inibitorio e stile cognitivo globale</li>
+            <li>Espressione emotiva intensa, immediata e visibile</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="scene-context">
+        Attraverserai <strong>7 scene narrative a fumetto</strong>. In ogni situazione scegli la risposta più vicina a come reagiresti di solito: riceverai subito una spiegazione psicoeducativa e potrai confrontare anche gli altri due profili.
+      </p>
+
+      <div class="scene-actions">
+        <span class="field-label">Durata stimata: 6–8 minuti</span>
+        <button type="button" class="btn btn-primary" onclick="goToStep(1)">
+          Inizia dalla Scena 1 →
+        </button>
+      </div>
+    </main>
+
+    <!-- TAPPE 1-7: Scene Narrative a Fumetto -->
+    <section id="stage-scene" class="panel hidden" aria-live="polite">
+      <div class="header-top-row">
+        <span id="scene-kicker" class="kicker-pill">Scena 1 di 7</span>
+      </div>
+      <h2 id="scene-title" class="section-heading">Titolo Scena</h2>
+      <p id="scene-context" class="scene-context"></p>
+
+      <div id="scene-comic-wrap" class="comic-frame" aria-hidden="true"></div>
+
+      <div class="field-group">
+        <span class="field-label">Come reagiresti più spontaneamente in questa situazione?</span>
+        <div id="scene-options" class="options-list"></div>
+      </div>
+
+      <article id="scene-feedback-box" class="feedback-box hidden" data-style-type="OC">
+        <span id="scene-feedback-badge" class="feedback-badge"></span>
+        <h3 id="scene-feedback-title" class="feedback-title"></h3>
+        <p id="scene-feedback-text" class="feedback-text"></p>
+        <p id="scene-feedback-clinical" class="feedback-clinical"></p>
+        <details class="compare-details">
+          <summary>Confronta la spiegazione psicoeducativa di tutte e 3 le opzioni</summary>
+          <div id="scene-compare-list" class="compare-list"></div>
+        </details>
+      </article>
+
+      <div class="scene-actions">
+        <button type="button" id="btn-prev-scene" class="btn btn-secondary" onclick="prevStep()">
+          ← Precedente
+        </button>
+        <button type="button" id="btn-next-scene" class="btn btn-primary" onclick="nextStep()" disabled>
+          Prossima scena →
+        </button>
+      </div>
+    </section>
+
+    <!-- TAPPA 8: Profilo Finale + Riflessione + Completamento -->
+    <section id="stage-finale" class="panel hidden">
+      <span class="kicker-pill">Sintesi del Capitolo 2 · Self-Assessment</span>
+      <h2 class="section-heading">Il tuo <strong>profilo</strong> di risposta e la riflessione finale</h2>
+      <p id="profile-summary-text" class="scene-context"></p>
+
+      <div id="profile-bars" class="profile-bars"></div>
+
+      <div class="safety-note">
+        <strong>Nota clinica su trauma, mascheramento e sicurezza:</strong> Sia l’ipercontrollo sia l’ipocontrollo sono nati come modi per proteggersi o sopravvivere a richieste e ferite del passato. Se noti segnali di sovraccarico, isolamento segreto o impulsi autolesivi, ricorda che non devi gestirli in solitudine: condividili con il tuo terapeuta, con una persona di fiducia o contatta i servizi di supporto sul territorio (in Italia: 112 per emergenze sanitarie o Telefono Amico 02 2327 2327).
+      </div>
+
+      <div class="field-group">
+        <label for="reflection-textarea" class="field-label">
+          Riflessione personale finale (Capitolo 2): in quale delle 7 dimensioni (minaccia, novità, ricompensa, controllo inibitorio, dettagli, leakage o sicurezza) ti sei riconosciuto/a di più, e quale piccolo gesto di flessibilità vorresti osservare questa settimana?
+        </label>
+        <textarea
+          id="reflection-textarea"
+          class="textarea-input"
+          placeholder="Scrivi qui le tue osservazioni in modo libero e non giudicante..."
+          oninput="handleReflectionInput(this.value)"
+        ></textarea>
+        <span id="reflection-save-status" class="input-hint" aria-live="polite">Scrivi almeno qualche riga e salva per completare il Livello 2.</span>
+      </div>
+
+      <div class="clinician-actions">
+        <button type="button" id="btn-save-reflection" class="btn btn-primary" onclick="completeLevel2()">
+          Salva riflessione e completa il Livello 2
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="goToStep(7)">
+          ← Rivedi Scena 7
+        </button>
+      </div>
+
+      <div id="completion-banner" class="completion-banner hidden" role="status">
+        Livello 2 completato e registrato! Puoi ora proseguire verso il Livello 3 oppure esportare il riepilogo dall’Area Clinico.
+      </div>
+
+      <nav class="end-nav-row" aria-label="Navigazione fine livello">
+        <a id="nav-main-menu" href="index.html" class="btn btn-secondary">
+          Torna al Menu
+        </a>
+        <a id="nav-next-level" href="livello3.html" class="btn btn-primary">
+          Passa al Livello 3 →
+        </a>
+      </nav>
+    </section>
+
+    <footer class="footer-source">
+      Adattamento interattivo dai contenuti psicoeducativi di <em>The Radically Open DBT Workbook for Eating Disorders</em> (Capitolo 2: Self-Assessment). Strumento di supporto educativo, non sostituisce la valutazione clinica individuale.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const LEVEL_NUMBER = 2;
+    const STORAGE_KEYS = {
+      playerName: `rodbt_player_name`,
+      reflections: `rodbt_reflections`,
+      completedLevels: `rodbt_completed_levels`
+    };
+
+    const SCENES = [
+      {
+        id: 1,
+        domain: `Stile Ipercontrollato (OC) vs Ipocontrollato (UC)`,
+        kicker: `Scena 1 di 7 · Temperamento e Coping`,
+        title: `La cena fuori con vecchi amici`,
+        context: `È venerdì sera e stai per uscire con un gruppo di persone che non vedi da mesi. Mentre ti prepari, emerge un po' di agitazione. Quale modalità rispecchia di più il tuo pilota automatico?`,
+        svg: `
+          <svg viewBox="0 0 600 220" role="img">
+            <rect x="0" y="0" width="600" height="220" fill="var(--surface-container-low)"/>
+            <line x1="300" y1="12" x2="300" y2="208" stroke="var(--outline)" stroke-width="2" stroke-dasharray="5 4"/>
+            <!-- Pannello Sinistra: OC -->
+            <rect x="16" y="14" width="268" height="192" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="28" y="34" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary-container)">PIANO RIGIDO E MASCHERA</text>
+            <circle cx="90" cy="112" r="24" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M64 176 C64 146 116 146 116 176" fill="var(--primary)" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="81" y1="108" x2="86" y2="108" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="94" y1="108" x2="99" y2="108" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="83" y1="121" x2="97" y2="121" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="132" y="62" width="136" height="62" rx="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <text x="142" y="83" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">"Menu controllato,</text>
+            <text x="142" y="99" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">orario esatto, nessun</text>
+            <text x="142" y="115" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">imprevisto."</text>
+            <rect x="150" y="142" width="96" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+            <line x1="162" y1="156" x2="232" y2="156" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="162" y1="168" x2="218" y2="168" stroke="var(--tertiary)" stroke-width="2"/>
+            <!-- Pannello Destra: UC / Flessibile -->
+            <rect x="316" y="14" width="268" height="192" rx="8" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="328" y="34" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">IMPULSO O PRESENZA</text>
+            <circle cx="386" cy="112" r="24" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M360 176 C360 146 412 146 412 176" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="379" cy="107" r="2" fill="var(--on-surface)"/>
+            <circle cx="393" cy="107" r="2" fill="var(--on-surface)"/>
+            <path d="M379 119 Q386 125 393 119" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="424" y="66" width="144" height="58" rx="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <text x="434" y="87" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">"Come mi muovo</text>
+            <text x="434" y="103" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">tra spontaneità e</text>
+            <text x="434" y="117" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">sicurezza?"</text>
+          </svg>
+        `,
+        options: [
+          {
+            id: `A`,
+            style: `OC`,
+            label: `Controllo il menù online prima di uscire, calcolo i tempi al minuto e preparo frasi "giuste" per non mostrare alcuna tensione.`,
+            feedbackTitle: `Tendenza all'Ipercontrollo (OC)`,
+            feedbackText: `La pianificazione anticipata e il mascheramento calmo riducono l'ansia nell'immediato, ma possono renderti distante e iper-vigile durante la serata.`,
+            clinicalNote: `Concetto RO-DBT: nell'OC, la combinazione tra natura prudente, apprendimento orientato alla perfezione e bisogno di sicurezza porta a preparare ogni dettaglio sociale.`
+          },
+          {
+            id: `B`,
+            style: `UC`,
+            label: `Decido all'ultimo momento in base all'umore del minuto; se poi a tavola qualcosa mi annoia o mi irrita, si legge subito sul mio viso.`,
+            feedbackTitle: `Tendenza all'Ipocontrollo (UC)`,
+            feedbackText: `Reagire sull'onda dell'emozione del momento rende spontanei e diretti, ma a volte espone a decisioni impulsive o attriti improvvisi nel gruppo.`,
+            clinicalNote: `Concetto RO-DBT: nello stile UC l'espressione emotiva è immediata e poco filtrata, con minore ricorso alla pianificazione preventiva.`
+          },
+          {
+            id: `C`,
+            style: `FLESSIBILE`,
+            label: `Noto l'agitazione senza doverla azzerare: scelgo un punto d'appoggio essenziale e lascio spazio a ciò che accadrà a tavola.`,
+            feedbackTitle: `Apertura e Flessibilità Psicologica`,
+            feedbackText: `Accettare un margine di incertezza senza recitare una parte impeccabile né fuggire nell'impulso permette connessioni più autentiche.`,
+            clinicalNote: `Obiettivo RO-DBT: integrare cura di sé e flessibilità sociale, uscendo dall'obbligo di controllo totale.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        domain: `Sensibilità alla Minaccia`,
+        kicker: `Scena 2 di 7 · Sistema di Allarme`,
+        title: `Il messaggio "Visualizzato" senza risposta`,
+        context: `Hai inviato un messaggio importante a una persona a cui tieni. Noti la spunta di lettura delle 14:10, ma alle 17:30 non c'è ancora risposta. Cosa succede dentro di te?`,
+        svg: `
+          <svg viewBox="0 0 600 220" role="img">
+            <rect x="0" y="0" width="600" height="220" fill="var(--surface-container-low)"/>
+            <!-- Onde radar minaccia -->
+            <circle cx="170" cy="110" r="88" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="170" cy="110" r="62" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-opacity="0.5"/>
+            <circle cx="170" cy="110" r="38" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <!-- Telefono -->
+            <rect x="148" y="80" width="44" height="62" rx="6" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="154" y="88" width="32" height="40" rx="2" fill="var(--surface-container)"/>
+            <text x="158" y="106" font-family="IBM Plex Mono, monospace" font-size="8" fill="var(--primary)">14:10</text>
+            <text x="158" y="118" font-family="Hanken Grotesk, sans-serif" font-size="7" fill="var(--on-surface-variant)">Letto</text>
+            <!-- Fumetto pensiero -->
+            <rect x="278" y="34" width="292" height="148" rx="10" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <text x="296" y="64" font-family="Outfit, sans-serif" font-size="13" font-weight="600" fill="var(--primary)">Segnale neutro o pericolo?</text>
+            <text x="296" y="92" font-family="Hanken Grotesk, sans-serif" font-size="12" fill="var(--on-surface)">"Sono passate tre ore... Avrò scritto</text>
+            <text x="296" y="110" font-family="Hanken Grotesk, sans-serif" font-size="12" fill="var(--on-surface)">qualcosa di fuori luogo? O è solo</text>
+            <text x="296" y="128" font-family="Hanken Grotesk, sans-serif" font-size="12" fill="var(--on-surface)">impegnata al lavoro?"</text>
+            <rect x="296" y="144" width="128" height="22" rx="11" fill="var(--surface-container)"/>
+            <text x="310" y="159" font-family="Outfit, sans-serif" font-size="10" font-weight="500" fill="var(--secondary)">Radar minaccia attivo</text>
+          </svg>
+        `,
+        options: [
+          {
+            id: `A`,
+            style: `OC`,
+            label: `Rileggo il mio messaggio parola per parola cercando l'errore: temo di aver offeso l'altra persona e resto bloccato/a in allerta.`,
+            feedbackTitle: `Alta Sensibilità alla Minaccia (OC)`,
+            feedbackText: `Un segnale ambiguo viene interpretato subito come rifiuto o errore personale. Il sistema nervoso entra in stato difensivo come se ci fosse un pericolo reale.`,
+            clinicalNote: `Concetto RO-DBT: l'elevata sensibilità alla minaccia spinge a scansionare continuamente l'ambiente alla ricerca di potenziali errori o disapprovazione.`
+          },
+          {
+            id: `B`,
+            style: `UC`,
+            label: `Sento subito frustrazione e mando altri due messaggi a raffica chiedendo "Perché non rispondi?", oppure cambio attività con fastidio.`,
+            feedbackTitle: `Bassa Tolleranza all'Attesa / Impulsività (UC)`,
+            feedbackText: `La reazione passa subito all'azione esterna per placare la tensione del momento, rischiando di mettere pressione sulla relazione.`,
+            clinicalNote: `Concetto RO-DBT: nello stile UC la risposta emotiva orienta l'azione immediata prima di valutare possibili spiegazioni alternative.`
+          },
+          {
+            id: `C`,
+            style: `FLESSIBILE`,
+            label: `Riconosco il pensiero di allarme ("ecco il mio radar che suona"), ricordo tre motivi neutri del ritardo e torno a ciò che stavo facendo.`,
+            feedbackTitle: `Attivazione del Sistema di Sicurezza Sociale`,
+            feedbackText: `Distinguere tra un fatto (nessuna risposta ancora) e un'ipotesi minacciosa calma l'arousal difensivo e protegge il legame.`,
+            clinicalNote: `Abilità RO-DBT: notare la propria neurocezione di minaccia senza agirla come verità assoluta.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        domain: `Ricerca di Novità`,
+        kicker: `Scena 3 di 7 · Prevedibilità vs Esplorazione`,
+        title: `Il cambio di programma all'improvviso`,
+        context: `Avevi programmato la tua solita passeggiata tranquilla e un pasto già definito. Un amico ti propone all'ultimo momento di provare un laboratorio creativo o un posto mai visto prima.`,
+        svg: `
+          <svg viewBox="0 0 600 220" role="img">
+            <rect x="0" y="0" width="600" height="220" fill="var(--surface-container-low)"/>
+            <!-- Bivio -->
+            <path d="M90 190 Q180 140 280 120" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M280 120 Q390 100 510 56" fill="none" stroke="var(--tertiary)" stroke-width="8" stroke-dasharray="10 8" stroke-linecap="round"/>
+            <path d="M280 120 Q390 146 510 174" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round"/>
+            <!-- Cartelli -->
+            <rect x="332" y="24" width="196" height="44" rx="6" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="346" y="44" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">SENTIERO NUOVO</text>
+            <text x="346" y="59" font-family="Hanken Grotesk, sans-serif" font-size="10" fill="var(--on-surface)">Imprevisto · Scoperta</text>
+            <rect x="332" y="152" width="196" height="44" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="346" y="172" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary-container)">ROUTINE CONOSCIUTA</text>
+            <text x="346" y="187" font-family="Hanken Grotesk, sans-serif" font-size="10" fill="var(--on-surface)">Prevedibile · Sicuro</text>
+            <!-- Personaggio al bivio -->
+            <circle cx="250" cy="96" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="236" y="116" width="28" height="36" rx="8" fill="var(--primary)"/>
+            <text x="42" y="64" font-family="Outfit, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Come reagisci</text>
+            <text x="42" y="82" font-family="Outfit, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">al nuovo?</text>
+          </svg>
+        `,
+        options: [
+          {
+            id: `A`,
+            style: `OC`,
+            label: `Trovo una scusa cortese e credibile per declinare: i cambiamenti fuori programma mi prosciugano e preferisco la sicurezza del noto.`,
+            feedbackTitle: `Bassa Ricerca di Novità (OC)`,
+            feedbackText: `Il nuovo viene percepito più come potenziale rischio o fatica che come curiosità. Rimanere nella routine protegge a breve termine ma restringe la vita.`,
+            clinicalNote: `Concetto RO-DBT: chi ha bassa ricerca di novità tende ad evitare stimoli imprevisti perché attivano il sistema di minaccia.`
+          },
+          {
+            id: `B`,
+            style: `UC`,
+            label: `Accetto all'istante senza neanche verificare gli altri impegni della giornata: tutto ciò che è nuovo ed eccitante ha la priorità.`,
+            feedbackTitle: `Alta Ricerca di Novità (UC)`,
+            feedbackText: `L'attrazione per l'intensità e la novità dà energia immediata, ma può far trascurare confini pratici, riposo o accordi presi in precedenza.`,
+            clinicalNote: `Concetto RO-DBT: l'elevata ricerca di novità orienta rapidamente verso ciò che rompe la noia.`
+          },
+          {
+            id: `C`,
+            style: `FLESSIBILE`,
+            label: `Osservo il mio primo moto (esitazione o slancio), valuto con realismo le mie energie e mi concedo un piccolo assaggio di novità sostenibile.`,
+            feedbackTitle: `Curiosità Flessibile`,
+            feedbackText: `Non servono salti estremi: sperimentare piccoli scostamenti dalla routine allena il cervello a tollerare l'imprevisto senza pericolo.`,
+            clinicalNote: `Connessione clinica: l'apertura verso esperienze nuove costruisce flessibilità comportamentale graduale.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        domain: `Sensibilità alla Ricompensa`,
+        kicker: `Scena 4 di 7 · Piacere, Riposo e Riconoscimenti`,
+        title: `Il complimento dopo settimane di impegno`,
+        context: `Un progetto a cui tenevi molto va a buon fine e ricevi apprezzamenti sinceri. Cosa accade dentro di te nei minuti successivi?`,
+        svg: `
+          <svg viewBox="0 0 600 220" role="img">
+            <rect x="0" y="0" width="600" height="220" fill="var(--surface-container-low)"/>
+            <!-- Copertina / Trofeo morbido -->
+            <rect x="34" y="34" width="210" height="152" rx="10" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="52" y="64" font-family="Outfit, sans-serif" font-size="13" font-weight="600" fill="var(--secondary)">"Ottimo risultato!"</text>
+            <circle cx="139" cy="118" r="32" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <path d="M126 118 L135 127 L153 108" fill="none" stroke="var(--positive)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Checklist futura OC -->
+            <rect x="276" y="34" width="290" height="152" rx="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="296" y="62" font-family="Outfit, sans-serif" font-size="12" font-weight="600" fill="var(--primary)">LA VOCE INTERNA SUBITO DOPO</text>
+            <line x1="296" y1="84" x2="540" y2="84" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="296" y="108" font-family="Hanken Grotesk, sans-serif" font-size="12" fill="var(--on-surface)">A: "È stato il minimo, avrei dovuto fare di più."</text>
+            <text x="296" y="134" font-family="Hanken Grotesk, sans-serif" font-size="12" fill="var(--on-surface)">B: "Voglio festeggiare subito in grande!"</text>
+            <text x="296" y="160" font-family="Hanken Grotesk, sans-serif" font-size="12" fill="var(--secondary)">C: "Mi fermo un attimo a sentirne il valore."</text>
+          </svg>
+        `,
+        options: [
+          {
+            id: `A`,
+            style: `OC`,
+            label: `Minimizo ("Ho solo fatto il mio dovere"), noto subito un micro-difetto e passo già all'elenco delle cose da sistemare domani.`,
+            feedbackTitle: `Bassa Sensibilità alla Ricompensa (OC)`,
+            feedbackText: `Il piacere del risultato dura pochissimo: il merito viene svalutato e sostituito subito da un nuovo dovere, alimentando esaurimento e severità.`,
+            clinicalNote: `Concetto RO-DBT: la scarsa sensibilità alla ricompensa impedisce di "ricaricarsi" con le esperienze positive e porta a vivere solo di doveri.`
+          },
+          {
+            id: `B`,
+            style: `UC`,
+            label: `Provo un picco di entusiasmo fortissimo e cerco subito un'altra gratificazione intensa per non far scendere quella sensazione.`,
+            feedbackTitle: `Alta Sensibilità alla Ricompensa (UC)`,
+            feedbackText: `La forte ricerca di ricompense immediate genera slancio ed energia, ma può spingere verso eccessi per inseguire il picco emotivo.`,
+            clinicalNote: `Concetto RO-DBT: nello stile UC gli stimoli premianti guidano fortemente l'attenzione e la motivazione.`
+          },
+          {
+            id: `C`,
+            style: `FLESSIBILE`,
+            label: `Mi fermo trenta secondi, ringrazio senza sminuire il mio sforzo e mi concedo un momento di riposo reale.`,
+            feedbackTitle: `Savoring e Nutrimento Emotivo`,
+            feedbackText: `Allenarsi a restare qualche istante nella soddisfazione costruisce memoria di efficacia e riduce il bisogno di perfezionismo compulsivo.`,
+            clinicalNote: `Pratica RO-DBT: imparare a ricevere apprezzamenti e momenti piacevoli senza sospetto o colpa.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        domain: `Controllo Inibitorio ed Elaborazione dei Dettagli`,
+        kicker: `Scena 5 di 7 · Il Micro-Dettaglio vs la Foresta`,
+        title: `L'albero perfetto o l'intera foresta`,
+        context: `Devi consegnare o organizzare qualcosa entro sera. Hai già preparato tutto l'essenziale, ma noti una piccola imperfezione marginale. Come ti muovi?`,
+        svg: `
+          <svg viewBox="0 0 600 220" role="img">
+            <rect x="0" y="0" width="600" height="220" fill="var(--surface-container-low)"/>
+            <!-- Foresta sfondo -->
+            <rect x="20" y="20" width="330" height="180" rx="8" fill="var(--surface-container)"/>
+            <polygon points="80,170 110,80 140,170" fill="var(--tertiary)" opacity="0.7"/>
+            <polygon points="145,170 185,58 225,170" fill="var(--secondary)" opacity="0.85"/>
+            <polygon points="220,170 255,90 290,170" fill="var(--tertiary)" opacity="0.7"/>
+            <text x="36" y="46" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)">IL QUADRO D'INSIEME (LA FORESTA)</text>
+            <!-- Lente su micro dettaglio -->
+            <rect x="372" y="20" width="208" height="180" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <circle cx="468" cy="102" r="46" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"/>
+            <line x1="500" y1="134" x2="532" y2="168" stroke="var(--primary)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="446" y1="102" x2="490" y2="96" stroke="var(--secondary)" stroke-width="2.5"/>
+            <text x="390" y="44" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary-container)">FOCUS SUL DETTAGLIO</text>
+            <text x="394" y="182" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--primary)">"0,5 mm fuori asse!"</text>
+          </svg>
+        `,
+        options: [
+          {
+            id: `A`,
+            style: `OC`,
+            label: `Resto fino a tardi a correggere quel micro-dettaglio ignorando fame e stanchezza: finché non è impeccabile non posso fermarmi.`,
+            feedbackTitle: `Alto Controllo Inibitorio e Iper-focus sul Dettaglio (OC)`,
+            feedbackText: `La capacità di inibire stanchezza e bisogni fisici permette grande precisione, ma ti intrappola nei dettagli facendo perdere vista d'insieme e benessere.`,
+            clinicalNote: `Concetto RO-DBT: l'iper-focalizzazione sui dettagli è utile in chirurgia o contabilità, ma applicata al cibo, al corpo o alle relazioni genera rigidità.`
+          },
+          {
+            id: `B`,
+            style: `UC`,
+            label: `Chiudo tutto frettolosamente appena perdo pazienza, saltando gli ultimi controlli pratici pur di finire subito.`,
+            feedbackTitle: `Basso Controllo Inibitorio e Stile Globale (UC)`,
+            feedbackText: `Vedere subito il quadro generale accelera l'azione, ma la fatica nel tollerare gli ultimi passaggi può lasciare sviste evitabili.`,
+            clinicalNote: `Concetto RO-DBT: nello stile UC prevale l'elaborazione globale ("gist processing") con minore frenata sugli impulsi.`
+          },
+          {
+            id: `C`,
+            style: `FLESSIBILE`,
+            label: `Verifico se quel dettaglio cambia davvero il senso del risultato, scelgo "abbastanza buono" e rispetto l'orario di chiusura.`,
+            feedbackTitle: `Dosare Precisione e Contesto`,
+            feedbackText: `Scegliere consapevolmente quando usare la lente d'ingrandimento e quando allargare lo sguardo libera energie preziose.`,
+            clinicalNote: `Abilità RO-DBT: passare dal dettaglio rigido al principio del "good enough".`
+          }
+        ]
+      },
+      {
+        id: 6,
+        domain: `Trauma ed Emotional Leakage`,
+        kicker: `Scena 6 di 7 · Sotto la Superficie Calma`,
+        title: `La goccia che fa traboccare il vaso`,
+        context: `Da giorni accumuli tensione o ricordi difficili sorridendo a tutti ("Va tutto bene"). In casa, per una banalità — un bicchiere rovesciato — senti salire una marea interna.`,
+        svg: `
+          <svg viewBox="0 0 600 220" role="img">
+            <rect x="0" y="0" width="600" height="220" fill="var(--surface-container-low)"/>
+            <!-- Maschera / Superficie calma -->
+            <rect x="28" y="26" width="250" height="168" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="46" y="52" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary-container)">IN SUPERFICIE</text>
+            <rect x="52" y="72" width="198" height="44" rx="22" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="78" y="99" font-family="Hanken Grotesk, sans-serif" font-size="13" fill="var(--on-surface)">"No, va tutto benissimo!"</text>
+            <text x="52" y="148" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface-variant)">Spalle rigide · Mascella serrata</text>
+            <text x="52" y="166" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface-variant)">Sguardo distante</text>
+            <!-- Freccia / Leakage -->
+            <line x1="290" y1="110" x2="324" y2="110" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <polygon points="322,104 334,110 322,116" fill="var(--on-surface)"/>
+            <rect x="342" y="26" width="230" height="168" rx="8" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.5"/>
+            <text x="360" y="52" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--warning)">EMOTIONAL LEAKAGE</text>
+            <path d="M402 92 L416 118 L404 134 L420 162" fill="none" stroke="var(--error)" stroke-width="2.5"/>
+            <text x="438" y="102" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">Silenzio glaciale,</text>
+            <text x="438" y="120" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">sarcasmo tagliente</text>
+            <text x="438" y="138" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">o crollo improvviso</text>
+            <text x="438" y="156" font-family="Hanken Grotesk, sans-serif" font-size="11" fill="var(--on-surface)">a porte chiuse.</text>
+          </svg>
+        `,
+        options: [
+          {
+            id: `A`,
+            style: `OC`,
+            label: `Impietrisco in un silenzio gelido o rispondo con sarcasmo trattenuto ("Non ho niente, lasciami in pace"), chiudendomi poi da solo/a.`,
+            feedbackTitle: `Emotional Leakage da Mascheramento (OC)`,
+            feedbackText: `Quando l'ipercontrollo sopprime a lungo dolore o ferite passate, l'emozione "trapela" lo stesso tramite chiusura, freddezza o scoppi tardivi in privato.`,
+            clinicalNote: `Trauma e RO-DBT: l'ipercontrollo nasce spesso come corazza dopo esperienze di dolore o invalidazione ("se non mostro nulla, sono al sicuro"), ma isola dagli altri.`
+          },
+          {
+            id: `B`,
+            style: `UC`,
+            label: `Esplodo subito con rabbia o pianto intenso verso chi è presente, scaricando all'esterno tutta la tempesta del momento.`,
+            feedbackTitle: `Espressione Emotiva Non Filtrata (UC)`,
+            feedbackText: `La sofferenza non resta nascosta ma trabocca subito nell'ambiente relazionale, lasciando spesso stanchezza o senso di colpa dopo lo sfogo.`,
+            clinicalNote: `Concetto RO-DBT: nello stile UC le emozioni emergono in modo diretto e ad alta intensità, talvolta sproporzionato rispetto all'evento scatenante.`
+          },
+          {
+            id: `C`,
+            style: `FLESSIBILE`,
+            label: `Faccio un respiro lento e dico con semplicità: "Non è per il bicchiere: oggi sono molto stanco/a e sotto pressione, ho bisogno di una pausa".`,
+            feedbackTitle: `Segnalazione Sociale Onesta`,
+            feedbackText: `Dare un nome semplice alla vulnerabilità prima che trabocchi trasforma il silenzio difensivo in un ponte comprensibile per chi ti sta accanto.`,
+            clinicalNote: `Cuore della RO-DBT: sostituire il mascheramento e il leakage indiretto con segnali sociali chiari e proporzionati.`
+          }
+        ]
+      },
+      {
+        id: 7,
+        domain: `Autolesionismo, Segretezza e Sicurezza`,
+        kicker: `Scena 7 di 7 · Cura, Segretezza e Richiesta d'Aiuto`,
+        title: `Quando la pressione chiede ascolto`,
+        context: `A fine giornata il disagio emotivo o il senso di colpa sono molto forti. Come tende a manifestarsi la spinta a gestire quel dolore, e cosa puoi scegliere?`,
+        svg: `
+          <svg viewBox="0 0 600 220" role="img">
+            <rect x="0" y="0" width="600" height="220" fill="var(--surface-container-low)"/>
+            <!-- Porta chiusa / Isolamento -->
+            <rect x="38" y="34" width="180" height="156" rx="8" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="92" y="64" width="72" height="126" fill="var(--primary)" opacity="0.22" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="152" cy="128" r="4" fill="var(--primary)"/>
+            <text x="52" y="54" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)">ISOLAMENTO E SEGRETO</text>
+            <!-- Ponte verso finestra illuminata -->
+            <path d="M236 112 L316 112" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <rect x="332" y="34" width="234" height="156" rx="8" fill="var(--positive-bg)" stroke="var(--positive)" stroke-width="1.5"/>
+            <text x="350" y="56" font-family="Outfit, sans-serif" font-size="11" font-weight="600" fill="var(--positive)">SICUREZZA E CONNESSIONE</text>
+            <circle cx="380" cy="112" r="22" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="2"/>
+            <path d="M370 112 L377 119 L392 104" fill="none" stroke="var(--positive)" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="414" y="104" font-family="Hanken Grotesk, sans-serif" font-size="12" fill="var(--on-surface)">Rompere il segreto</text>
+            <text x="414" y="122" font-family="Hanken Grotesk, sans-serif" font-size="12" fill="var(--on-surface)">riduce il peso e</text>
+            <text x="414" y="140" font-family="Hanken Grotesk, sans-serif" font-size="12" fill="var(--on-surface)">riattiva la sicurezza.</text>
+          </svg>
+        `,
+        options: [
+          {
+            id: `A`,
+            style: `OC`,
+            label: `Mi ritiro in segreto: tendo a punirmi in silenzio (restrizione alimentare rigida, esercizio punitivo o autolesionismo pianificato/nascosto) perché "nessuno deve accorgersene".`,
+            feedbackTitle: `Autolesionismo e Punizione Silenziosa (OC)`,
+            feedbackText: `Nell'ipercontrollo, i gesti punitivi o autolesivi sono spesso ritualizzati, freddi e tenuti rigorosamente segreti per mantenere l'apparenza di funzionamento impeccabile.`,
+            clinicalNote: `Clinica RO-DBT: la segretezza mantiene il circuito del dolore. Parlare al clinico di rituali nascosti o restrizioni punitive è un passo protettivo fondamentale.`
+          },
+          {
+            id: `B`,
+            style: `UC`,
+            label: `Agisco d'impulso nel picco della crisi per spegnere subito l'angoscia insopportabile, spesso cercando poi contatto immediato o provando rimorso poco dopo.`,
+            feedbackTitle: `Comportamento Impulsivo in Crisi (UC)`,
+            feedbackText: `Nello stile ipocontrollato, i comportamenti a rischio o autolesivi avvengono spesso in modo rapido e reattivo per abbassare una tempesta emotiva acuta.`,
+            clinicalNote: `Distinzione clinica: capire se l'impulso è reattivo/immediato (UC) oppure freddo/pianificato/segreto (OC) aiuta il clinico a scegliere le strategie di sicurezza adatte.`
+          },
+          {
+            id: `C`,
+            style: `FLESSIBILE`,
+            label: `Riconosco il segnale di allarme senza giudicarmi, interrompo l'isolamento segreto e invio un messaggio onesto a una persona fidata o al mio terapeuta.`,
+            feedbackTitle: `Attivare Supporto e Apertura Sicura`,
+            feedbackText: `Chiedere vicinanza quando fa paura mostrarsi vulnerabili rompe la regola rigida dell'autosufficienza assoluta e protegge la tua vita.`,
+            clinicalNote: `Obiettivo primario: sicurezza prima di tutto, trasformando il silenzio punitivo in richiesta di aiuto condivisa.`
+          }
+        ]
+      }
+    ];
+
+    const appState = {
+      currentStep: 0, // 0 = intro, 1..7 = scenes, 8 = finale
+      playerName: ``,
+      answers: {}, // { 1: 'A', 2: 'C', ... }
+      reflection: ``,
+      completed: false,
+      completedLevels: [],
+      updatedAt: null
+    };
+
+    function getSafeLocalStorage() {
+      try {
+        const key = `local` + `Storage`;
+        return window[key] || null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function readSeriesKey(key, fallback) {
+      const store = getSafeLocalStorage();
+      if (!store) return fallback;
+      try {
+        const raw = store.getItem(key);
+        if (raw === null || raw === undefined) return fallback;
+        return raw;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function writeSeriesKey(key, value) {
+      const store = getSafeLocalStorage();
+      if (!store) return;
+      try {
+        store.setItem(key, value);
+      } catch (err) {
+        // Ignora errori quota o sandbox
+      }
+    }
+
+    function parseCompletedLevels(raw) {
+      if (!raw) return [];
+      try {
+        const parsed = typeof raw === `string` ? JSON.parse(raw) : raw;
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(function (v) { return Number(v); }).filter(function (n) { return !Number.isNaN(n); });
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function syncSeriesStorage() {
+      if (appState.playerName) {
+        writeSeriesKey(STORAGE_KEYS.playerName, appState.playerName);
+      }
+      if (appState.reflection.trim()) {
+        const existingRaw = readSeriesKey(STORAGE_KEYS.reflections, `{}`);
+        let container;
+        try {
+          container = JSON.parse(existingRaw);
+        } catch (err) {
+          container = {};
+        }
+        const entry = {
+          level: LEVEL_NUMBER,
+          title: `Livello 2: Self-Assessment (OC vs UC)`,
+          playerName: appState.playerName || `Partecipante`,
+          text: appState.reflection.trim(),
+          updatedAt: appState.updatedAt || new Date().toISOString()
+        };
+        if (Array.isArray(container)) {
+          const idx = container.findIndex(function (item) { return item && Number(item.level) === LEVEL_NUMBER; });
+          if (idx >= 0) {
+            container[idx] = entry;
+          } else {
+            container.push(entry);
+          }
+        } else if (container && typeof container === `object`) {
+          container[`livello2`] = entry;
+        } else {
+          container = { livello2: entry };
+        }
+        writeSeriesKey(STORAGE_KEYS.reflections, JSON.stringify(container));
+      }
+
+      if (appState.completed) {
+        const existingLevels = parseCompletedLevels(readSeriesKey(STORAGE_KEYS.completedLevels, `[]`));
+        if (existingLevels.indexOf(LEVEL_NUMBER) === -1) {
+          existingLevels.push(LEVEL_NUMBER);
+          existingLevels.sort(function (a, b) { return a - b; });
+        }
+        appState.completedLevels = existingLevels;
+        writeSeriesKey(STORAGE_KEYS.completedLevels, JSON.stringify(existingLevels));
+      }
+    }
+
+    async function persistState() {
+      appState.updatedAt = new Date().toISOString();
+      syncSeriesStorage();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            rodbt_player_name: appState.playerName,
+            rodbt_reflections: { livello2: appState.reflection },
+            rodbt_completed_levels: appState.completedLevels,
+            level2_state: {
+              currentStep: appState.currentStep,
+              answers: appState.answers,
+              reflection: appState.reflection,
+              completed: appState.completed,
+              updatedAt: appState.updatedAt
+            }
+          });
+        } catch (err) {
+          // Fallback silenzioso
+        }
+      }
+    }
+
+    async function restoreState() {
+      let apiData = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          apiData = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          apiData = null;
+        }
+      }
+
+      const localName = readSeriesKey(STORAGE_KEYS.playerName, ``);
+      const localCompleted = parseCompletedLevels(readSeriesKey(STORAGE_KEYS.completedLevels, `[]`));
+      let localReflection = ``;
+      try {
+        const rawRefl = readSeriesKey(STORAGE_KEYS.reflections, `{}`);
+        const parsedRefl = JSON.parse(rawRefl);
+        if (Array.isArray(parsedRefl)) {
+          const found = parsedRefl.find(function (item) { return item && Number(item.level) === LEVEL_NUMBER; });
+          if (found && found.text) localReflection = String(found.text);
+        } else if (parsedRefl && typeof parsedRefl === `object` && parsedRefl.livello2 && parsedRefl.livello2.text) {
+          localReflection = String(parsedRefl.livello2.text);
+        }
+      } catch (err) {
+        localReflection = ``;
+      }
+
+      if (apiData && typeof apiData === `object`) {
+        if (apiData.rodbt_player_name) {
+          appState.playerName = String(apiData.rodbt_player_name);
+        }
+        if (Array.isArray(apiData.rodbt_completed_levels)) {
+          appState.completedLevels = parseCompletedLevels(apiData.rodbt_completed_levels);
+        }
+        if (apiData.level2_state && typeof apiData.level2_state === `object`) {
+          const l2 = apiData.level2_state;
+          if (typeof l2.currentStep === `number`) appState.currentStep = l2.currentStep;
+          if (l2.answers && typeof l2.answers === `object`) appState.answers = l2.answers;
+          if (typeof l2.reflection === `string`) appState.reflection = l2.reflection;
+          if (typeof l2.completed === `boolean`) appState.completed = l2.completed;
+          if (l2.updatedAt) appState.updatedAt = l2.updatedAt;
+        }
+      }
+
+      if (!appState.playerName && localName) {
+        appState.playerName = String(localName);
+      }
+      if (!appState.reflection && localReflection) {
+        appState.reflection = localReflection;
+      }
+      if (localCompleted.length > 0) {
+        localCompleted.forEach(function (lvl) {
+          if (appState.completedLevels.indexOf(lvl) === -1) {
+            appState.completedLevels.push(lvl);
+          }
+        });
+      }
+      if (appState.completedLevels.indexOf(LEVEL_NUMBER) !== -1) {
+        appState.completed = true;
+      }
+    }
+
+    function countAnswered() {
+      return Object.keys(appState.answers).length;
+    }
+
+    function getCountsByStyle() {
+      let oc = 0;
+      let uc = 0;
+      let flex = 0;
+      SCENES.forEach(function (scene) {
+        const chosenId = appState.answers[scene.id];
+        if (!chosenId) return;
+        const opt = scene.options.find(function (o) { return o.id === chosenId; });
+        if (!opt) return;
+        if (opt.style === `OC`) oc += 1;
+        else if (opt.style === `UC`) uc += 1;
+        else flex += 1;
+      });
+      return { oc: oc, uc: uc, flex: flex };
+    }
+
+    function updatePlayerUI() {
+      const input = document.getElementById(`player-name-input`);
+      const status = document.getElementById(`player-name-status`);
+      if (input && input.value !== appState.playerName) {
+        input.value = appState.playerName;
+      }
+      if (status) {
+        if (appState.playerName.trim()) {
+          status.textContent = `Benvenuto/a, ${appState.playerName.trim()}. Il tuo nome viene salvato automaticamente.`;
+        } else {
+          status.textContent = `Inserisci un nome per personalizzare il tuo percorso.`;
+        }
+      }
+    }
+
+    function handlePlayerNameChange(val) {
+      appState.playerName = val.trim();
+      const status = document.getElementById(`player-name-status`);
+      if (status) {
+        if (appState.playerName) {
+          status.textContent = `Salvato automaticamente per ${appState.playerName}.`;
+        } else {
+          status.textContent = `Inserisci un nome per personalizzare il tuo percorso.`;
+        }
+      }
+      persistState();
+      renderClinicianPanel();
+    }
+
+    function renderProgress() {
+      const answered = countAnswered();
+      const pct = Math.round(((answered + (appState.completed ? 1 : 0)) / (SCENES.length + 1)) * 100);
+
+      const labelEl = document.getElementById(`progress-label`);
+      const pctEl = document.getElementById(`progress-percent`);
+      const fillEl = document.getElementById(`progress-bar-fill`);
+      const navEl = document.getElementById(`step-nav`);
+      const trackEl = fillEl ? fillEl.parentElement : null;
+
+      if (labelEl) {
+        if (appState.currentStep === 0) {
+          labelEl.textContent = `Introduzione al Self-Assessment`;
+        } else if (appState.currentStep >= 1 && appState.currentStep <= SCENES.length) {
+          labelEl.textContent = `Scena ${appState.currentStep} di ${SCENES.length} · ${SCENES[appState.currentStep - 1].domain}`;
+        } else {
+          labelEl.textContent = `Sintesi e Riflessione Finale`;
+        }
+      }
+
+      if (pctEl) {
+        pctEl.textContent = `${pct}% · ${answered}/${SCENES.length} scene`;
+      }
+      if (fillEl) {
+        fillEl.style.width = `${pct}%`;
+      }
+      if (trackEl) {
+        trackEl.setAttribute(`aria-valuenow`, String(pct));
+      }
+
+      if (navEl) {
+        let html = `<button type="button" class="step-chip" data-state="${appState.currentStep === 0 ? `active` : `done`}" onclick="goToStep(0)">Intro</button>`;
+        SCENES.forEach(function (scene) {
+          const isAnswered = Boolean(appState.answers[scene.id]);
+          const isActive = appState.currentStep === scene.id;
+          const canVisit = isAnswered || scene.id <= answered + 1;
+          const stateAttr = isActive ? `active` : (isAnswered ? `done` : `todo`);
+          html += `<button type="button" class="step-chip" data-state="${stateAttr}" ${canVisit ? `` : `disabled`} onclick="goToStep(${scene.id})">${scene.id}</button>`;
+        });
+        const canFinale = answered === SCENES.length;
+        const finaleState = appState.currentStep === 8 ? `active` : (appState.completed ? `done` : `todo`);
+        html += `<button type="button" class="step-chip" data-state="${finaleState}" ${canFinale ? `` : `disabled`} onclick="goToStep(8)">Sintesi</button>`;
+        navEl.innerHTML = html;
+      }
+    }
+
+    function renderStage() {
+      const introEl = document.getElementById(`stage-intro`);
+      const sceneEl = document.getElementById(`stage-scene`);
+      const finaleEl = document.getElementById(`stage-finale`);
+
+      if (!introEl || !sceneEl || !finaleEl) return;
+
+      introEl.classList.add(`hidden`);
+      sceneEl.classList.add(`hidden`);
+      finaleEl.classList.add(`hidden`);
+
+      if (appState.currentStep === 0) {
+        introEl.classList.remove(`hidden`);
+      } else if (appState.currentStep >= 1 && appState.currentStep <= SCENES.length) {
+        sceneEl.classList.remove(`hidden`);
+        renderScene(SCENES[appState.currentStep - 1]);
+      } else {
+        finaleEl.classList.remove(`hidden`);
+        renderFinale();
+      }
+
+      renderProgress();
+      renderClinicianPanel();
+    }
+
+    function renderScene(scene) {
+      const kickerEl = document.getElementById(`scene-kicker`);
+      const titleEl = document.getElementById(`scene-title`);
+      const contextEl = document.getElementById(`scene-context`);
+      const comicEl = document.getElementById(`scene-comic-wrap`);
+      const optionsEl = document.getElementById(`scene-options`);
+      const fbBox = document.getElementById(`scene-feedback-box`);
+      const fbBadge = document.getElementById(`scene-feedback-badge`);
+      const fbTitle = document.getElementById(`scene-feedback-title`);
+      const fbText = document.getElementById(`scene-feedback-text`);
+      const fbClinical = document.getElementById(`scene-feedback-clinical`);
+      const compareEl = document.getElementById(`scene-compare-list`);
+      const prevBtn = document.getElementById(`btn-prev-scene`);
+      const nextBtn = document.getElementById(`btn-next-scene`);
+
+      if (kickerEl) kickerEl.textContent = scene.kicker;
+      if (titleEl) titleEl.innerHTML = `<strong>${scene.domain}:</strong> ${scene.title}`;
+      if (contextEl) contextEl.textContent = scene.context;
+      if (comicEl) comicEl.innerHTML = scene.svg;
+
+      const selectedId = appState.answers[scene.id] || null;
+
+      if (optionsEl) {
+        let optHtml = ``;
+        scene.options.forEach(function (opt) {
+          const isSelected = selectedId === opt.id;
+          optHtml += `
+            <button type="button" class="option-btn ${isSelected ? `selected` : ``}" onclick="selectOption(${scene.id}, '${opt.id}')">
+              <span class="option-letter">${opt.id}</span>
+              <span class="option-text">${opt.label}</span>
+            </button>
+          `;
+        });
+        optionsEl.innerHTML = optHtml;
+      }
+
+      if (fbBox && selectedId) {
+        const chosen = scene.options.find(function (o) { return o.id === selectedId; });
+        if (chosen) {
+          fbBox.classList.remove(`hidden`);
+          fbBox.setAttribute(`data-style-type`, chosen.style);
+          if (fbBadge) {
+            fbBadge.textContent = chosen.style === `OC`
+              ? `Orientamento Ipercontrollo (OC)`
+              : (chosen.style === `UC` ? `Orientamento Ipocontrollo (UC)` : `Apertura Flessibile`);
+          }
+          if (fbTitle) fbTitle.textContent = chosen.feedbackTitle;
+          if (fbText) fbText.textContent = chosen.feedbackText;
+          if (fbClinical) fbClinical.textContent = chosen.clinicalNote;
+        }
+        if (compareEl) {
+          let cmpHtml = ``;
+          scene.options.forEach(function (o) {
+            cmpHtml += `
+              <div class="compare-item">
+                <strong>Opzione ${o.id} (${o.feedbackTitle}):</strong> ${o.feedbackText}
+              </div>
+            `;
+          });
+          compareEl.innerHTML = cmpHtml;
+        }
+      } else if (fbBox) {
+        fbBox.classList.add(`hidden`);
+      }
+
+      if (prevBtn) {
+        prevBtn.textContent = scene.id === 1 ? `← Introduzione` : `← Scena ${scene.id - 1}`;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = !selectedId;
+        nextBtn.textContent = scene.id === SCENES.length ? `Vai al Profilo Finale →` : `Prossima scena →`;
+      }
+    }
+
+    function selectOption(sceneId, optionId) {
+      appState.answers[sceneId] = optionId;
+      persistState();
+      renderStage();
+    }
+
+    function goToStep(stepNum) {
+      const answered = countAnswered();
+      if (stepNum > 0 && stepNum <= SCENES.length && stepNum > answered + 1) {
+        return;
+      }
+      if (stepNum === 8 && answered < SCENES.length) {
+        return;
+      }
+      appState.currentStep = stepNum;
+      persistState();
+      renderStage();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function prevStep() {
+      if (appState.currentStep > 0) {
+        goToStep(appState.currentStep - 1);
+      }
+    }
+
+    function nextStep() {
+      if (appState.currentStep < 8) {
+        goToStep(appState.currentStep + 1);
+      }
+    }
+
+    function renderFinale() {
+      const counts = getCountsByStyle();
+      const total = SCENES.length;
+      const summaryEl = document.getElementById(`profile-summary-text`);
+      const barsEl = document.getElementById(`profile-bars`);
+      const textareaEl = document.getElementById(`reflection-textarea`);
+      const bannerEl = document.getElementById(`completion-banner`);
+      const saveStatusEl = document.getElementById(`reflection-save-status`);
+
+      const nameDisplay = appState.playerName ? `${appState.playerName}, e` : `E`;
+
+      if (summaryEl) {
+        let dominantNote = ``;
+        if (counts.oc > counts.uc && counts.oc >= counts.flex) {
+          dominantNote = `Nelle tue risposte prevale una tendenza all'ipercontrollo (OC): grande capacità di tenuta, precisione e attenzione ai segnali di minaccia, spesso accompagnata dal costo di mascherare le emozioni.`;
+        } else if (counts.uc > counts.oc && counts.uc >= counts.flex) {
+          dominantNote = `Nelle tue risposte prevale una tendenza all'ipocontrollo (UC): grande immediatezza espressiva e slancio verso novità e ricompense, con il bisogno di allenare una piccola pausa prima dell'azione.`;
+        } else if (counts.flex > counts.oc && counts.flex > counts.uc) {
+          dominantNote = `Hai scelto frequentemente risposte di apertura flessibile: un equilibrio prezioso tra cura di sé, tolleranza dell'imprevisto e segnalazione sociale autentica.`;
+        } else {
+          dominantNote = `Il tuo profilo mostra un intreccio tra strategie diverse a seconda del contesto: è molto comune oscillare tra ipercontrollo e spinte impulsive in momenti differenti.`;
+        }
+        summaryEl.textContent = `${nameDisplay}cco una fotografia delle tue scelte nelle 7 scene. ${dominantNote}`;
+      }
+
+      if (barsEl) {
+        const ocPct = Math.round((counts.oc / total) * 100);
+        const ucPct = Math.round((counts.uc / total) * 100);
+        const flexPct = Math.round((counts.flex / total) * 100);
+
+        barsEl.innerHTML = `
+          <div class="profile-row">
+            <div class="profile-row-head">
+              <span class="profile-row-label">Risposte orientate all'Ipercontrollo (OC)</span>
+              <span class="profile-row-count">${counts.oc} / ${total} (${ocPct}%)</span>
+            </div>
+            <div class="profile-track"><div class="profile-fill oc" style="width: ${ocPct}%"></div></div>
+          </div>
+          <div class="profile-row">
+            <div class="profile-row-head">
+              <span class="profile-row-label">Risposte orientate all'Ipocontrollo (UC)</span>
+              <span class="profile-row-count">${counts.uc} / ${total} (${ucPct}%)</span>
+            </div>
+            <div class="profile-track"><div class="profile-fill uc" style="width: ${ucPct}%"></div></div>
+          </div>
+          <div class="profile-row">
+            <div class="profile-row-head">
+              <span class="profile-row-label">Risposte di Apertura Flessibile</span>
+              <span class="profile-row-count">${counts.flex} / ${total} (${flexPct}%)</span>
+            </div>
+            <div class="profile-track"><div class="profile-fill flex" style="width: ${flexPct}%"></div></div>
+          </div>
+        `;
+      }
+
+      if (textareaEl && textareaEl.value !== appState.reflection) {
+        textareaEl.value = appState.reflection;
+      }
+
+      if (bannerEl) {
+        if (appState.completed) {
+          bannerEl.classList.remove(`hidden`);
+        } else {
+          bannerEl.classList.add(`hidden`);
+        }
+      }
+
+      if (saveStatusEl && appState.completed) {
+        saveStatusEl.textContent = `Riflessione salvata e Livello 2 registrato tra i livelli completati.`;
+      }
+    }
+
+    function handleReflectionInput(val) {
+      appState.reflection = val;
+      const statusEl = document.getElementById(`reflection-save-status`);
+      if (statusEl) {
+        statusEl.textContent = val.trim().length > 0
+          ? `Bozza aggiornata (${val.trim().length} caratteri). Premi "Salva riflessione" per registrare il completamento.`
+          : `Scrivi almeno qualche riga e salva per completare il Livello 2.`;
+      }
+      persistState();
+      renderClinicianPanel();
+    }
+
+    function completeLevel2() {
+      const textareaEl = document.getElementById(`reflection-textarea`);
+      const statusEl = document.getElementById(`reflection-save-status`);
+      const text = textareaEl ? textareaEl.value.trim() : appState.reflection.trim();
+
+      if (text.length < 10) {
+        if (statusEl) {
+          statusEl.textContent = `Per completare il livello, scrivi almeno una breve frase (minimo 10 caratteri) nella riflessione finale.`;
+        }
+        if (textareaEl) textareaEl.focus();
+        return;
+      }
+
+      appState.reflection = text;
+      appState.completed = true;
+      if (appState.completedLevels.indexOf(LEVEL_NUMBER) === -1) {
+        appState.completedLevels.push(LEVEL_NUMBER);
+      }
+      persistState();
+      renderStage();
+    }
+
+    function toggleClinicianPanel() {
+      const panel = document.getElementById(`clinician-panel`);
+      const btn = document.getElementById(`btn-toggle-clinician`);
+      if (!panel) return;
+      const isHidden = panel.classList.contains(`hidden`);
+      if (isHidden) {
+        panel.classList.remove(`hidden`);
+        if (btn) btn.setAttribute(`aria-expanded`, `true`);
+        renderClinicianPanel();
+      } else {
+        panel.classList.add(`hidden`);
+        if (btn) btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function renderClinicianPanel() {
+      const counts = getCountsByStyle();
+      const kpiOc = document.getElementById(`kpi-oc`);
+      const kpiUc = document.getElementById(`kpi-uc`);
+      const kpiFlex = document.getElementById(`kpi-flex`);
+      const tbody = document.getElementById(`clinician-table-body`);
+      const reflPreview = document.getElementById(`clinician-reflection-preview`);
+
+      if (kpiOc) kpiOc.textContent = `${counts.oc} / ${SCENES.length}`;
+      if (kpiUc) kpiUc.textContent = `${counts.uc} / ${SCENES.length}`;
+      if (kpiFlex) kpiFlex.textContent = `${counts.flex} / ${SCENES.length}`;
+
+      if (tbody) {
+        let rowsHtml = ``;
+        SCENES.forEach(function (scene) {
+          const chosenId = appState.answers[scene.id];
+          const opt = chosenId ? scene.options.find(function (o) { return o.id === chosenId; }) : null;
+          if (opt) {
+            rowsHtml += `
+              <tr>
+                <td><strong>Scena ${scene.id}</strong><br>${scene.domain}</td>
+                <td>${opt.id}: ${opt.label}</td>
+                <td>${opt.style}</td>
+              </tr>
+            `;
+          } else {
+            rowsHtml += `
+              <tr>
+                <td><strong>Scena ${scene.id}</strong><br>${scene.domain}</td>
+                <td>Non completata</td>
+                <td>—</td>
+              </tr>
+            `;
+          }
+        });
+        tbody.innerHTML = rowsHtml;
+      }
+
+      if (reflPreview) {
+        reflPreview.textContent = appState.reflection.trim()
+          ? appState.reflection.trim()
+          : `Nessuna riflessione salvata finora.`;
+      }
+    }
+
+    function csvEscape(value) {
+      const str = String(value === null || value === undefined ? `` : value);
+      return `"${str.replace(/"/g, `""`)}"`;
+    }
+
+    function exportClinicianCSV() {
+      const counts = getCountsByStyle();
+      const participant = appState.playerName || `Anonimo`;
+      const dateStr = new Date().toISOString().slice(0, 19).replace(`T`, ` `);
+      const lines = [];
+
+      lines.push([
+        `Partecipante`,
+        `Livello`,
+        `Stato Completamento`,
+        `Data Esportazione`,
+        `Totale OC`,
+        `Totale UC`,
+        `Totale Flessibile`,
+        `Scena`,
+        `Dominio Clinico`,
+        `Opzione Scelta`,
+        `Orientamento`,
+        `Testo Risposta`,
+        `Riflessione Finale`
+      ].map(csvEscape).join(`,`));
+
+      SCENES.forEach(function (scene) {
+        const chosenId = appState.answers[scene.id] || ``;
+        const opt = chosenId ? scene.options.find(function (o) { return o.id === chosenId; }) : null;
+        lines.push([
+          participant,
+          `Livello 2 - Capitolo 2 (Self-Assessment)`,
+          appState.completed ? `Completato` : `In corso`,
+          dateStr,
+          counts.oc,
+          counts.uc,
+          counts.flex,
+          `Scena ${scene.id}`,
+          scene.domain,
+          opt ? opt.id : `Non risposta`,
+          opt ? opt.style : `-`,
+          opt ? opt.label : `-`,
+          scene.id === 1 ? (appState.reflection.trim() || `-`) : ``
+        ].map(csvEscape).join(`,`));
+      });
+
+      const csvContent = `\uFEFF` + lines.join(`\r\n`);
+      const safeName = participant.toLowerCase().replace(/[^a-z0-9]+/g, `_`) || `partecipante`;
+      const filename = `rodbt_livello2_${safeName}.csv`;
+
+      const fbEl = document.getElementById(`clinician-feedback`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        if (fbEl) fbEl.textContent = `Esportazione avviata: ${filename} (compatibile con Excel e Google Sheets).`;
+        return;
+      }
+
+      try {
+        const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        if (fbEl) fbEl.textContent = `File scaricato: ${filename}.`;
+      } catch (err) {
+        if (fbEl) fbEl.textContent = `Impossibile avviare il download automatico in questo ambiente.`;
+      }
+    }
+
+    function handleResetLevel2(btn) {
+      const fbEl = document.getElementById(`clinician-feedback`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Conferma azzeramento Livello 2`;
+        if (fbEl) fbEl.textContent = `Premi di nuovo entro pochi secondi per confermare l'azzeramento dei dati del Livello 2.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Azzera progressi Livello 2`;
+      appState.currentStep = 0;
+      appState.answers = {};
+      appState.reflection = ``;
+      appState.completed = false;
+      appState.completedLevels = appState.completedLevels.filter(function (n) { return n !== LEVEL_NUMBER; });
+      writeSeriesKey(STORAGE_KEYS.completedLevels, JSON.stringify(appState.completedLevels));
+      try {
+        const rawRefl = readSeriesKey(STORAGE_KEYS.reflections, `{}`);
+        const parsedRefl = JSON.parse(rawRefl);
+        if (Array.isArray(parsedRefl)) {
+          const filtered = parsedRefl.filter(function (item) { return !(item && Number(item.level) === LEVEL_NUMBER); });
+          writeSeriesKey(STORAGE_KEYS.reflections, JSON.stringify(filtered));
+        } else if (parsedRefl && typeof parsedRefl === `object`) {
+          delete parsedRefl[`livello2`];
+          writeSeriesKey(STORAGE_KEYS.reflections, JSON.stringify(parsedRefl));
+        }
+      } catch (err) {
+        // Ignora
+      }
+      const textareaEl = document.getElementById(`reflection-textarea`);
+      if (textareaEl) textareaEl.value = ``;
+      persistState();
+      renderStage();
+      if (fbEl) fbEl.textContent = `Progressi del Livello 2 azzerati.`;
+    }
+
+    async function initApp() {
+      await restoreState();
+      updatePlayerUI();
+      renderStage();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
